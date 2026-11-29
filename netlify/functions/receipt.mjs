@@ -724,8 +724,10 @@ export function readReceiptLines(f, moment, name, top = null) {
   lines.push({ q: f.found, l: f.found === 1 ? 'HAND FOUND' : 'HANDS FOUND', r: `${f.hands}` });
   if (f.hints > 0) lines.push({ q: f.hints, l: f.hints === 1 ? 'HINT' : 'HINTS', r: signedPoints(-f.hintCost) });
   if (f.timeBonus > 0) lines.push({ l: 'TIME BONUS', r: signedPoints(f.timeBonus) });
-  // No find, no last find: the round's whole length would read as one.
-  if (f.found > 0) lines.push({ l: 'LAST FIND', r: formatClock(f.lastFind, { tenths: false }) });
+  // A sweep's time, and only a sweep's: the only read a time ranks (app
+  // migration 0145; Ellen 2026-11-29, "Solved in"). For a sweep the last
+  // find IS the solve. `rl` still rides every link; the moment decides.
+  if (moment === 'read-won') lines.push({ l: 'SOLVED IN', r: formatClock(f.lastFind, { tenths: false }) });
   if (f.isArchive) lines.push({ l: 'ARCHIVE PLAY', r: '', dim: true });
   if (f.wouldBe) lines.push({ l: 'WOULD BE', r: rankLine(f.wouldBe.place, f.wouldBe.field) });
   lines.push(...rankStampLines(f.rank));
