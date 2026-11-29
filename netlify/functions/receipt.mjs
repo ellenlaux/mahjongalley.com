@@ -200,6 +200,10 @@ export function parseReceipt(url) {
     const rc = q.get('rc') ?? '';
     const rb = q.get('rb') ?? '';
     const rl = q.get('rl') ?? '';
+    // How long a round short of a sweep ran ("IN 3:00"), whole seconds; an
+    // older app's time-up link has none, and its round ran the full 3:00.
+    const rp = q.get('rp') ?? '';
+    const played = /^\d{1,3}$/.test(rp) && Number(rp) <= 180 ? Number(rp) : moment === 'read-time-up' ? 180 : null;
     if (
       rdm &&
       /^\d{1,3}$/.test(rt) && Number(rt) > 0 && /^\d{1,3}$/.test(rf) && Number(rf) <= Number(rt) &&
@@ -218,6 +222,7 @@ export function parseReceipt(url) {
           hintCost: Number(rc),
           timeBonus: Number(rb),
           lastFind: Number(rl),
+          played,
           isArchive,
           rank: isArchive ? null : parseRankStamp(q),
           wouldBe: isArchive ? parseWouldBe(q) : null,
@@ -721,6 +726,9 @@ export function readReceiptLines(f, moment, name, top = null) {
   // count — which is why no "OF n" line follows the item.
   const heading = moment === 'read-won' ? headline({ moment }) : `${f.found} OF ${f.total} FOUND`;
   lines.push('---', { c: heading, big: true });
+  // How long it ran, under the count — the app's line, line for line. A
+  // sweep's time is SOLVED IN, below.
+  if (moment !== 'read-won' && f.played != null) lines.push({ c: `IN ${formatClock(f.played, { tenths: false })}` });
   lines.push({ q: f.found, l: f.found === 1 ? 'HAND FOUND' : 'HANDS FOUND', r: `${f.hands}` });
   if (f.hints > 0) lines.push({ q: f.hints, l: f.hints === 1 ? 'HINT' : 'HINTS', r: signedPoints(-f.hintCost) });
   if (f.timeBonus > 0) lines.push({ l: 'TIME BONUS', r: signedPoints(f.timeBonus) });
