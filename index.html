@@ -241,7 +241,7 @@
 
     <div class="buttons">
       <a class="btn btn-primary" id="open-app" href="#" hidden>Open in the app</a>
-      <a class="btn btn-secondary" id="get-app" href="https://apps.apple.com/app/id6769199909">Get the app</a>
+      <a class="btn btn-secondary" id="get-app" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-home&amp;mt=8">Get the app</a>
     </div>
 
     <p class="hint" id="hint" hidden></p>
@@ -430,6 +430,14 @@
         })
         .catch(function () { /* generic copy stays */ });
     })();
+  </script>
+  <script>
+    // A /code/<CODE> link serves this page too; App Store Connect's
+    // Campaigns report counts its downloads apart from the home page's.
+    if (/^\/code\//.test(location.pathname)) {
+      var g = document.getElementById('get-app');
+      g.href = g.href.replace('ct=site-home', 'ct=link-code');
+    }
   </script>
 </body>
 </html>
