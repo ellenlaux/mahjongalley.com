@@ -223,7 +223,7 @@
            the link never sees this page: the universal link opens the app
            directly. So the person reading this is almost always the one
            without it, and the big button should be theirs. -->
-      <a class="btn btn-primary" id="get-app" href="https://apps.apple.com/app/id6769199909">Get the app</a>
+      <a class="btn btn-primary" id="get-app" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-404&amp;mt=8">Get the app</a>
       <a class="btn btn-secondary" id="open-app" href="#" hidden>Open in the app</a>
     </div>
 
@@ -261,6 +261,11 @@
       if (!m) return;
       var kind = m[1];
       var code = m[2].toUpperCase();
+
+      // App Store Connect → Analytics → Campaigns counts downloads by this
+      // name, so a table link and a friend link can be told apart.
+      var getApp = document.getElementById('get-app');
+      getApp.href = getApp.href.replace('ct=site-404', kind === 'join' ? 'ct=link-table' : 'ct=link-friend');
 
       var headline = document.getElementById('headline');
       var subline = document.getElementById('subline');
