@@ -108,6 +108,16 @@
     /* Fitted into a box, whatever the drawing's shape; its foot sits a
        little above the art's. */
     .trinket { position: absolute; left: calc(50% + 62px); bottom: 22px; max-width: 78px; max-height: 92px; width: auto; height: auto; transform: rotate(8deg); }
+    /* It pops in beside the art a beat after the slip has started to
+       print and the art its story (Ellen 2026-12-03): from nothing, a
+       touch past its size, then settled. */
+    .trinket.pop { animation: trinket-pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 2.2s both; }
+    @keyframes trinket-pop {
+      from { opacity: 0; transform: rotate(8deg) scale(0); }
+      20% { opacity: 1; }
+      to { opacity: 1; transform: rotate(8deg) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) { .trinket.pop { animation: none; } }
     .receipt .logo { display: block; width: 190px; height: auto; margin: 0 auto 6px; color: var(--navy); }
     .receipt .c { text-align: center; }
     .receipt .big { font-size: 24px; font-weight: 700; line-height: 1.2; margin: 6px 0 4px; letter-spacing: 1px; }
@@ -286,6 +296,7 @@
           trinket.src = data.trinket.src;
           trinket.alt = data.trinket.label + ' trinket';
           trinket.hidden = false;
+          trinket.className = 'trinket pop';
         }
         var lines = document.getElementById('lines');
         lines.textContent = '';
