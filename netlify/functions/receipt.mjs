@@ -78,7 +78,11 @@ export const CHIPS = {
 export const TRINKETS = {
   holiday26_ornament: 'Ornament',
   holiday26_candy_cane: 'Candy cane',
-  holiday26_gingerbread: 'Gingerbread',
+  holiday26_gingerbread: 'Red gingerbread',
+  holiday26_gingerbread_brown: 'Brown gingerbread',
+  holiday26_gingerbread_green: 'Green gingerbread',
+  holiday26_gingerbread_pink: 'Pink gingerbread',
+  holiday26_gingerbread_yellow: 'Yellow gingerbread',
   holiday26_snow_globe: 'Snow globe',
   holiday26_hot_cocoa: 'Hot cocoa',
   holiday26_holly: 'Holly',
