@@ -1,6 +1,6 @@
 /**
  * receipt — a shared GAME as a printed receipt
- * (/receipt/<moment>?cat=…&line=…&pts=…&pat=…&chips=…&away=…&w=…&i=…&d=…).
+ * (/receipt/<moment>?cat=…&line=…&pts=…&pat=…&chips=…&tk=…&away=…&w=…&i=…&d=…).
  * A win, a loss, a wall game: the moment names which.
  *
  * Everything the card and page say comes from a CLOSED vocabulary
@@ -67,6 +67,27 @@ export const CHIPS = {
   'new-hand': 'New hand!',
 };
 
+/** Trinket id → name: the keepsake a win gives in the app (its
+ *  `src/config/trinkets.ts`; keep the two lists in step). The link
+ *  carries the id (`tk=holiday26_snow_globe`) and the name printed is
+ *  this list's, never the link's own words. A win's last item:
+ *  `1× SNOW GLOBE TRINKET`. */
+export const TRINKETS = {
+  holiday26_ornament: 'Ornament',
+  holiday26_candy_cane: 'Candy cane',
+  holiday26_gingerbread: 'Gingerbread',
+  holiday26_snow_globe: 'Snow globe',
+  holiday26_hot_cocoa: 'Hot cocoa',
+  holiday26_holly: 'Holly',
+  holiday26_lights: 'Lights',
+  holiday26_gift: 'Gift',
+  holiday26_cracker: 'Cracker',
+  holiday26_nutcracker: 'Nutcracker',
+  holiday26_stamp: 'Stamp',
+  holiday26_cake: 'Cake',
+  holiday26_bubbly: 'Bubbly',
+};
+
 const SEATS = { south: 'SOUTH', west: 'WEST', north: 'NORTH' };
 
 // One card-pattern token: a number group (2026, 1111, 33333), the 1D of
@@ -110,6 +131,10 @@ export function parseReceipt(url) {
       if (chips.length >= 3) break;
     }
   }
+
+  // The trinket the win gave (wins only), from the fixed list.
+  const tk = (q.get('tk') ?? '').toLowerCase();
+  const trinket = outcome === 'win' && Object.hasOwn(TRINKETS, tk) ? TRINKETS[tk] : null;
 
   // How the win was paid (wins only): no joker doubles the hand's value,
   // a self-pick is paid double by everyone.
@@ -289,7 +314,7 @@ export function parseReceipt(url) {
 
   // `top`: the day's top ten under a daily's own slip, filled from the
   // day's board by peeks.withTopTen (never from the link); null until then.
-  return { moment, outcome, handLine, points, pattern, chips, jokerless, selfPick, away, winnerSeat, table, session, shuffle, read, board, code, date, top: null };
+  return { moment, outcome, handLine, points, pattern, chips, trinket, jokerless, selfPick, away, winnerSeat, table, session, shuffle, read, board, code, date, top: null };
 }
 
 /** Which day's board a daily's OWN receipt prints the top ten of (Ellen
@@ -521,6 +546,8 @@ export function receiptLines(r, name) {
       if (streak) lines.push({ q: Number(streak[1]), l: 'WIN STREAK', r: '' });
       else lines.push({ q: 1, l: chip.toUpperCase().replace('!', ''), r: '' });
     }
+    // The trinket the win gave: the last item, after the chips.
+    if (r.trinket) lines.push({ q: 1, l: `${r.trinket.toUpperCase()} TRINKET`, r: '' });
   } else {
     if (r.moment === 'match-lit') {
       lines.push({ q: 1, l: 'WINNING TILE', r: 'THROWN' });
@@ -854,6 +881,7 @@ export function receiptCopy(r, name) {
     }
     const chips = r.chips.filter((c) => !((r.jokerless && c === 'Jokerless') || (r.selfPick && c === 'Self-pick')));
     if (chips.length) details.push(chips.join(' · '));
+    if (r.trinket) details.push(`${r.trinket} trinket`);
   } else {
     if (r.handLine && r.away !== null) details.push(`${r.away} tile${r.away === 1 ? '' : 's'} from ${r.handLine}`);
     else if (stat) details.push(stat);
