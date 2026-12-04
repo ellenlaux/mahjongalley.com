@@ -115,6 +115,8 @@ export default async (req) => {
     scheme: link.scheme,
     motion: media.motion,
     art: media.art,
+    // The trinket the win gave: its drawing, shown beside the art.
+    trinket: r.trinket ? { src: `/assets/trinkets/${r.trinket.id}.svg`, label: r.trinket.label } : null,
   })
     // A closing script tag inside a JSON string would end the data block early.
     .replace(/</g, '\\u003c');

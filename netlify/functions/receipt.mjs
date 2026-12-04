@@ -69,9 +69,12 @@ export const CHIPS = {
 
 /** Trinket id → name: the keepsake a win gives in the app (its
  *  `src/config/trinkets.ts`; keep the two lists in step). The link
- *  carries the id (`tk=holiday26_snow_globe`) and the name printed is
- *  this list's, never the link's own words. A win's last item:
- *  `1× SNOW GLOBE TRINKET`. */
+ *  carries the id (`tk=holiday26_snow_globe`). The slip SHOWS the
+ *  trinket, beside the header art, and prints no line for it (Ellen
+ *  2026-12-03: "I would want to see the trinket not mention it"); the
+ *  name is for the link's description and the picture's alt text, and is
+ *  this list's, never the link's own words. Its drawing is
+ *  `assets/trinkets/<id>.svg`. */
 export const TRINKETS = {
   holiday26_ornament: 'Ornament',
   holiday26_candy_cane: 'Candy cane',
@@ -134,7 +137,7 @@ export function parseReceipt(url) {
 
   // The trinket the win gave (wins only), from the fixed list.
   const tk = (q.get('tk') ?? '').toLowerCase();
-  const trinket = outcome === 'win' && Object.hasOwn(TRINKETS, tk) ? TRINKETS[tk] : null;
+  const trinket = outcome === 'win' && Object.hasOwn(TRINKETS, tk) ? { id: tk, label: TRINKETS[tk] } : null;
 
   // How the win was paid (wins only): no joker doubles the hand's value,
   // a self-pick is paid double by everyone.
@@ -546,8 +549,6 @@ export function receiptLines(r, name) {
       if (streak) lines.push({ q: Number(streak[1]), l: 'WIN STREAK', r: '' });
       else lines.push({ q: 1, l: chip.toUpperCase().replace('!', ''), r: '' });
     }
-    // The trinket the win gave: the last item, after the chips.
-    if (r.trinket) lines.push({ q: 1, l: `${r.trinket.toUpperCase()} TRINKET`, r: '' });
   } else {
     if (r.moment === 'match-lit') {
       lines.push({ q: 1, l: 'WINNING TILE', r: 'THROWN' });
@@ -881,7 +882,7 @@ export function receiptCopy(r, name) {
     }
     const chips = r.chips.filter((c) => !((r.jokerless && c === 'Jokerless') || (r.selfPick && c === 'Self-pick')));
     if (chips.length) details.push(chips.join(' · '));
-    if (r.trinket) details.push(`${r.trinket} trinket`);
+    if (r.trinket) details.push(`${r.trinket.label} trinket`);
   } else {
     if (r.handLine && r.away !== null) details.push(`${r.away} tile${r.away === 1 ? '' : 's'} from ${r.handLine}`);
     else if (stat) details.push(stat);

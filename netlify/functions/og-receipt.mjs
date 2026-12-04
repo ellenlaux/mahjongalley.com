@@ -13,6 +13,7 @@ import { Resvg } from '@resvg/resvg-js';
 import { COURIER_BOLD_B64, COURIER_REGULAR_B64, WIN_ART_B64, WORDMARK_B64 } from './og-receipt-assets.mjs';
 import { fetchPeek, withBoardRows, withSeatNames, withTopTen } from './peeks.mjs';
 import { HAS_ART, parseReceipt, receiptLines } from './receipt.mjs';
+import { TRINKET_ART } from './og-trinket-assets.mjs';
 
 // A SQUARE card: Messages lays it at full bubble width, so the whole slip
 // reads — the art, the lines, TOTAL (Ellen 2026-10-23).
@@ -59,6 +60,28 @@ function line(entry) {
 }
 
 const SLIP_W = 760;
+/** The trinket beside the header art: the box it is fitted into, how far
+ *  its left edge sits from the slip's middle, and its foot above the art
+ *  row's bottom. */
+const TRINKET_BOX = { w: 150, h: 170, fromMiddle: 118, foot: 44 };
+
+function trinketImg(id) {
+  const art = TRINKET_ART[id];
+  if (!art) return null;
+  const k = Math.min(TRINKET_BOX.w / art.w, TRINKET_BOX.h / art.h);
+  const w = Math.round(art.w * k);
+  const h = Math.round(art.h * k);
+  return {
+    type: 'img',
+    props: {
+      src: `data:image/svg+xml;base64,${art.b64}`,
+      width: w,
+      height: h,
+      // The row is the slip's inner width (SLIP_W less its 40px sides).
+      style: { position: 'absolute', left: (SLIP_W - 80) / 2 + TRINKET_BOX.fromMiddle, bottom: TRINKET_BOX.foot, transform: 'rotate(8deg)' },
+    },
+  };
+}
 export const ART_PX = 300;
 
 /** `hole`: leave the art's box empty (the card video composes the live
@@ -80,11 +103,16 @@ function slipRows(r, name, hole, link = null) {
   // The header art: the moment (when recorded), then the wordmark — the
   // way a shop's logo tops a receipt.
   if (HAS_ART.has(r.moment)) {
+    // The trinket the win gave stands beside the art, at its lower right
+    // (Ellen 2026-12-03: shown, not mentioned). Placed absolutely, so the
+    // art stays centred and the video's clip still lands in its hole.
+    const trinket = r.trinket ? trinketImg(r.trinket.id) : null;
     rows.push(
-      el('div', { display: 'flex', justifyContent: 'center', marginTop: -20, marginBottom: -16 }, [
+      el('div', { display: 'flex', position: 'relative', justifyContent: 'center', marginTop: -20, marginBottom: -16 }, [
         hole
           ? el('div', { display: 'flex', width: ART_PX, height: ART_PX })
           : { type: 'img', props: { src: `data:image/png;base64,${WIN_ART_B64[r.moment]}`, width: ART_PX, height: ART_PX } },
+        ...(trinket ? [trinket] : []),
       ]),
     );
   }
