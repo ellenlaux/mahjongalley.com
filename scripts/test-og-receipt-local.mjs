@@ -24,7 +24,7 @@ const SHUFFLE_HINTED_TOP = ['June', 'Daryl', 'Priya', 'Samantha Okafor-Lindqvi',
 const samples = {
   'named': [at('/receipt/heart-eyes?cat=2026&line=3&pts=30&pat=FFF+2026+222+6666&jl=1&sp=1&chips=self-pick,jokerless,streak-4&i=ABCD2345&d=2026-10-22'), 'DayRay'],
   'called': [at('/receipt/pouch-fill?cat=2026&line=3&pts=30&pat=FFF+2026+222+6666&chips=concealed&d=2026-10-22'), null],
-  // A win that gave a trinket: its drawing beside the header art.
+  // A win that gave a trinket: its last item, drawn in the points column.
   'trinket': [at('/receipt/pouch-fill?cat=2026&line=3&pts=30&pat=FFF+2026+222+6666&chips=concealed&tk=holiday26_snow_globe&i=ABCD2345&d=2026-12-03'), 'ElleBell'],
   // The longest win: both doubles, three chips, and the trinket's line.
   'trinket-full': [at('/receipt/heart-eyes?cat=2026&line=3&pts=30&pat=FFF+2026+222+6666&jl=1&sp=1&chips=open-play,concealed,streak-4&tk=holiday26_gingerbread_yellow&i=ABCD2345&d=2026-12-04'), 'ElleBell'],

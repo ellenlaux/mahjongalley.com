@@ -176,16 +176,29 @@ export function cardLayout(r, name) {
   return { tall: estimate > H - 80, slipW: SLIP_W };
 }
 
-function card(r, name, hole = false) {
+/** A tall slip on the STILL card is brought in to fit, down to this and
+ *  no smaller (the type must still read in a Messages bubble); past it
+ *  the slip runs off the bottom edge as before. The video card is never
+ *  scaled: its clip is composed into the slip's hole by position. */
+const FIT_MIN = 0.85;
+const FIT_TOP = 30;
+const FIT_BOTTOM = 24;
+
+function card(r, name, hole = false, fit = 1) {
   // A short slip (a loss, a plain win) sits centred on the card; a long
   // one (a win with the math and three chips) starts at the top and may
   // run off the bottom edge — still printing. Satori can't measure, so
   // the height is estimated from the line count.
   const { tall } = cardLayout(r, name);
+  const paper = slip(r, name, hole);
   return el(
     'div',
-    { width: W, height: H, display: 'flex', flexDirection: 'row', alignItems: tall ? 'flex-start' : 'center', justifyContent: 'center', backgroundColor: CREAM, paddingTop: tall ? 40 : 0, overflow: 'hidden' },
-    [slip(r, name, hole)],
+    { width: W, height: H, display: 'flex', flexDirection: 'row', alignItems: tall ? 'flex-start' : 'center', justifyContent: 'center', backgroundColor: CREAM, paddingTop: tall ? (fit < 1 ? FIT_TOP : 40) : 0,
+      // A scaled slip is clipped by the image's own edge: satori cuts
+      // `overflow: hidden` in the child's unscaled space, which took the
+      // foot off a slip that fits once scaled.
+      overflow: fit < 1 ? 'visible' : 'hidden' },
+    [fit < 1 ? el('div', { display: 'flex', transform: `scale(${fit})`, transformOrigin: 'top center' }, [paper]) : paper],
   );
 }
 
@@ -199,7 +212,15 @@ export async function slipHeight(r, name) {
 export { W as CARD_W, H as CARD_H };
 
 export async function renderReceiptCardPng(r, name, { hole = false } = {}) {
-  const svg = await satori(card(r, name, hole), { width: W, height: H, fonts: FONTS });
+  // The still card only: a slip a little too tall for the card (the
+  // trinket's row made the longest win one of them) is scaled to fit.
+  let fit = 1;
+  if (!hole && cardLayout(r, name).tall) {
+    const room = H - FIT_TOP - FIT_BOTTOM;
+    const tallness = await slipHeight(r, name);
+    if (tallness > H - 80) fit = Math.max(FIT_MIN, Math.min(1, room / tallness));
+  }
+  const svg = await satori(card(r, name, hole, fit), { width: W, height: H, fonts: FONTS });
   return new Resvg(svg, { fitTo: { mode: 'width', value: W } }).render().asPng();
 }
 
