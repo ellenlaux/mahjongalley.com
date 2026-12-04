@@ -52,36 +52,30 @@ function line(entry) {
   const left = [];
   if (entry.q !== undefined) left.push(el('div', { display: 'flex', width: 60, flexShrink: 0 }, `${entry.q}×`));
   left.push(el('div', { display: 'flex', flexShrink: 1 }, entry.l));
+  const art = entry.trinket ? trinketImg(entry.trinket) : null;
+  const right = art ?? el('div', { display: 'flex', flexShrink: 0 }, entry.r);
   return el(
     'div',
-    { display: 'flex', flexDirection: 'row', justifyContent: 'space-between', fontSize: 27, fontWeight: entry.bold ? 700 : 400, opacity: entry.dim ? 0.8 : 1, paddingLeft: entry.indent ? 60 : 0, marginTop: 2, marginBottom: 2 },
-    [el('div', { display: 'flex', flexDirection: 'row', flexShrink: 1, paddingRight: 12 }, left), el('div', { display: 'flex', flexShrink: 0 }, entry.r)],
+    { display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: art ? 'center' : 'flex-start', fontSize: 27, fontWeight: entry.bold ? 700 : 400, opacity: entry.dim ? 0.8 : 1, paddingLeft: entry.indent ? 60 : 0, marginTop: 2, marginBottom: 2 },
+    [el('div', { display: 'flex', flexDirection: 'row', flexShrink: 1, paddingRight: 12 }, left), right],
   );
 }
 
-const SLIP_W = 760;
-/** The trinket beside the header art: the box it is fitted into, how far
- *  its left edge sits from the slip's middle, and its foot above the art
- *  row's bottom. */
-const TRINKET_BOX = { w: 150, h: 170, fromMiddle: 118, foot: 44 };
+/** A trinket in the right column, where a price would be: the box its
+ *  drawing is fitted into. About two lines tall, so it reads. */
+const TRINKET_BOX = { w: 110, h: 66 };
 
 function trinketImg(id) {
   const art = TRINKET_ART[id];
   if (!art) return null;
   const k = Math.min(TRINKET_BOX.w / art.w, TRINKET_BOX.h / art.h);
-  const w = Math.round(art.w * k);
-  const h = Math.round(art.h * k);
   return {
     type: 'img',
-    props: {
-      src: `data:image/svg+xml;base64,${art.b64}`,
-      width: w,
-      height: h,
-      // The row is the slip's inner width (SLIP_W less its 40px sides).
-      style: { position: 'absolute', left: (SLIP_W - 80) / 2 + TRINKET_BOX.fromMiddle, bottom: TRINKET_BOX.foot, transform: 'rotate(8deg)' },
-    },
+    props: { src: `data:image/svg+xml;base64,${art.b64}`, width: Math.round(art.w * k), height: Math.round(art.h * k) },
   };
 }
+
+const SLIP_W = 760;
 export const ART_PX = 300;
 
 /** `hole`: leave the art's box empty (the card video composes the live
@@ -103,16 +97,11 @@ function slipRows(r, name, hole, link = null) {
   // The header art: the moment (when recorded), then the wordmark — the
   // way a shop's logo tops a receipt.
   if (HAS_ART.has(r.moment)) {
-    // The trinket the win gave stands beside the art, at its lower right
-    // (Ellen 2026-12-03: shown, not mentioned). Placed absolutely, so the
-    // art stays centred and the video's clip still lands in its hole.
-    const trinket = r.trinket ? trinketImg(r.trinket.id) : null;
     rows.push(
-      el('div', { display: 'flex', position: 'relative', justifyContent: 'center', marginTop: -20, marginBottom: -16 }, [
+      el('div', { display: 'flex', justifyContent: 'center', marginTop: -20, marginBottom: -16 }, [
         hole
           ? el('div', { display: 'flex', width: ART_PX, height: ART_PX })
           : { type: 'img', props: { src: `data:image/png;base64,${WIN_ART_B64[r.moment]}`, width: ART_PX, height: ART_PX } },
-        ...(trinket ? [trinket] : []),
       ]),
     );
   }

@@ -70,8 +70,8 @@ export const CHIPS = {
 /** Trinket id → name: the keepsake a win gives in the app (its
  *  `src/config/trinkets.ts`; keep the two lists in step). The link
  *  carries the id (`tk=holiday26_snow_globe`). The slip prints it as
- *  the win's last item (`1× SNOW GLOBE TRINKET`) AND shows its drawing
- *  beside the header art (Ellen 2026-12-04: the line and the picture).
+ *  the win's last item (`1× SNOW GLOBE TRINKET`) with its drawing in
+ *  the right column, where a price would be (Ellen 2026-12-04).
  *  The name printed is this list's, never the link's own words; it is
  *  also the link's description and the picture's alt text. Its drawing
  *  is `assets/trinkets/<id>.svg`. */
@@ -553,9 +553,10 @@ export function receiptLines(r, name) {
       if (streak) lines.push({ q: Number(streak[1]), l: 'WIN STREAK', r: '' });
       else lines.push({ q: 1, l: chip.toUpperCase().replace('!', ''), r: '' });
     }
-    // The trinket the win gave: the last item, after the chips. Its
-    // drawing stands beside the header art too (Ellen 2026-12-04).
-    if (r.trinket) lines.push({ q: 1, l: `${r.trinket.label.toUpperCase()} TRINKET`, r: '' });
+    // The trinket the win gave: the last item, after the chips, with
+    // its drawing in the right column where a price would be (Ellen
+    // 2026-12-04). `trinket` is the id, from the fixed list.
+    if (r.trinket) lines.push({ q: 1, l: `${r.trinket.label.toUpperCase()} TRINKET`, r: '', trinket: r.trinket.id });
   } else {
     if (r.moment === 'match-lit') {
       lines.push({ q: 1, l: 'WINNING TILE', r: 'THROWN' });
