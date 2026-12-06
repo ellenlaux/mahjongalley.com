@@ -104,6 +104,12 @@
     @keyframes print { to { transform: translateY(0) rotate(-1.5deg); } }
     @media (prefers-reduced-motion: reduce) { .receipt { animation: none; transform: rotate(-1.5deg); } }
     .moment { display: block; width: 170px; height: 170px; margin: -14px auto -6px; }
+    /* A trinket in the right column, where a price would be: about two
+       lines tall, the words level with its middle. */
+    /* The row holds its height before the drawing arrives, so the slip
+       doesn't grow under the print animation. */
+    .receipt .row.art { align-items: center; margin: 2px 0; min-height: 40px; }
+    .receipt .row.art img { display: block; max-width: 64px; max-height: 40px; width: auto; height: auto; }
     .receipt .logo { display: block; width: 190px; height: auto; margin: 0 auto 6px; color: var(--navy); }
     .receipt .c { text-align: center; }
     .receipt .big { font-size: 24px; font-weight: 700; line-height: 1.2; margin: 6px 0 4px; letter-spacing: 1px; }
@@ -257,7 +263,17 @@
           if (line.q !== undefined) left.appendChild(span(line.q + '\u00d7', 'qty'));
           left.appendChild(document.createTextNode(line.l));
           el.appendChild(left);
-          el.appendChild(span(line.r || ''));
+          // A trinket's drawing in place of a price. The id is from the
+          // function's fixed list; checked again here before it is a path.
+          if (line.trinket && /^[a-z0-9_]+$/.test(line.trinket)) {
+            el.className += ' art';
+            var art = document.createElement('img');
+            art.src = '/assets/trinkets/' + line.trinket + '.svg';
+            art.alt = '';
+            el.appendChild(art);
+          } else {
+            el.appendChild(span(line.r || ''));
+          }
         }
         parent.appendChild(el);
       }
