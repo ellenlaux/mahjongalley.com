@@ -90,6 +90,7 @@ export const TRINKETS = {
   holiday26_gift: 'Gift',
   holiday26_cracker: 'Cracker',
   holiday26_nutcracker: 'Nutcracker',
+  holiday26_nutcracker_green: 'Nutcracker',
   holiday26_stamp: 'Stamp',
   holiday26_cake: 'Cake',
   holiday26_bubbly: 'Bubbly',
