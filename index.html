@@ -118,9 +118,10 @@
       --cobalt: #536AFA;
       --pink: #FB79B9;
       --dim: #5A5F72;
-      /* Cards and question boxes: the cream, lightened. Tonal with the
-         page rather than white (Ellen 2026-12-11). */
-      --card: #F9F4EA;
+      /* Cards and question boxes: the cream, a shade deeper, so they sit
+         into the page rather than pop off it in white (Ellen's pick,
+         2026-12-11). */
+      --card: #EADDC6;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -210,6 +211,9 @@
     /* Cards in a row keep their links level, whatever their text length. */
     .home-facts .tile-card { display: flex; flex-direction: column; }
     .home-facts .tile-card .more { margin-top: auto; padding-top: 10px; }
+    /* The cobalt link text falls to about 3.3:1 on the deeper card, so the
+       words go navy and the colour stays in the arrow's hover. */
+    .home-facts .tile-card .more { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
     /* The guides were a bulleted list of bold links. As rows they read as
        a table of contents, and each is a full-width, 48px target. */
     .home-facts .guides { list-style: none; padding-left: 0; margin-top: 16px; display: grid; grid-template-columns: 1fr; column-gap: 32px; }
