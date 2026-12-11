@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Smart App Banner — the same id as every other page. -->
+  <meta name="apple-itunes-app" content="app-id=6769199909" />
+  <!-- The Daily: the page for the app's three daily games — the Daily
+       Shuffle, the Daily Read and the Daily Deal. It wears The Daily's own
+       colours and masthead (the Daily invite page's, daily-invite/index.html).
+       The names and lines are the app's DAILY_CHALLENGES (src/lib/theDaily.ts)
+       by way of netlify/functions/daily-invite.mjs: keep them in step. -->
+  <title>The Daily: three free daily mahjong games | Mahjong Alley</title>
+  <meta name="description" content="The Daily is three free American Mahjong games, new every day in Mahjong Alley: the Daily Shuffle, the Daily Read and the Daily Deal. Everyone gets the same three." />
+  <link rel="canonical" href="https://mahjongalley.com/daily/" />
+  <meta property="og:title" content="The Daily · Mahjong Alley" />
+  <meta property="og:description" content="Three free mahjong games, new every day: the Daily Shuffle, the Daily Read and the Daily Deal." />
+  <meta property="og:url" content="https://mahjongalley.com/daily/" />
+  <meta property="og:image" content="https://mahjongalley.com/assets/og-card.png?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mahjong Alley" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Daily · Mahjong Alley" />
+  <meta name="twitter:description" content="Three free mahjong games, new every day: the Daily Shuffle, the Daily Read and the Daily Deal." />
+  <meta name="twitter:image" content="https://mahjongalley.com/assets/og-card.png?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/favicon-180.png" />
+  <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
+  <link rel="preload" href="/assets/fonts/TAYNapili.otf" as="font" type="font/otf" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'TAY Napili';
+      src: url('/assets/fonts/TAYNapili.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('/assets/fonts/Inter-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('/assets/fonts/Inter-SemiBold.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('/assets/fonts/Inter-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      /* The Daily's colours (og-daily.mjs, daily-invite/index.html). */
+      --apricot: #F6BC74;
+      --orange: #CC6D00;
+      --cream: #F6F2EA;
+      --ink: #141414;
+      --dim: rgba(20, 20, 20, 0.7);
+      --cap: 17px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--apricot);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 16px 16px 32px;
+      -webkit-text-size-adjust: 100%;
+    }
+    .page { width: 100%; max-width: 480px; margin: 0 auto; }
+    .home {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .masthead {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      margin: 4px auto 0;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    /* The paper's dateline, between two rules. */
+    .dateline {
+      font-family: 'TAY Napili', 'Inter', sans-serif;
+      font-size: 17px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-align: center;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      padding: 9px 0 6px;
+      margin-top: 14px;
+      min-height: 42px;
+    }
+    .lede { font-size: 18px; line-height: 1.45; text-align: center; margin-top: 18px; }
+    .games { list-style: none; margin-top: 22px; }
+    .game {
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 18px 18px 8px;
+      margin-top: 12px;
+    }
+    /* THE DAILY — SHUFFLE, as the game's own screen wears it. */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      height: calc(var(--cap) * 1.75);
+      padding: 0 calc(var(--cap) * 7 / 16);
+      border-radius: 4px;
+      background: var(--orange);
+    }
+    /* Ellen's wordmark, printed in cream: the outline is the mask. */
+    .badge-mark {
+      display: block;
+      height: var(--cap);
+      background: var(--cream);
+      -webkit-mask: var(--mark) no-repeat center / contain;
+      mask: var(--mark) no-repeat center / contain;
+    }
+    .game h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.2px; line-height: 1.3; margin-top: 12px; }
+    .game p { font-size: 16px; line-height: 1.5; color: var(--dim); margin-top: 4px; }
+    .play {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 4px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 24px;
+      background: var(--ink);
+      color: var(--cream);
+    }
+    .hint { color: var(--dim); font-size: 14px; line-height: 1.5; text-align: center; margin-top: 14px; }
+    .footer { margin-top: 32px; text-align: center; line-height: 2; }
+    .footer a { color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .footer-sep { color: var(--dim); font-size: 13px; margin: 0 6px; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="home" href="/">‹ Mahjong Alley</a>
+    <img class="masthead" src="/assets/daily/TheDaily.png" alt="" aria-hidden="true" width="964" height="387" />
+    <h1 class="sr-only">The Daily</h1>
+    <p class="dateline" id="dateline"></p>
+
+    <p class="lede">Three mahjong games, new every day. Everyone gets the same three, so you can compare with friends.</p>
+
+    <ul class="games">
+      <li class="game">
+        <div class="badge" role="img" aria-label="The Daily Shuffle">
+          <span class="badge-mark" style="--mark: url(/assets/daily/TheDailyWordmarkShuffle.svg); width: calc(var(--cap) * 272.57 / 37)"></span>
+        </div>
+        <h2>Three hands, shuffled. Sort them out.</h2>
+        <p>Three hands from this year's card are mixed across three racks. Move the tiles until each rack is a Mahjong.</p>
+        <a class="play" data-route="daily-deal" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily&amp;mt=8">Play today's Shuffle ›</a>
+      </li>
+      <li class="game">
+        <div class="badge" role="img" aria-label="The Daily Read">
+          <span class="badge-mark" style="--mark: url(/assets/daily/TheDailyWordmarkRead.svg); width: calc(var(--cap) * 236.98 / 36)"></span>
+        </div>
+        <h2>Their exposures are showing. What are they playing?</h2>
+        <p>Look at the tiles a player has exposed and find the hands on the card they could be going for.</p>
+        <a class="play" data-route="daily-read" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily&amp;mt=8">Play today's Read ›</a>
+      </li>
+      <li class="game">
+        <div class="badge" role="img" aria-label="The Daily Deal">
+          <span class="badge-mark" style="--mark: url(/assets/daily/TheDailyWordmarkDeal.svg); width: calc(var(--cap) * 232.63 / 36)"></span>
+        </div>
+        <h2>One deal, same for everyone. Play it for score.</h2>
+        <p>A full game against three computer opponents, dealt the same way for every player that day.</p>
+        <a class="play" data-route="daily-table" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily&amp;mt=8">Play today's Deal ›</a>
+      </li>
+    </ul>
+
+    <a class="btn" id="get-app" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily&amp;mt=8">Get the app</a>
+    <p class="hint">The Daily is in Mahjong Alley, free on iPhone and iPad. Have the app already? The links above open today's games in it.</p>
+
+    <p class="footer">
+      <a href="/">Home</a>
+      <span class="footer-sep">·</span>
+      <a href="/support/">Support</a>
+      <span class="footer-sep">·</span>
+      <a href="/privacy/">Privacy</a>
+      <span class="footer-sep">·</span>
+      <a href="/terms/">Terms</a>
+    </p>
+  </main>
+
+  <script>
+    // Today is the Pacific day: the day the app and its server deal by
+    // (the app's dailyDate, src/lib/dailyDealAttempt.ts).
+    (function () {
+      var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+        'August', 'September', 'October', 'November', 'December'];
+
+      function todayPacific() {
+        try {
+          // en-CA formats a date as YYYY-MM-DD.
+          var s = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit',
+          }).format(new Date());
+          if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+        } catch (e) { /* fall through */ }
+        // Close enough without Intl: Pacific standard time, UTC-8.
+        return new Date(Date.now() - 8 * 3600 * 1000).toISOString().slice(0, 10);
+      }
+
+      var date = todayPacific();
+      var p = date.split('-');
+      var weekday = WEEKDAYS[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()];
+      document.getElementById('dateline').textContent =
+        weekday + ', ' + MONTHS[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0];
+
+      // Each game's link opens today's game in the app by the app's own
+      // scheme (app/+native-intent.tsx knows all three routes). A scheme
+      // link with no app to answer it is a dead end on iOS, so the tap is
+      // handled here: try the scheme, and if this page is still the one on
+      // screen a moment later, go to the App Store — the link's own href,
+      // which is also where it goes with no script at all.
+      var links = document.querySelectorAll('a.play');
+      Array.prototype.forEach.call(links, function (a) {
+        var store = a.href;
+        var scheme = 'mahjong://' + a.getAttribute('data-route') + '/' + date;
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          var started = Date.now();
+          location.href = scheme;
+          setTimeout(function () {
+            if (document.hidden || Date.now() - started > 2500) return;
+            location.href = store;
+          }, 1200);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
