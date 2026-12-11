@@ -52,7 +52,7 @@ function line(entry) {
   const left = [];
   if (entry.q !== undefined) left.push(el('div', { display: 'flex', width: 60, flexShrink: 0 }, `${entry.q}×`));
   left.push(el('div', { display: 'flex', flexShrink: 1 }, entry.l));
-  const art = entry.trinket ? trinketImg(entry.trinket) : null;
+  const art = entry.trinket ? trinketImg(entry.trinket, entry.tilt) : null;
   const right = art ?? el('div', { display: 'flex', flexShrink: 0 }, entry.r);
   return el(
     'div',
@@ -65,13 +65,19 @@ function line(entry) {
  *  drawing is fitted into. About two lines tall, so it reads. */
 const TRINKET_BOX = { w: 110, h: 66 };
 
-function trinketImg(id) {
+function trinketImg(id, tilt) {
   const art = TRINKET_ART[id];
   if (!art) return null;
   const k = Math.min(TRINKET_BOX.w / art.w, TRINKET_BOX.h / art.h);
   return {
     type: 'img',
-    props: { src: `data:image/svg+xml;base64,${art.b64}`, width: Math.round(art.w * k), height: Math.round(art.h * k) },
+    props: {
+      src: `data:image/svg+xml;base64,${art.b64}`,
+      width: Math.round(art.w * k),
+      height: Math.round(art.h * k),
+      // A lean for the piece that asks for one (receipt.mjs TRINKET_TILT).
+      ...(tilt ? { style: { transform: `rotate(${tilt}deg)`, marginRight: 14 } } : null),
+    },
   };
 }
 

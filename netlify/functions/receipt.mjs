@@ -75,6 +75,12 @@ export const CHIPS = {
  *  The name printed is this list's, never the link's own words; it is
  *  also the link's description and the picture's alt text. Its drawing
  *  is `assets/trinkets/<id>.svg`. */
+/** Degrees a trinket's drawing leans on the receipt. The icicle is so
+ *  thin that upright it reads as a mark; leaning, it reads as a thing
+ *  (Ellen 2026-12-11). The app's slip leans it the same
+ *  (`receiptTilt` in its `src/config/trinkets.ts`). */
+export const TRINKET_TILT = { holiday26_ornament_icicle: 20 };
+
 export const TRINKETS = {
   holiday26_ornament: 'Ornament',
   holiday26_candy_cane: 'Candy cane',
@@ -569,7 +575,10 @@ export function receiptLines(r, name) {
     // The trinket the win gave: the last item, after the chips, with
     // its drawing in the right column where a price would be (Ellen
     // 2026-12-04). `trinket` is the id, from the fixed list.
-    if (r.trinket) lines.push({ q: 1, l: `${r.trinket.label.toUpperCase()} TRINKET`, r: '', trinket: r.trinket.id });
+    if (r.trinket) {
+      const tilt = TRINKET_TILT[r.trinket.id];
+      lines.push({ q: 1, l: `${r.trinket.label.toUpperCase()} TRINKET`, r: '', trinket: r.trinket.id, ...(tilt ? { tilt } : null) });
+    }
   } else {
     if (r.moment === 'match-lit') {
       lines.push({ q: 1, l: 'WINNING TILE', r: 'THROWN' });
