@@ -198,7 +198,7 @@
          (the script at the end of the page). -->
     <div class="app-buttons">
       <a class="btn btn-primary" id="get-app" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-trinkets&amp;mt=8">Get the app</a>
-      <a class="btn btn-secondary" id="open-app" href="mahjong://shop?view=trinkets" hidden>Open in the app</a>
+      <a class="btn btn-secondary" id="open-app" href="mahjong://shop?view=trinkets&amp;via=site" hidden>Open in the app</a>
     </div>
 
     <div class="answer">
@@ -295,9 +295,10 @@
     // It uses the app's own scheme, not the https /shop link: Safari keeps a
     // tap on a link to this same site inside Safari, and /shop redirects back
     // here. The scheme's first word is the route (`mahjong://shop`), so an app
-    // from before app PR 884 opens the Shop and ignores the view; 884 on
-    // opens Trinkets. Only an iPhone or iPad can have the app (an iPad says
-    // "Macintosh" but has touch points), so the button shows only there. A
+    // from before app PR 884 opens the Shop and ignores the rest; 884 on
+    // opens Trinkets. `via=site` tells the app's analytics it came from here.
+    // Only an iPhone or iPad can have the app (an iPad says "Macintosh" but
+    // has touch points), so the button shows only there. A
     // scheme link with no app to answer it is a dead end in Safari ("cannot
     // open the page"): try it, and if this page is still the one on screen a
     // moment later, go to the App Store instead. `document.hidden`, or the
