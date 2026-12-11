@@ -5,11 +5,13 @@
       {
         "appIDs": ["75U942X75Y.com.ellenlaux.mahjongalley"],
         "appID": "75U942X75Y.com.ellenlaux.mahjongalley",
-        "paths": ["/join/*", "/invite/*", "/daily-deal/*", "/code/*"],
+        "paths": ["/join/*", "/invite/*", "/daily-deal/*", "/daily", "/daily/*", "/code/*"],
         "components": [
           { "/": "/join/*", "comment": "table invite codes" },
           { "/": "/invite/*", "comment": "friend referral codes" },
           { "/": "/daily-deal/*", "comment": "a Daily Deal, by date" },
+          { "/": "/daily", "comment": "The Daily (needs app PR 875 on phones first)" },
+          { "/": "/daily/*", "comment": "The Daily and its three game pages" },
           { "/": "/code/*", "comment": "old promo-code links — the app opens Home" }
         ]
       }
