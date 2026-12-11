@@ -115,7 +115,12 @@
       text-align: center;
       border-top: 2px solid var(--ink);
       border-bottom: 2px solid var(--ink);
-      padding: 9px 0 6px;
+      /* TAY Napili's capitals sit low in its line: 13px tall on a 17px
+         line, with 4.5px of empty line under the baseline. The padding
+         makes up the difference so the capitals stand 12px from each
+         rule. Measured in the browser, not guessed. */
+      line-height: 17px;
+      padding: 13px 0 8px;
       margin-top: 14px;
       min-height: 42px;
     }
