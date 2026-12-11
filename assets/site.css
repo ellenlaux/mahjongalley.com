@@ -372,3 +372,79 @@ a:focus-visible, summary:focus-visible {
 /* Cards in a row keep their links level, whatever their text length. */
 .tile-card { display: flex !important; flex-direction: column; }
 .tile-card .more { margin-top: auto; padding-top: 10px; }
+
+/* ---- Tiles in the guides (2026-12-11) ----
+   The app's own tile art (MA Classic), so a guide shows the tile it names.
+   A row is a label and its tiles; nine across still fits a phone. */
+.tiles-fig { margin-top: 20px; }
+.tile-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.tile-label { flex: none; width: 64px; font-size: 14px; font-weight: 600; color: var(--dim); }
+.tile-set { display: flex; gap: 4px; min-width: 0; }
+.tile-set img { display: block; width: 44px; height: auto; flex: 0 1 44px; min-width: 0; }
+.tiles-fig figcaption { font-size: 14px; color: var(--dim); margin-top: 10px; }
+@media (max-width: 560px) {
+  /* Nine tiles and a label side by side would shrink the tiles to dots:
+     the label sits above its row. */
+  .tile-row { flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 12px; }
+  .tile-label { width: auto; }
+  .tile-set { gap: 3px; width: 100%; }
+  .tile-set img { width: 11%; flex: 0 1 11%; max-width: 44px; }
+}
+
+/* ---- The Charleston, drawn (2026-12-11) ----
+   Three small tables seen from above: your seat is the dark one, and the
+   arrow shows where your three tiles go. */
+.charleston-fig { margin-top: 20px; }
+.charleston-fig .passes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 480px; }
+.charleston-fig .pass { text-align: center; }
+.charleston-fig svg { display: block; width: 100%; height: auto; }
+.charleston-fig .table { fill: var(--card); }
+.charleston-fig .seat { fill: rgba(26, 26, 46, 0.22); }
+.charleston-fig .seat.you { fill: var(--navy); }
+.charleston-fig .arrow { fill: none; stroke: var(--cobalt); stroke-width: 5; stroke-linecap: round; }
+.charleston-fig .arrowhead { fill: var(--cobalt); }
+.charleston-fig .pass-name { display: block; font-size: 16px; font-weight: 700; margin-top: 2px; }
+.charleston-fig figcaption { font-size: 14px; color: var(--dim); margin-top: 10px; max-width: 480px; }
+
+/* ---- The comparison table on a phone (2026-12-11) ----
+   Eight columns scrolled sideways behind a pinned name. Under 720px each
+   app is a card instead: its name, then each fact with its column's name
+   beside it (the td's data-label). The table stays a table to a screen
+   reader; only its drawing changes. */
+@media (max-width: 720px) {
+  .table-scroll { overflow: visible; background: none; border-radius: 0; }
+  table { min-width: 0; display: block; font-size: 15px; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  tbody { display: block; }
+  tbody tr {
+    display: block;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 14px 16px 6px;
+    margin-top: 12px;
+  }
+  tbody tr:first-child { margin-top: 0; }
+  tbody th[scope="row"] {
+    display: block;
+    position: static;
+    min-width: 0;
+    box-shadow: none;
+    background: none;
+    border-bottom: none;
+    padding: 0 0 6px;
+    font-size: 18px;
+  }
+  tbody td {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    column-gap: 12px;
+    padding: 8px 0;
+    border-bottom: none;
+    border-top: 1px solid var(--line);
+    background: none !important;
+  }
+  tbody td::before { content: attr(data-label); font-weight: 600; color: var(--dim); }
+  /* Ours is marked by a rule down its side, since the row tint is gone. */
+  tbody tr:has(th.us) { box-shadow: inset 4px 0 0 var(--pink); }
+  th.us { background: none !important; }
+}
