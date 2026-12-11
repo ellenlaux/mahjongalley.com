@@ -8,9 +8,9 @@
        installed. The id matches APP_STORE_ID in the app repo
        (src/config/appStore.ts); keep the two in sync if the listing moves. -->
   <meta name="apple-itunes-app" content="app-id=6769199909" />
-  <title>The Daily Deal · Mahjong Alley</title>
+  <title>The Daily Shuffle · Mahjong Alley</title>
   <meta name="description" content="One puzzle a day. 42 tiles, three racks. Find three Mahjongs." />
-  <meta property="og:title" content="The Daily Deal" />
+  <meta property="og:title" content="The Daily Shuffle" />
   <meta property="og:description" content="One puzzle a day. Find three Mahjongs." />
   <!-- og:image is what makes iMessage/WhatsApp render a rich card at all —
        without it a texted invite link shows as bare text. Absolute URL
@@ -21,7 +21,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mahjong Alley" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="The Daily Deal" />
+  <meta name="twitter:title" content="The Daily Shuffle" />
   <meta name="twitter:description" content="One puzzle a day. Find three Mahjongs." />
   <meta name="twitter:image" content="https://mahjongalley.com/assets/og-card.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
@@ -170,11 +170,11 @@
         <path d="M44.0559 53.28L44.2959 52.608C47.6079 52.176 49.5279 49.584 51.3519 44.736L64.4079 10.032L64.3599 9.98401L46.6959 33.984C42.5679 49.776 31.2879 65.28 16.9839 65.28C-6.72813 65.28 -4.18413 30.96 15.7839 30.96C20.6799 30.96 25.3839 33.984 25.3839 36.864C25.3839 37.584 24.9999 38.16 24.3279 38.16C21.7359 38.16 23.4159 32.304 16.9359 32.304C8.53587 32.304 3.11187 41.28 3.11187 49.632C3.11187 57.12 6.99987 64.08 16.6479 64.08C33.8799 64.08 43.4799 39.312 44.2479 22.32C44.4879 16.8 43.8159 11.904 42.1839 8.92801C39.6879 15.36 38.5839 18.96 36.0399 25.44C30.3279 39.792 26.2479 54.24 13.5759 54.24C9.73587 54.24 7.81587 51.936 7.81587 50.112C7.81587 49.344 8.34387 48.864 8.91987 48.864C10.9359 48.864 10.1199 53.04 12.7119 53.04C23.5599 53.04 36.5199 19.056 41.4159 7.82401C40.2159 6.28801 38.5839 5.47201 36.5679 5.47201C27.9279 5.47201 22.2639 18 22.2639 24C22.2639 27.888 23.3199 30.432 25.5759 30.432C26.5839 30.432 26.9199 29.28 26.9199 28.608C26.9199 28.176 27.0639 27.552 27.7839 27.552C28.5519 27.552 28.6479 28.368 28.6479 28.608C28.6479 30 27.4959 31.536 25.5759 31.536C21.7839 31.536 18.9039 27.696 18.9039 22.608C18.9039 14.064 26.8719 4.32001 37.0479 4.32001C45.3519 4.32001 47.9919 13.728 47.9919 21.696C47.9919 25.008 47.6559 28.32 47.0319 31.632L66.1359 5.28001H73.7679L73.5279 5.95201C70.5999 6.24001 69.5439 8.06401 66.5199 15.984L55.4799 44.784C53.8479 49.056 53.8479 52.224 57.3999 52.608L57.1599 53.28H44.0559Z" fill="currentColor"/>
       </svg>
     </h1>
-    <p class="invite-headline" id="headline">The Daily Deal</p>
+    <p class="invite-headline" id="headline">The Daily Shuffle</p>
     <p class="sub" id="subline"><span class="tagline">Find three Mahjongs</span>One puzzle a day. 42 tiles, three racks.</p>
 
     <div id="deal" hidden>
-      <p class="code-label">The deal for</p>
+      <p class="code-label">The shuffle for</p>
       <p class="deal-date" id="deal-date"></p>
     </div>
 
@@ -187,7 +187,9 @@
       <a class="btn btn-secondary" id="open-app" href="#" hidden>Open in the app</a>
     </div>
 
-    <p class="hint" id="hint" hidden>New here? Get the app, then tap this link again. Have the app already? Tap “Open in the app” to play this deal.</p>
+    <p class="hint" id="hint" hidden>New here? Get the app, then tap this link again. Have the app already? Tap “Open in the app” to play this shuffle.</p>
+
+    <p class="hint"><a href="/daily/" style="color: var(--cobalt); font-weight: 600; text-decoration: none;">See all three games in The Daily ›</a></p>
 
     <p class="footer">
       <a href="/support/">Support</a>
@@ -201,10 +203,13 @@
   </main>
 
   <script>
-    // /daily-deal/2026-09-29 — a shared Daily Deal result. Served through
-    // a _redirects rewrite, so the date is read from the live path. With
-    // no date, or one that is not a date, the link is to today's deal:
-    // the day in Phoenix, which is the day the app deals by.
+    // /daily-deal/2026-09-29 — a Daily SHUFFLE, by date. The path keeps the
+    // puzzle's first name (it was "the Daily Deal" until 2026-10-14; the
+    // app's route and scheme for the Shuffle are still daily-deal, and the
+    // game now called the Daily Deal is daily-table). Served through a
+    // _redirects rewrite, so the date is read from the live path. With no
+    // date, or one that is not a date, the link is to today's shuffle:
+    // the Pacific day, which is the day the app deals by.
     (function () {
       var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
         'August', 'September', 'October', 'November', 'December'];
@@ -217,22 +222,22 @@
         return t.getUTCFullYear() === y && t.getUTCMonth() === mo - 1 && t.getUTCDate() === d;
       }
 
-      function todayInPhoenix() {
+      function todayPacific() {
         try {
           // en-CA formats a date as YYYY-MM-DD.
           return new Intl.DateTimeFormat('en-CA', {
-            timeZone: 'America/Phoenix', year: 'numeric', month: '2-digit', day: '2-digit',
+            timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit',
           }).format(new Date());
         } catch (e) {
-          // Phoenix keeps one offset all year: UTC-7.
-          return new Date(Date.now() - 7 * 3600 * 1000).toISOString().slice(0, 10);
+          // Close enough without Intl: Pacific standard time, UTC-8.
+          return new Date(Date.now() - 8 * 3600 * 1000).toISOString().slice(0, 10);
         }
       }
 
       var m = location.pathname.match(/^\/daily-deal\/([^/]+)\/?$/);
       var asked = m ? m[1] : '';
       var given = realDate(asked);
-      var date = given ? asked : todayInPhoenix();
+      var date = given ? asked : todayPacific();
 
       if (given) {
         var p = date.split('-');
