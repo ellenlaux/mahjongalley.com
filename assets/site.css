@@ -126,13 +126,13 @@ body.content {
 @media (hover: hover) { .header-get:hover { opacity: 0.8; } }
 /* Every rule below that touches the menu says .site-header .site-nav: the
    home page's own menu is a .site-nav too, and these must not move it. */
-/* 720px and wider: one line, wordmark | menu … Get the app. The three need
-   about 690px, so the menu's spacing came down from 18px; the row doesn't
+/* 720px and wider: one line, wordmark | menu … Get the app. The row doesn't
    wrap, so a late-loading font can't drop the button onto a line of its
-   own. */
+   own. The menu is three links since FAQ and Compare apps moved to the
+   footer only (Ellen 2026-12-11), so it keeps the 18px spacing. */
 @media (min-width: 720px) {
   .site-header .wrap { flex-wrap: nowrap; column-gap: 12px; }
-  .site-header .site-nav { column-gap: 14px; margin-left: auto; }
+  .site-header .site-nav { margin-left: auto; }
 }
 /* Narrower: Get the app sits on the wordmark's line, at the right, and the
    menu takes the line below. */
