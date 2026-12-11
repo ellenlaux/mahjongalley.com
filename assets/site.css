@@ -550,6 +550,36 @@ a:focus-visible, summary:focus-visible {
 .release-summary { font-size: 18px; line-height: 1.55; margin-top: 10px !important; }
 .release h3 { margin-top: 22px; }
 
+/* ---- Holiday jokers (2026-12-11) ----
+   One card per holiday, its jokers standing in a row with their names
+   under them; the cards sit side by side when there's room. */
+.joker-sets { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.joker-set { flex: 1 1 auto; background: var(--card); border-radius: 16px; padding: 14px 16px 12px; }
+.article .joker-set h3 { margin-top: 0; font-size: 16px; color: var(--dim); }
+.joker-set ul { list-style: none; padding-left: 0 !important; margin-top: 10px !important; display: flex; gap: 14px; }
+.joker-set li { margin: 0; }
+.joker-set figure { margin: 0; text-align: center; }
+.joker-set img { display: block; height: 96px; width: auto; margin: 0 auto; }
+.joker-set figcaption { font-size: 14px; font-weight: 600; margin-top: 6px; }
+/* From 720px the three holidays share one line: the tiles stay at their
+   phone size so two sets of three and Kwanzaa's one fit the column. */
+@media (min-width: 720px) {
+  .joker-sets { flex-wrap: nowrap; }
+  .joker-set { padding: 14px 14px 12px; }
+  .joker-set ul { gap: 10px; }
+  .joker-set img { height: 92px; }
+  .joker-set figcaption { white-space: nowrap; }
+}
+
+/* The gift screen's three boxes, labelled. */
+.gift-fig { margin: 20px 0 8px; }
+.gift-row { list-style: none; padding: 18px 16px 14px !important; margin: 0 !important; display: flex; justify-content: center; gap: 24px; background: var(--card); border-radius: 16px; }
+.gift-row li { margin: 0; text-align: center; }
+.gift-row img { display: block; height: 72px; width: auto; margin: 0 auto; }
+.gift-row span { display: block; font-size: 14px; font-weight: 600; margin-top: 6px; }
+.gift-fig figcaption { font-size: 14px; color: var(--dim); margin-top: 10px; text-align: center; }
+@media (min-width: 720px) { .gift-row img { height: 88px; } }
+
 @media (prefers-reduced-motion: reduce) {
   .asset { transition: none; }
   .asset:active, .asset:hover { transform: none; }

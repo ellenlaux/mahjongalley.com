@@ -14,6 +14,7 @@ Mahjong Alley is made by Elevate Games LLC and has been on the Apple App Store s
 - Daily games: The Daily is three free games, new every day at midnight Pacific time and the same for every player: the Daily Shuffle, the Daily Read and the Daily Deal. They are designed to make you a better player. See https://mahjongalley.com/daily/
 - Account: optional. Guests can play solo, take the lessons, play The Daily and join a friend's table. Make an account (Sign in with Apple or Google) to add friends and show up on leaderboards.
 - Trinkets: small keepsakes won by playing. Every win, solo or online, gives one, wrapped as a gift to open. Up to 3 show on your rack, and players at an online table see them. They come in seasonal sets (Holiday 2026 now); once a set ends you keep what you won. Trinkets can't be bought, and they can be turned off in Settings. See https://mahjongalley.com/trinkets/
+- Holiday jokers: seven joker tile designs for MA Classic tiles, three for Hanukkah (Gelt, Menorah, Dreidel), three for Christmas (Holly, Tree stamp, Snow globe) and one for Kwanzaa (Kinara). From December 4, 2026 through January 1, 2027, every puzzle finished in The Daily on its day, win or lose, gives a gift: the player picks a holiday and unwraps its next joker. Up to three a day; free; kept after the season. See https://mahjongalley.com/holiday-jokers/
 - Developer: Elevate Games LLC, an independent studio in Phoenix, Arizona. About and press: https://mahjongalley.com/about/
 - Latest version: 1.7.5, December 10, 2026. Every version and what it added: https://mahjongalley.com/release-notes/
 - Download: https://apps.apple.com/app/id6769199909
@@ -56,6 +57,7 @@ Mahjong Alley is made by Elevate Games LLC and has been on the Apple App Store s
 - [The Daily Read](https://mahjongalley.com/daily/read/): the three-minute daily puzzle about reading an opponent's exposures; scoring, hints and ranking
 - [The Daily Deal](https://mahjongalley.com/daily/deal/): one full game a day against three Expert opponents on the same deal as everyone; what counts and how it ranks
 - [Trinkets](https://mahjongalley.com/trinkets/): what trinkets are at a mahjong table, why players keep them, and how you win them in Mahjong Alley
+- [Holiday jokers](https://mahjongalley.com/holiday-jokers/): the seven holiday jokers for Hanukkah, Christmas and Kwanzaa, how to unwrap one by finishing a puzzle in The Daily, and when the season ends
 
 ## About the app
 
