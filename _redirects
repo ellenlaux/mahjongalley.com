@@ -22,6 +22,14 @@
 /invite/*    /.netlify/functions/invite-preview   200
 /og/join/*   /.netlify/functions/og-image         200
 /og/invite/* /.netlify/functions/og-image         200
+# The BARE address, no date, is The Daily: in the app /daily-deal is the
+# hub (its first name), and it is the link to give anything that must open
+# the app at The Daily (an App Store event), because /daily-deal/* is in
+# the app-links file and /daily/ is not. On the web it goes to The Daily's
+# page. Forced (!) because a real file sits at /daily-deal/index.html. It
+# must stay ABOVE the dated rule; a dated link is untouched.
+/daily-deal    /daily/                            302!
+/daily-deal/   /daily/                            302!
 /daily-deal/*  /daily-deal/index.html              200
 #
 # /receipt/<moment>?… is a shared GAME — a win, a loss, a wall game — as a

@@ -421,6 +421,17 @@
     .footer { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
     .footer a { color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; padding: 6px 0; }
     /* ---- A game's own page (daily/shuffle, daily/read, daily/deal) ---- */
+    /* The game as it looks in the app: a portrait screenshot in a plain
+       phone outline. (A landscape one can sit beside it later.) */
+    .preview { margin: 30px auto 0; max-width: 300px; }
+    .preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 6px solid var(--ink);
+      border-radius: 38px;
+      background: var(--cream);
+    }
     .section-link { display: block; width: 150px; margin: 10px auto 0; }
     .section-link img { display: block; width: 100%; height: auto; }
     .hero { text-align: center; margin-top: 22px; }
@@ -473,6 +484,9 @@
       <p class="lede">A free puzzle every day that teaches you the hands on the card.</p>
       <a class="btn play" data-route="daily-deal" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily-shuffle&amp;mt=8">Play today's Shuffle</a>
       <p class="hint">Opens in Mahjong Alley, free on iPhone and iPad. Don't have the app? The button takes you to the App Store.</p>
+      <figure class="preview">
+        <img src="/assets/daily/preview-shuffle-portrait.jpg" alt="The Daily Shuffle in the app: three racks of 14 mixed tiles, four hearts for lives, a clock, and a Mahjong button." width="780" height="1691" loading="lazy" />
+      </figure>
     </div>
 
     <section class="more" aria-labelledby="what">

@@ -437,6 +437,17 @@
     .footer { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
     .footer a { color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; padding: 6px 0; }
     /* ---- A game's own page (daily/shuffle, daily/read, daily/deal) ---- */
+    /* The game as it looks in the app: a portrait screenshot in a plain
+       phone outline. (A landscape one can sit beside it later.) */
+    .preview { margin: 30px auto 0; max-width: 300px; }
+    .preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 6px solid var(--ink);
+      border-radius: 38px;
+      background: var(--cream);
+    }
     .section-link { display: block; width: 150px; margin: 10px auto 0; }
     .section-link img { display: block; width: 100%; height: auto; }
     .hero { text-align: center; margin-top: 22px; }
@@ -489,6 +500,9 @@
       <p class="lede">A full game every day against three Expert opponents, on the same tiles as every other player.</p>
       <a class="btn play" data-route="daily-table" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily-deal&amp;mt=8">Play today's Deal</a>
       <p class="hint">Opens in Mahjong Alley, free on iPhone and iPad. Don't have the app? The button takes you to the App Store.</p>
+      <figure class="preview">
+        <img src="/assets/daily/preview-deal-portrait.jpg" alt="The Daily Deal in the app: a game in progress, with discards on the table, three opponents' racks and your own tiles." width="780" height="1691" loading="lazy" />
+      </figure>
     </div>
 
     <section class="more" aria-labelledby="what">
