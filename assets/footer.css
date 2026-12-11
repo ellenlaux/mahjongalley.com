@@ -1,0 +1,97 @@
+/* The site footer (Ellen 2026-12-11): the links in named groups, so a page
+   like Holiday jokers or Trinkets has a home under "In-app events".
+
+   One file for every page that has the footer: the article pages (which
+   also load site.css) and The Daily's pages (which don't). So it carries
+   its own colours instead of reading site.css's variables, and its own
+   class names, so neither page family's styles reach into it.
+
+   The markup is copied into each page (the site has no templates). To add
+   or move a link, change it in every page: `grep -l 'class="site-footer"'`
+   lists them. */
+
+.site-footer {
+  margin-top: 48px;
+  padding: 40px 0 48px;
+  background: #EADDC6; /* site.css --card: the cream, a shade deeper */
+  color: #1A1A2E;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+}
+.site-footer .footer-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.site-footer .footer-home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.site-footer .footer-home img { display: block; height: 28px; width: auto; }
+
+/* Two groups to a row on a phone, all four in one row once they fit. */
+.site-footer .footer-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 24px;
+  margin-top: 20px;
+}
+@media (min-width: 720px) {
+  .site-footer .footer-groups { grid-template-columns: repeat(4, 1fr); }
+}
+.site-footer .footer-head {
+  margin: 0 0 4px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #1A1A2E;
+}
+.site-footer .footer-group ul { list-style: none; margin: 0; padding: 0; }
+.site-footer .footer-group li { margin: 0; padding: 0; }
+/* Navy on the card colour (cobalt is too light on it). A list of links
+   reads as links without an underline; the underline comes on hover, and
+   marks the page you're on. */
+.site-footer .footer-group a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #1A1A2E;
+  font-weight: 500;
+  text-decoration: none;
+}
+@media (pointer: fine) {
+  .site-footer .footer-group a { min-height: 34px; }
+}
+.site-footer .footer-group a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #FB79B9;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+@media (hover: hover) {
+  .site-footer .footer-group a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+.site-footer .footer-group a:active { opacity: 0.7; }
+.site-footer a:focus-visible {
+  outline: 3px solid #1A1A2E;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.site-footer .footer-note {
+  margin: 32px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(26, 26, 46, 0.12);
+  max-width: 560px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #5A5F72; /* site.css --dim: 4.7:1 on the card colour */
+}

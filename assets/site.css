@@ -337,15 +337,7 @@ td.us, th.us { background: #ECD1C4; }
 }
 .btn-primary { background: var(--cobalt); color: #fff !important; }
 
-/* ---- Footer ---- */
-.site-footer {
-  padding: 32px 0 40px;
-  font-size: 14px;
-  color: var(--dim);
-}
-.site-footer .links { display: flex; flex-wrap: wrap; gap: 0 16px; }
-.site-footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cobalt); font-weight: 600; text-decoration: none; }
-.site-footer .independence { margin-top: 14px; line-height: 1.5; max-width: 560px; }
+/* ---- Footer ---- lives in footer.css: The Daily's pages share it. */
 
 @media (max-width: 480px) {
   h1 { font-size: 30px; }
@@ -603,7 +595,9 @@ a:focus-visible, summary:focus-visible {
    drawn. */
 .toc-side { display: none; }
 @media (min-width: 1200px) {
-  .toc-side { display: block; position: fixed; top: 112px; left: calc(50% - 360px - 40px - 180px); width: 180px; margin: 0; }
+  .toc-side { display: block; position: fixed; top: 112px; left: calc(50% - 360px - 40px - 180px); width: 180px; margin: 0; max-height: calc(100vh - 140px); overflow-y: auto; transition: opacity 150ms ease-out, visibility 150ms; }
+  /* toc-side.js: the list steps aside once the footer reaches it. */
+  .toc-side.is-past { opacity: 0; visibility: hidden; }
   .toc-side .toc-label { margin: 0 0 6px; }
   .toc-side ul { display: block; margin: 0; }
   .toc-side li { margin: 0; }
@@ -611,6 +605,7 @@ a:focus-visible, summary:focus-visible {
   .article .toc-side a:hover { color: var(--navy); }
   .article .toc-side a[aria-current="true"] { color: var(--navy); border-left-color: var(--pink); }
 }
+@media (prefers-reduced-motion: reduce) { .toc-side { transition: none; } }
 
 /* ---- Release notes (2026-12-11) ----
    One collapsible entry per release, newest first and the only one open
