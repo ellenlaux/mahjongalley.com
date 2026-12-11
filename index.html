@@ -160,8 +160,46 @@
     .btn:active { transform: scale(0.98); opacity: 0.85; }
     @media (hover: hover) { .btn:hover { opacity: 0.9; } }
     @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
-    .home-facts { text-align: left; padding-top: 8px; font-size: 16px; line-height: 1.6; }
-    .home-facts h2:first-child { margin-top: 8px; }
+    .home-facts { text-align: left; padding-top: 24px; font-size: 16px; line-height: 1.6; }
+    /* Below the fold the page had one voice at one size (22 / 17 / 16), so
+       nothing led. Its first heading is the page's real headline: it takes
+       the content pages' h1 face and size, and its paragraph their lede. */
+    .home-facts .home-title {
+      font-family: 'TAY Barro', 'Inter', -apple-system, sans-serif;
+      font-weight: normal;
+      font-size: 36px;
+      line-height: 1.15;
+      letter-spacing: -0.3px;
+      margin-top: 8px;
+    }
+    .home-facts .lede { font-size: 18px; line-height: 1.55; color: var(--dim); margin-top: 12px; }
+    /* Sections stand apart: more air over a heading than under it. */
+    .home-facts h2 { margin-top: 56px; }
+    .home-facts .grid { margin-top: 24px; }
+    /* Cards in a row keep their links level, whatever their text length. */
+    .home-facts .tile-card { display: flex; flex-direction: column; }
+    .home-facts .tile-card .more { margin-top: auto; padding-top: 10px; }
+    /* The guides were a bulleted list of bold links. As rows they read as
+       a table of contents, and each is a full-width, 48px target. */
+    .home-facts .guides { list-style: none; padding-left: 0; margin-top: 16px; display: grid; grid-template-columns: 1fr; column-gap: 32px; }
+    .home-facts .guides li { margin-top: 0; border-bottom: 1px solid var(--line); }
+    .home-facts .guides a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 48px;
+      padding: 8px 0;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .home-facts .guides a::after { content: '→'; color: var(--cobalt); flex: none; }
+    .home-facts .guides a:hover { text-decoration: none; color: var(--cobalt); }
+    .home-facts .cta { margin-top: 56px; }
+    @media (min-width: 640px) {
+      .home-facts .home-title { font-size: 44px; }
+      .home-facts .guides { grid-template-columns: 1fr 1fr; }
+    }
     .card {
       width: 100%;
       max-width: 420px;
@@ -271,8 +309,8 @@
   </section>
 
   <div class="article wrap home-facts" id="about">
-    <h2>American Mahjong, the way it's played at the table</h2>
-    <p>Mahjong Alley is American Mahjong for iPhone and iPad, played on the 2026 card. You get all 152 tiles, a real Charleston, jokers, calling and exposures, and scoring. Play by standard rules, or switch on House Rules for blanks. It's free, with no ads and no subscription.</p>
+    <h2 class="home-title">American Mahjong, the way it's played at the table</h2>
+    <p class="lede">Mahjong Alley is American Mahjong for iPhone and iPad, played on the 2026 card. You get all 152 tiles, a real Charleston, jokers, calling and exposures, and scoring. Play by standard rules, or switch on House Rules for blanks. It's free, with no ads and no subscription.</p>
 
     <div class="grid">
       <a class="tile-card" href="/learn/">
@@ -319,7 +357,7 @@
     <p><a href="/faq/">More questions and answers →</a></p>
 
     <h2>Guides</h2>
-    <ul>
+    <ul class="guides">
       <li><a href="/learn/how-to-play/">How to play American Mahjong</a></li>
       <li><a href="/learn/charleston/">The Charleston, pass by pass</a></li>
       <li><a href="/learn/jokers/">Joker rules in American Mahjong</a></li>
