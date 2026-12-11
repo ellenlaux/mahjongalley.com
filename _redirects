@@ -57,3 +57,13 @@
 # when codes come back as Apple's In-App Purchase offer codes.
 /code/*        /index.html                          200
 /og/code/*     /assets/og-card.png                  302
+#
+# /shop?view=trinkets is the App Store's Holiday Trinkets event link (Ellen
+# 2026-12-11). With the app installed, the app-links file hands /shop to
+# the app: the Shop on Trinkets (app PR 884), or just the Shop on an older
+# phone. Every version of the app has a Shop, so no phone lands on an error,
+# which a new /trinkets app link would have given phones not yet updated.
+# Without the app, it is the Trinkets page. 302, not 301: the address may
+# change. The client's own query string comes along, harmlessly.
+/shop          /trinkets/                           302
+/shop/         /trinkets/                           302

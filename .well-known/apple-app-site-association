@@ -5,14 +5,13 @@
       {
         "appIDs": ["75U942X75Y.com.ellenlaux.mahjongalley"],
         "appID": "75U942X75Y.com.ellenlaux.mahjongalley",
-        "paths": ["/join/*", "/invite/*", "/daily-deal/*", "/code/*", "/trinkets", "/trinkets/*"],
+        "paths": ["/join/*", "/invite/*", "/daily-deal/*", "/code/*", "/shop"],
         "components": [
           { "/": "/join/*", "comment": "table invite codes" },
           { "/": "/invite/*", "comment": "friend referral codes" },
           { "/": "/daily-deal/*", "comment": "a Daily Deal, by date" },
           { "/": "/code/*", "comment": "old promo-code links — the app opens Home" },
-          { "/": "/trinkets", "comment": "the Shop, on Trinkets (needs app PR 884 on phones first)" },
-          { "/": "/trinkets/*", "comment": "the Trinkets page and anything under it" }
+          { "/": "/shop", "comment": "the Shop; ?view=trinkets opens Trinkets (app PR 884), older app versions just the Shop" }
         ]
       }
     ]
