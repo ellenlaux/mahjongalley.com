@@ -238,6 +238,9 @@
       --apricot: #F6BC74;
       --orange: #CC6D00;
       --cream: #F6F2EA;
+      /* The cards' ground: the apricot, lightened. Tonal with the page
+         rather than a white card popped off it (Ellen 2026-12-10). */
+      --card: #FBD9AD;
       --ink: #141414;
       --dim: rgba(20, 20, 20, 0.7);
       --cap: 17px;
@@ -331,9 +334,9 @@
     .lede { font-size: 18px; line-height: 1.45; text-align: center; margin-top: 18px; }
     .games { list-style: none; margin-top: 22px; }
     .game {
-      background: var(--cream);
+      background: var(--card);
       border-radius: 16px;
-      padding: 18px 18px 8px;
+      padding: 20px 18px 8px;
       margin-top: 12px;
     }
     /* THE DAILY — SHUFFLE, as the game's own screen wears it. */
@@ -357,13 +360,12 @@
        weight, so the heading asks for normal and the browser fakes none. */
     .game h2 {
       font-family: 'TAY Napili', 'Inter', sans-serif;
-      font-size: 27px;
+      font-size: 36px;
       font-weight: normal;
       letter-spacing: 0.3px;
-      line-height: 1.12;
-      margin-top: 14px;
+      line-height: 1.05;
     }
-    .game p { font-size: 16px; line-height: 1.5; color: var(--dim); margin-top: 6px; }
+    .game p { font-size: 16px; line-height: 1.5; color: var(--dim); margin-top: 8px; }
     .play {
       display: inline-flex;
       align-items: center;
@@ -413,9 +415,9 @@
     .more ul { margin-top: 8px; padding-left: 20px; }
     .more li { font-size: 16px; line-height: 1.55; margin-top: 4px; }
     .more a { color: var(--ink); font-weight: 600; }
-    .answer { background: var(--cream); border-radius: 16px; padding: 16px 18px; margin-top: 14px; }
+    .answer { background: var(--card); border-radius: 16px; padding: 16px 18px; margin-top: 14px; }
     .answer p { margin-top: 0; }
-    .faq details { background: var(--cream); border-radius: 14px; padding: 0 18px; margin-top: 10px; }
+    .faq details { background: var(--card); border-radius: 14px; padding: 0 18px; margin-top: 10px; }
     .faq summary {
       cursor: pointer;
       display: flex;
@@ -455,29 +457,20 @@
 
     <ul class="games">
       <li class="game">
-        <div class="badge" role="img" aria-label="The Daily Shuffle">
-          <span class="badge-mark" style="--mark: url(/assets/daily/TheDailyWordmarkShuffle.svg); width: calc(var(--cap) * 272.57 / 37)"></span>
-        </div>
-        <h2>Three hands, shuffled. Sort them out.</h2>
-        <p>Three hands from this year's card are mixed across three racks. Move the tiles until each rack is a Mahjong.</p>
+        <h2>The Daily Shuffle</h2>
+        <p>Three hands from this year's card, shuffled across three racks. Sort them out until each rack is a Mahjong.</p>
         <a class="play" data-route="daily-deal" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily&amp;mt=8">Play today's Shuffle ›</a>
         <a class="about" href="/daily/shuffle/">How it works ›</a>
       </li>
       <li class="game">
-        <div class="badge" role="img" aria-label="The Daily Read">
-          <span class="badge-mark" style="--mark: url(/assets/daily/TheDailyWordmarkRead.svg); width: calc(var(--cap) * 236.98 / 36)"></span>
-        </div>
-        <h2>Their exposures are showing. What are they playing?</h2>
-        <p>Look at the tiles a player has exposed and find the hands on the card they could be going for.</p>
+        <h2>The Daily Read</h2>
+        <p>Their exposures are showing. What are they playing? Find the hands on the card they could be going for.</p>
         <a class="play" data-route="daily-read" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily&amp;mt=8">Play today's Read ›</a>
         <a class="about" href="/daily/read/">How it works ›</a>
       </li>
       <li class="game">
-        <div class="badge" role="img" aria-label="The Daily Deal">
-          <span class="badge-mark" style="--mark: url(/assets/daily/TheDailyWordmarkDeal.svg); width: calc(var(--cap) * 232.63 / 36)"></span>
-        </div>
-        <h2>One deal, same for everyone. Play it for score.</h2>
-        <p>A full game against three Expert opponents, dealt the same way for every player that day.</p>
+        <h2>The Daily Deal</h2>
+        <p>One deal, same for everyone. Play a full game against three Expert opponents for score.</p>
         <a class="play" data-route="daily-table" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily&amp;mt=8">Play today's Deal ›</a>
         <a class="about" href="/daily/deal/">How it works ›</a>
       </li>

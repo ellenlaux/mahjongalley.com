@@ -277,6 +277,9 @@
       --apricot: #F6BC74;
       --orange: #CC6D00;
       --cream: #F6F2EA;
+      /* The cards' ground: the apricot, lightened. Tonal with the page
+         rather than a white card popped off it (Ellen 2026-12-10). */
+      --card: #FBD9AD;
       --ink: #141414;
       --dim: rgba(20, 20, 20, 0.7);
       --cap: 17px;
@@ -348,7 +351,7 @@
     .lede { font-size: 18px; line-height: 1.45; text-align: center; margin-top: 18px; }
     .games { list-style: none; margin-top: 22px; }
     .game {
-      background: var(--cream);
+      background: var(--card);
       border-radius: 16px;
       padding: 18px 18px 8px;
       margin-top: 12px;
@@ -420,9 +423,9 @@
     .more ul { margin-top: 8px; padding-left: 20px; }
     .more li { font-size: 16px; line-height: 1.55; margin-top: 4px; }
     .more a { color: var(--ink); font-weight: 600; }
-    .answer { background: var(--cream); border-radius: 16px; padding: 16px 18px; margin-top: 14px; }
+    .answer { background: var(--card); border-radius: 16px; padding: 16px 18px; margin-top: 14px; }
     .answer p { margin-top: 0; }
-    .faq details { background: var(--cream); border-radius: 14px; padding: 0 18px; margin-top: 10px; }
+    .faq details { background: var(--card); border-radius: 14px; padding: 0 18px; margin-top: 10px; }
     .faq summary {
       cursor: pointer;
       display: flex;
@@ -476,7 +479,7 @@
     .others li { margin-top: 10px; }
     .others a {
       display: block;
-      background: var(--cream);
+      background: var(--card);
       border-radius: 16px;
       padding: 16px 18px;
       text-decoration: none;
