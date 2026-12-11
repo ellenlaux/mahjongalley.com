@@ -429,11 +429,11 @@ a:focus-visible, summary:focus-visible {
 }
 
 /* ---- The comparison table on a phone (2026-12-11) ----
-   Eight columns scrolled sideways behind a pinned name. Under 720px each
+   Eight columns scrolled sideways behind a pinned name. Under 1100px each
    app is a card instead: its name, then each fact with its column's name
    beside it (the td's data-label). The table stays a table to a screen
    reader; only its drawing changes. */
-@media (max-width: 720px) {
+@media (max-width: 1099px) {
   .table-scroll { overflow: visible; background: none; border-radius: 0; }
   table { min-width: 0; display: block; font-size: 15px; }
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -469,4 +469,22 @@ a:focus-visible, summary:focus-visible {
   /* Ours is marked by a rule down its side, since the row tint is gone. */
   tbody tr:has(th.us) { box-shadow: inset 4px 0 0 var(--pink); }
   th.us { background: none !important; }
+}
+
+/* ---- The comparison table on a wide screen (2026-12-11) ----
+   From 1100px the table steps out of the 720px text column to the
+   screen's width (up to 1180px), so all eight columns show at once and
+   nothing scrolls sideways. Below that it is one card per app. */
+@media (min-width: 1100px) {
+  .table-scroll {
+    width: min(1180px, calc(100vw - 48px));
+    margin-left: 50%;
+    transform: translateX(-50%);
+    /* Fits without scrolling; hidden only keeps the rounded corners. */
+    overflow: hidden;
+  }
+  table { min-width: 0; table-layout: fixed; }
+  thead th:first-child, th[scope="row"] { position: static; box-shadow: none; }
+  thead th:nth-child(1) { width: 13%; }
+  thead th:nth-child(2) { width: 18%; }
 }
