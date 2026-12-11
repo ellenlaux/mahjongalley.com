@@ -671,3 +671,10 @@ details.release:last-of-type { border-bottom: 1px solid var(--line); }
   .asset { transition: none; }
   .asset:active, .asset:hover { transform: none; }
 }
+
+/* Trinkets page videos: muted loops, sized by their own shape. */
+.trinket-video { margin: 24px auto; text-align: center; }
+.trinket-video video { display: block; margin: 0 auto; width: 100%; height: auto; background: var(--card); }
+.trinket-video.intro video { max-width: 360px; border-radius: 16px; }
+.trinket-video.phone video { max-width: 280px; border-radius: 28px; box-shadow: 0 0 0 6px #1b2a22; }
+.trinket-video figcaption { font-size: 14px; color: var(--dim); margin-top: 12px; }
