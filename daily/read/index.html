@@ -171,14 +171,6 @@
         },
         {
           "@type": "Question",
-          "name": "Why does the number of exposures change?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It changes from day to day, between one and three sets. Fewer exposures means more hands are still possible."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "When does a new Read come out?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -465,15 +457,12 @@
       background: var(--cream);
     }
     .hero { text-align: center; margin-top: 22px; }
-    .hero .badge { --cap: 24px; }
-    .hero h1 { line-height: 0; }
     .headline {
       font-family: 'TAY Napili', 'Inter', sans-serif;
       font-weight: normal;
-      font-size: 38px;
-      line-height: 1.06;
+      font-size: 46px;
+      line-height: 1.02;
       letter-spacing: 0.3px;
-      margin-top: 18px;
     }
     .hero .lede { margin-top: 12px; }
     .hero .btn { margin-top: 22px; }
@@ -507,13 +496,8 @@
     <p class="dateline" id="dateline"></p>
 
     <div class="hero">
-      <h1>
-        <span class="badge" role="img" aria-label="The Daily Read">
-          <span class="badge-mark" style="--mark: url(/assets/daily/TheDailyWordmarkRead.svg); width: calc(var(--cap) * 236.98 / 36)"></span>
-        </span>
-      </h1>
-      <p class="headline">Their exposures are showing. What are they playing?</p>
-      <p class="lede">A three-minute puzzle every day that teaches you to read an opponent's hand.</p>
+      <h1 class="headline">The Daily Read</h1>
+      <p class="lede">Their exposures are showing. What are they playing? A three-minute puzzle every day that teaches you to read an opponent's hand.</p>
       <a class="btn play" data-route="daily-read" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily-read&amp;mt=8">Play today's Read</a>
       <p class="hint">Opens in Mahjong Alley, free on iPhone and iPad. Don't have the app? The button takes you to the App Store.</p>
       <figure class="preview">
@@ -549,8 +533,7 @@
       </ul>
 
       <h2 id="teaches">What it teaches</h2>
-      <p>The Read teaches you to read the table. Once a player has called a tile, their exposure tells you a lot: which hands they can still be playing, and which they can't.</p>
-      <p>Get quick at it and you'll know what an opponent needs, what's safe to throw, and when to hold a tile back.</p>
+      <p>The Read is practice for reading exposures. Once a player has called a tile, what they show tells you which hands they can still be playing.</p>
 
       <h2 id="questions">Questions people ask</h2>
       <div class="faq">
@@ -565,10 +548,6 @@
         <details>
           <summary>How is the Read scored?</summary>
           <p>Each hand you find scores its value on the card, and the same hand in another suit scores 10. Hints cost 10 or 20 points. Find every hand in time without a hint and each second left is a bonus point.</p>
-        </details>
-        <details>
-          <summary>Why does the number of exposures change?</summary>
-          <p>It changes from day to day, between one and three sets. Fewer exposures means more hands are still possible.</p>
         </details>
         <details>
           <summary>When does a new Read come out?</summary>
