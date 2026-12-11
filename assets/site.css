@@ -38,7 +38,9 @@
   --cobalt: #536AFA;
   --pink: #FB79B9;
   --dim: #5A5F72;
-  --card: #FFFFFF;
+  /* Cards, answer boxes, question boxes and the table: the cream, a shade
+     deeper. Tonal with the page, never white (Ellen 2026-12-11). */
+  --card: #EADDC6;
   --line: rgba(26, 26, 46, 0.12);
   --tint: rgba(83, 106, 250, 0.10);
 }
@@ -74,12 +76,14 @@ body.content {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  min-height: 44px;
   text-decoration: none;
   color: var(--navy);
 }
-.brand img { width: 30px; height: auto; display: block; }
-.brand img.wordmark { width: auto; height: 28px; }
+/* The header's mark is the script wordmark alone (Ellen 2026-12-11: no
+   tile beside it). */
+.brand img { display: block; }
+.brand img.wordmark { width: auto; height: 32px; }
 .site-nav {
   display: flex;
   flex-wrap: wrap;
@@ -90,14 +94,37 @@ body.content {
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  padding: 10px 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
 }
 .site-nav a[aria-current="page"] { color: var(--cobalt); }
+/* On a phone the nav wrapped onto two lines and pushed the page's title
+   down. It is one line that scrolls sideways instead. */
+@media (max-width: 640px) {
+  .site-header { padding: 12px 0 0; }
+  .site-header .wrap { gap: 0 20px; }
+  .site-nav {
+    flex-wrap: nowrap;
+    width: calc(100% + 32px);
+    margin: 0 -16px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  /* body.content so this beats the base rule that follows it. */
+  body.content main.article { padding-top: 20px; }
+}
 
 /* ---- Article ---- */
-main.article { padding-top: 24px; padding-bottom: 8px; }
+/* No breadcrumb line: the nav shows where you are, and the trail stays in
+   the page's structured data for search results (Ellen 2026-12-11). */
+main.article { padding-top: 32px; padding-bottom: 8px; }
 .crumbs {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--dim);
   margin-bottom: 10px;
 }
@@ -116,7 +143,7 @@ h1 {
   margin-top: 12px;
 }
 .updated {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--dim);
   margin-top: 10px;
 }
@@ -130,10 +157,8 @@ h1 {
 }
 .answer .label {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
   color: var(--cobalt);
   margin-bottom: 6px;
 }
@@ -145,7 +170,7 @@ h2 {
   margin-top: 36px;
 }
 h3 {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   margin-top: 24px;
 }
@@ -185,11 +210,11 @@ th, td {
   padding: 10px 12px;
   border-bottom: 1px solid var(--line);
 }
-thead th { font-weight: 700; background: #EEF0FE; }
+thead th { font-weight: 700; background: #DBD2CB; }
 tbody th { font-weight: 700; background: var(--card); }
 tr:last-child td, tr:last-child th { border-bottom: none; }
 /* The app column stays put while the rest scrolls sideways on a phone.
-   Sticky cells need opaque fills, so these are the tints pre-mixed on white. */
+   Sticky cells need opaque fills, so these are the tints pre-mixed on --card. */
 th[scope="row"], thead th:first-child {
   position: sticky;
   left: 0;
@@ -197,12 +222,12 @@ th[scope="row"], thead th:first-child {
   min-width: 120px;
   box-shadow: 1px 0 0 var(--line);
 }
-td.us, th.us { background: #FEEFF6; }
+td.us, th.us { background: #ECD1C4; }
 
 /* ---- FAQ ---- */
 .faq details {
   background: var(--card);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 0 18px;
   margin-top: 10px;
 }
@@ -234,7 +259,7 @@ td.us, th.us { background: #FEEFF6; }
   text-decoration: none !important;
 }
 .tile-card h3 { margin-top: 0; }
-.tile-card p { margin-top: 6px; font-size: 15px; color: var(--dim); font-weight: 400; }
+.tile-card p { margin-top: 6px; font-size: 16px; color: var(--dim); font-weight: 400; }
 .tile-card .more { display: inline-block; margin-top: 10px; color: var(--cobalt); font-weight: 600; font-size: 14px; }
 
 /* ---- Call to action ---- */
@@ -269,14 +294,179 @@ td.us, th.us { background: #FEEFF6; }
 /* ---- Footer ---- */
 .site-footer {
   padding: 32px 0 40px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--dim);
 }
-.site-footer .links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
-.site-footer a { color: var(--cobalt); font-weight: 600; text-decoration: none; }
+.site-footer .links { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cobalt); font-weight: 600; text-decoration: none; }
 .site-footer .independence { margin-top: 14px; line-height: 1.5; max-width: 560px; }
 
 @media (max-width: 480px) {
   h1 { font-size: 30px; }
-  .lede { font-size: 17px; }
+}
+
+/* ---- Press, hover and focus (design pass, 2026-12-11) ----
+   Everything pressable answers the press; keyboard focus is visible; the
+   in-page jump glides unless the reader asked for less motion. */
+html { scroll-behavior: smooth; }
+.tile-card, .btn, .faq summary {
+  transition: transform 120ms ease-out, opacity 120ms ease-out, box-shadow 120ms ease-out;
+}
+.tile-card:active, .btn:active { transform: scale(0.98); opacity: 0.9; }
+a:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+@media (hover: hover) {
+  .tile-card:hover { box-shadow: 0 6px 18px rgba(26, 26, 46, 0.10); transform: translateY(-2px); }
+  .btn:hover { opacity: 0.9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tile-card, .btn, .faq summary { transition: none; }
+  .tile-card:active, .btn:active, .tile-card:hover { transform: none; }
+}
+
+/* ---- Links on the deeper card (2026-12-11) ----
+   Cobalt text is about 3.3:1 on --card, under the 4.5:1 it needs. On a
+   card, a box or the table, links are navy and underlined; the colour
+   stays for the page's own ground. */
+.tile-card .more,
+.answer a, .faq details a, table a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.answer .label { color: var(--navy); }
+.faq summary::after { color: var(--navy); }
+
+/* ---- Finding your way in a long page (design pass, 2026-12-11) ---- */
+/* On this page: the guide's own headings, as jump links under the short
+   answer. */
+.toc { margin-top: 20px; }
+.toc .toc-label { font-size: 14px; font-weight: 700; color: var(--dim); }
+.toc ul { list-style: none; padding-left: 0; margin-top: 4px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.toc li { margin-top: 0; }
+.toc a { display: inline-flex; align-items: center; min-height: 44px; line-height: 1.3; }
+.article h2[id] { scroll-margin-top: 16px; }
+/* The next guide: where a reader goes when this one ends. */
+.next-guide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 40px;
+  padding: 16px 20px;
+  min-height: 64px;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--navy) !important;
+  text-decoration: none !important;
+}
+.next-guide .kicker { display: block; font-size: 14px; font-weight: 600; color: var(--dim); }
+.next-guide .title { display: block; font-size: 18px; font-weight: 700; }
+.next-guide::after { content: '→'; font-size: 20px; flex: none; }
+.next-guide + .cta { margin-top: 16px; }
+.next-guide { transition: transform 120ms ease-out, opacity 120ms ease-out; }
+.next-guide:active { transform: scale(0.98); opacity: 0.9; }
+@media (prefers-reduced-motion: reduce) { .next-guide { transition: none; } .next-guide:active { transform: none; } }
+/* The FAQ in groups: a heading over each handful of questions. */
+.faq-group { margin-top: 36px; }
+.faq-group:first-of-type { margin-top: 24px; }
+/* Cards in a row keep their links level, whatever their text length. */
+.tile-card { display: flex !important; flex-direction: column; }
+.tile-card .more { margin-top: auto; padding-top: 10px; }
+
+/* ---- Tiles in the guides (2026-12-11) ----
+   The app's own tile art (MA Classic), so a guide shows the tile it names.
+   A row is a label and its tiles; nine across still fits a phone. */
+.tiles-fig { margin-top: 20px; }
+.tile-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.tile-label { flex: none; width: 64px; font-size: 14px; font-weight: 600; color: var(--dim); }
+.tile-set { display: flex; gap: 4px; min-width: 0; }
+.tile-set img { display: block; width: 44px; height: auto; flex: 0 1 44px; min-width: 0; }
+.tiles-fig figcaption { font-size: 14px; color: var(--dim); margin-top: 10px; }
+@media (max-width: 560px) {
+  /* Nine tiles and a label side by side would shrink the tiles to dots:
+     the label sits above its row. */
+  .tile-row { flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 12px; }
+  .tile-label { width: auto; }
+  .tile-set { gap: 3px; width: 100%; }
+  .tile-set img { width: 11%; flex: 0 1 11%; max-width: 44px; }
+}
+
+/* ---- ROLLOR, drawn (2026-12-11) ----
+   The app teaches the Charleston as ROLLOR: Right, Over, Left, then Left,
+   Over, Right. Six small tables seen from above, each under its letter:
+   your seat is the dark one, the arrow is where your three tiles go. The
+   optional second Charleston is drawn lighter. Three across on a phone,
+   six across where there is room. */
+.charleston-fig { margin-top: 20px; }
+.rollor { display: grid; grid-template-columns: 1fr; gap: 20px 28px; }
+.rollor-title { font-size: 14px; font-weight: 700; color: var(--dim); margin-top: 0 !important; }
+.charleston-fig .passes { list-style: none; padding-left: 0 !important; margin-top: 6px !important; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 420px; }
+.charleston-fig .pass { text-align: center; margin-top: 0; }
+.charleston-fig .pass-letter {
+  display: block;
+  font-family: 'TAY Barro', 'Inter', -apple-system, sans-serif;
+  font-size: 40px;
+  line-height: 1;
+}
+.charleston-fig svg { display: block; width: 100%; height: auto; }
+.charleston-fig .table { fill: var(--card); }
+.charleston-fig .seat { fill: rgba(26, 26, 46, 0.22); }
+.charleston-fig .seat.you { fill: var(--navy); }
+.charleston-fig .arrow { fill: none; stroke: var(--cobalt); stroke-width: 5; stroke-linecap: round; }
+.charleston-fig .arrowhead { fill: var(--cobalt); }
+.charleston-fig .pass-name { display: block; font-size: 16px; font-weight: 700; }
+.rollor-group.optional .pass-letter, .rollor-group.optional .pass-name { color: var(--dim); }
+.rollor-group.optional .arrow { stroke-dasharray: 2 9; }
+.charleston-fig figcaption { font-size: 14px; color: var(--dim); margin-top: 12px; }
+@media (min-width: 640px) {
+  .rollor { grid-template-columns: 1fr 1fr; }
+  .charleston-fig .passes { max-width: none; }
+}
+
+/* ---- The comparison table on a phone (2026-12-11) ----
+   Eight columns scrolled sideways behind a pinned name. Under 720px each
+   app is a card instead: its name, then each fact with its column's name
+   beside it (the td's data-label). The table stays a table to a screen
+   reader; only its drawing changes. */
+@media (max-width: 720px) {
+  .table-scroll { overflow: visible; background: none; border-radius: 0; }
+  table { min-width: 0; display: block; font-size: 15px; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  tbody { display: block; }
+  tbody tr {
+    display: block;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 14px 16px 6px;
+    margin-top: 12px;
+  }
+  tbody tr:first-child { margin-top: 0; }
+  tbody th[scope="row"] {
+    display: block;
+    position: static;
+    min-width: 0;
+    box-shadow: none;
+    background: none;
+    border-bottom: none;
+    padding: 0 0 6px;
+    font-size: 18px;
+  }
+  tbody td {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    column-gap: 12px;
+    padding: 8px 0;
+    border-bottom: none;
+    border-top: 1px solid var(--line);
+    background: none !important;
+  }
+  tbody td::before { content: attr(data-label); font-weight: 600; color: var(--dim); }
+  /* Ours is marked by a rule down its side, since the row tint is gone. */
+  tbody tr:has(th.us) { box-shadow: inset 4px 0 0 var(--pink); }
+  th.us { background: none !important; }
 }

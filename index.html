@@ -9,7 +9,7 @@
        (src/config/appStore.ts); keep the two in sync if the listing moves. -->
   <meta name="apple-itunes-app" content="app-id=6769199909" />
   <title>Mahjong Alley: American Mahjong for iPhone and iPad</title>
-  <meta name="description" content="Learn, practice, and play American Mahjong on iPhone and iPad: lessons from zero, solo games, and online tables with friends. Free, no ads, no subscription." />
+  <meta name="description" content="American Mahjong on iPhone and iPad: lessons from zero, solo games, three daily games, and online tables with friends. Free, no ads, no subscription." />
   <link rel="canonical" href="https://mahjongalley.com/" />
   <meta property="og:title" content="Mahjong Alley" />
   <meta property="og:description" content="Let's mahj." />
@@ -118,7 +118,10 @@
       --cobalt: #536AFA;
       --pink: #FB79B9;
       --dim: #5A5F72;
-      --card: #FFFFFF;
+      /* Cards and question boxes: the cream, a shade deeper, so they sit
+         into the page rather than pop off it in white (Ellen's pick,
+         2026-12-11). */
+      --card: #EADDC6;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -138,17 +141,100 @@
       justify-content: center;
       padding: 24px 16px;
     }
+    /* The site's nav sits at the top of the first screen and the way down
+       at its foot; the two auto margins keep the tile and the button
+       centred between them. */
+    .home-nav { justify-content: safe center; margin-bottom: auto; max-width: 100%; }
     .more-link {
-      display: inline-block;
-      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: auto;
       color: var(--dim) !important;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       text-decoration: none;
-      padding: 12px;
+      padding: 0 12px;
     }
-    .home-facts { text-align: left; padding-top: 8px; font-size: 16px; line-height: 1.6; }
-    .home-facts h2:first-child { margin-top: 8px; }
+    /* The three facts that win the comparison, under the one button. */
+    .proof { color: var(--dim); font-size: 14px; line-height: 1.5; margin-top: 12px; }
+    .home-facts .cta .btn { display: inline-block; width: auto; padding: 14px 28px; margin-top: 16px; }
+    .btn { transition: transform 120ms ease-out, opacity 120ms ease-out; }
+    .btn:active { transform: scale(0.98); opacity: 0.85; }
+    @media (hover: hover) { .btn:hover { opacity: 0.9; } }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
+    .home-facts { text-align: left; padding-top: 24px; font-size: 16px; line-height: 1.6; }
+    /* Below the fold the page had one voice at one size (22 / 17 / 16), so
+       nothing led. Its first heading is the page's real headline: it takes
+       the content pages' h1 face and size, and its paragraph their lede. */
+    .home-facts .home-title {
+      font-family: 'TAY Barro', 'Inter', -apple-system, sans-serif;
+      font-weight: normal;
+      font-size: 36px;
+      line-height: 1.15;
+      letter-spacing: -0.3px;
+      margin-top: 8px;
+    }
+    .home-facts .lede { font-size: 18px; line-height: 1.55; color: var(--dim); margin-top: 12px; }
+    /* Sections stand apart: more air over a heading than under it. */
+    .home-facts h2 { margin-top: 56px; }
+    .home-facts .grid { margin-top: 24px; }
+    /* The screenshots: a row wider than the text column, scrolled sideways
+       with snap where it doesn't fit. Its side padding puts the first
+       shot on the column's left edge, and lets the last one reach it. */
+    .home-facts .shots {
+      list-style: none;
+      display: flex;
+      gap: 12px;
+      margin: 24px -16px 0;
+      padding: 4px 16px 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .home-facts .shots li { flex: none; width: 62%; max-width: 240px; margin-top: 0; scroll-snap-align: start; }
+    .home-facts .shots img { display: block; width: 100%; height: auto; border-radius: 16px; }
+    @media (min-width: 1100px) {
+      /* Room for all six: the row breaks out of the 720px column, centred. */
+      .home-facts .shots {
+        width: 1064px;
+        margin-left: calc(50% - 532px);
+        margin-right: 0;
+        padding-left: 0;
+        padding-right: 0;
+        overflow: visible;
+        gap: 16px;
+      }
+      .home-facts .shots li { width: auto; max-width: none; flex: 1 1 0; }
+    }
+    /* Cards in a row keep their links level, whatever their text length. */
+    .home-facts .tile-card { display: flex; flex-direction: column; }
+    .home-facts .tile-card .more { margin-top: auto; padding-top: 10px; }
+    /* The cobalt link text falls to about 3.3:1 on the deeper card, so the
+       words go navy and the colour stays in the arrow's hover. */
+    .home-facts .tile-card .more { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+    /* The guides were a bulleted list of bold links. As rows they read as
+       a table of contents, and each is a full-width, 48px target. */
+    .home-facts .guides { list-style: none; padding-left: 0; margin-top: 16px; display: grid; grid-template-columns: 1fr; column-gap: 32px; }
+    .home-facts .guides li { margin-top: 0; border-bottom: 1px solid var(--line); }
+    .home-facts .guides a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 48px;
+      padding: 8px 0;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .home-facts .guides a::after { content: '→'; color: var(--cobalt); flex: none; }
+    .home-facts .guides a:hover { text-decoration: none; color: var(--cobalt); }
+    .home-facts .cta { margin-top: 56px; }
+    @media (min-width: 640px) {
+      .home-facts .home-title { font-size: 44px; }
+      .home-facts .guides { grid-template-columns: 1fr 1fr; }
+    }
     .card {
       width: 100%;
       max-width: 420px;
@@ -179,7 +265,7 @@
       color: var(--navy);
     }
     .invite-headline { font-size: 26px; font-weight: 500; letter-spacing: -0.3px; margin-top: 16px; }
-    .sub { color: var(--dim); font-size: 15px; line-height: 1.5; margin-top: 40px; }
+    .sub { color: var(--dim); font-size: 16px; line-height: 1.5; margin-top: 32px; }
     .sub .tagline {
       display: block;
       font-family: 'TAY Barro', 'Inter', -apple-system, sans-serif;
@@ -219,7 +305,7 @@
     }
     .btn-primary { background: var(--cobalt); color: #fff; }
     .btn-secondary { background: rgba(83,106,250,0.18); color: var(--navy); }
-    .buttons { margin-top: 28px; }
+    .buttons { margin-top: 24px; }
     .hint { color: var(--dim); font-size: 13px; line-height: 1.5; margin-top: 20px; }
     .footer { margin-top: 36px; }
     .footer a { color: var(--cobalt); font-size: 13px; font-weight: 600; text-decoration: none; }
@@ -228,6 +314,13 @@
 </head>
 <body>
   <section class="hero">
+  <nav class="site-nav home-nav" aria-label="Main">
+    <a href="/learn/">Learn</a>
+    <a href="/play-with-friends/">Play with friends</a>
+    <a href="/daily/">The Daily</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/american-mahjong-apps/">Compare apps</a>
+  </nav>
   <main class="card">
     <img class="tile-img" src="/assets/tile-wordmark.svg?v=3" alt="Mahjong Alley" aria-hidden="true" />
     <h1 class="sr-only">Mahjong Alley</h1>
@@ -241,38 +334,41 @@
 
     <div class="buttons">
       <a class="btn btn-primary" id="open-app" href="#" hidden>Open in the app</a>
-      <a class="btn btn-secondary" id="get-app" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-home&amp;mt=8">Get the app</a>
+      <a class="btn btn-primary" id="get-app" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-home&amp;mt=8">Get the app</a>
     </div>
 
     <p class="hint" id="hint" hidden></p>
-
-    <p class="footer">
-      <a href="/support/">Support</a>
-      <span class="footer-sep">·</span>
-      <a href="/privacy/">Privacy</a>
-      <span class="footer-sep">·</span>
-      <a href="/terms/">Terms</a>
-      <span class="footer-sep">·</span>
-      <a href="https://www.instagram.com/mahjongalley/">@mahjongalley</a>
-    </p>
+    <p class="proof" id="proof">Free on iPhone and iPad. No ads, no subscription.</p>
   </main>
   <a class="more-link" href="#about">What's inside ↓</a>
   </section>
 
   <div class="article wrap home-facts" id="about">
-    <h2>American Mahjong, the way it's played at the table</h2>
-    <p>Mahjong Alley is American Mahjong for iPhone and iPad, played on the 2026 card. You get all 152 tiles, a real Charleston, jokers, calling and exposures, and scoring. Play by standard rules, or switch on House Rules for blanks. It's free, with no ads and no subscription.</p>
+    <h2 class="home-title">American Mahjong, the way it's played at the table</h2>
+    <p class="lede">Mahjong Alley is American Mahjong for iPhone and iPad, played on the 2026 card. You get all 152 tiles, a real Charleston, jokers, calling and exposures, and scoring. Play by standard rules, or switch on House Rules for blanks. It's free, with no ads and no subscription.</p>
+
+    <!-- The game itself: the App Store listing's own screenshots (Ellen's),
+         in a row that scrolls sideways on a phone. Swap a file here when
+         the listing's screenshots change. -->
+    <ul class="shots" tabindex="0" aria-label="Screenshots of Mahjong Alley">
+      <li><img src="/assets/home/shot-play-and-learn.jpg" alt="Play and learn American Mahjong: a game board with discards in the middle and an opponent's exposed tiles." width="600" height="1304" loading="lazy" /></li>
+      <li><img src="/assets/home/shot-host-friends.jpg" alt="Host friends at your table: an online game with a friend's clapping reaction over the board." width="600" height="1304" loading="lazy" /></li>
+      <li><img src="/assets/home/shot-daily-puzzles.jpg" alt="Daily puzzles designed to challenge you: the Daily Shuffle's three racks of tiles." width="600" height="1304" loading="lazy" /></li>
+      <li><img src="/assets/home/shot-learning.jpg" alt="Learning that feels like play: a dragon coach explaining a hand, with tiles laid over the pattern." width="600" height="1304" loading="lazy" /></li>
+      <li><img src="/assets/home/shot-practice.jpg" alt="Practice to sharpen your game: a solo game in landscape, in a light and a dark table colour." width="600" height="1304" loading="lazy" /></li>
+      <li><img src="/assets/home/shot-customize.jpg" alt="Customize your table: a pile of tiles in several tile styles." width="600" height="1304" loading="lazy" /></li>
+    </ul>
 
     <div class="grid">
       <a class="tile-card" href="/learn/">
         <h3>Learn from zero</h3>
-        <p>Interactive lessons with characters, a story, narration you can listen to or read, and quizzes along the way.</p>
-        <span class="more">Start with the guides →</span>
+        <p>Fifteen interactive lessons in the app, taught by three dragon coaches, with narration you can listen to or read. Or start right here with the written guides.</p>
+        <span class="more">Read the guides →</span>
       </a>
       <a class="tile-card" href="/learn/how-to-play/">
         <h3>Practice solo</h3>
-        <p>Three computer opponents at four levels, from your first hand to opponents who read the table and defend.</p>
-        <span class="more">How a game goes →</span>
+        <p>A full game whenever you like, against three computer opponents at four levels, from Easy to Expert.</p>
+        <span class="more">How a game works →</span>
       </a>
       <a class="tile-card" href="/play-with-friends/">
         <h3>Play with friends</h3>
@@ -281,8 +377,8 @@
       </a>
       <a class="tile-card" href="/daily/">
         <h3>The Daily</h3>
-        <p>Three free games, new every day: the Daily Shuffle, the Daily Read and the Daily Deal. Play the same three as everyone else and see where you rank.</p>
-        <span class="more">See today's games →</span>
+        <p>Three free games, new every day: the Daily Shuffle, the Daily Read and the Daily Deal. They're designed to make you a better player, and everyone gets the same three.</p>
+        <span class="more">See The Daily →</span>
       </a>
     </div>
 
@@ -293,7 +389,7 @@
         <p>Yes. There are no ads, no subscription and nothing to buy.</p>
       </details>
       <details>
-        <summary>Is it American Mahjong or Chinese mahjong?</summary>
+        <summary>Is it American Mahjong or a different style of mahjong?</summary>
         <p>American Mahjong, with the Charleston, jokers and a yearly card of hands. It isn't Chinese, Hong Kong or Japanese mahjong, and it isn't a tile-matching solitaire game.</p>
       </details>
       <details>
@@ -302,13 +398,13 @@
       </details>
       <details>
         <summary>Is there an Android version?</summary>
-        <p>Not yet, but Android is coming soon. Today Mahjong Alley is on iPhone and iPad.</p>
+        <p>Not yet, but Android is coming soon. Reach out if you want to be a beta tester: <a href="mailto:hey@mahjongalley.com">hey@mahjongalley.com</a>. Today Mahjong Alley is on iPhone and iPad.</p>
       </details>
     </div>
     <p><a href="/faq/">More questions and answers →</a></p>
 
     <h2>Guides</h2>
-    <ul>
+    <ul class="guides">
       <li><a href="/learn/how-to-play/">How to play American Mahjong</a></li>
       <li><a href="/learn/charleston/">The Charleston, pass by pass</a></li>
       <li><a href="/learn/jokers/">Joker rules in American Mahjong</a></li>
@@ -316,6 +412,12 @@
       <li><a href="/play-with-friends/">Playing American Mahjong online with friends</a></li>
       <li><a href="/american-mahjong-apps/">American Mahjong apps compared</a></li>
     </ul>
+
+    <aside class="cta">
+      <p class="cta-title">Pull up a chair</p>
+      <p>Learn it, practice it, and play it with friends in Mahjong Alley. Free on iPhone and iPad, with no ads and no subscription.</p>
+      <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-home&amp;mt=8">Get the app</a>
+    </aside>
   </div>
 
   <footer class="site-footer">
