@@ -252,24 +252,55 @@
       -webkit-text-size-adjust: 100%;
     }
     .page { width: 100%; max-width: 480px; margin: 0 auto; }
-    /* The site's own mark, as the content pages' header wears it: the
-       dragon tile and the wordmark, and the way home. */
-    .brand {
+    /* The masthead lockup, as Ellen drew it (Figma "Frame 192"): THE DAILY
+       around its dragon, then BY, then the Mahjong Alley wordmark, on one
+       line. Every size hangs off --h, the masthead's height, in the
+       drawing's own proportions (156 tall: wordmark 67, BY 16, gaps 32
+       and 24). The masthead goes to The Daily, the byline home. */
+    .lockup {
+      --h: min(64px, calc((100vw - 32px) / 5.4));
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      min-height: 48px;
+    }
+    .lockup .mast { display: block; line-height: 0; }
+    .lockup .mast img { display: block; height: var(--h); width: auto; }
+    .lockup .byline {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--ink);
       text-decoration: none;
     }
-    .brand img { display: block; width: 30px; height: auto; }
-    .brand img.wordmark { width: auto; height: 28px; }
-    .masthead {
-      display: block;
-      width: 100%;
-      max-width: 400px;
-      height: auto;
-      margin: 14px auto 0;
+    .lockup .by {
+      font-size: max(10px, calc(var(--h) * 0.105));
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      margin: 0 calc(var(--h) * 0.154) 0 calc(var(--h) * 0.205);
+    }
+    .lockup .wordmark { display: block; height: calc(var(--h) * 0.43); width: auto; }
+    /* On The Daily's own page the lockup is the page's head. On a phone
+       one line would shrink THE DAILY to a label, so it stacks: the
+       masthead at full width, the byline under it. From 720px it is the
+       drawing's one line, wider than the text column and centred on it. */
+    .lockup.hero { flex-direction: column; margin-top: 8px; }
+    .lockup.hero .mast { width: 100%; max-width: 400px; }
+    .lockup.hero .mast img { width: 100%; height: auto; }
+    .lockup.hero .by { font-size: 12px; margin: 0 10px 0 0; }
+    .lockup.hero .wordmark { height: 30px; }
+    @media (min-width: 720px) {
+      .lockup.hero {
+        --h: 130px;
+        flex-direction: row;
+        width: max-content;
+        margin: 20px 0 6px 50%;
+        transform: translateX(-50%);
+      }
+      .lockup.hero .mast { width: auto; max-width: none; }
+      .lockup.hero .mast img { height: var(--h); width: auto; }
+      .lockup.hero .by { font-size: calc(var(--h) * 0.105); margin: 0 calc(var(--h) * 0.154) 0 calc(var(--h) * 0.205); }
+      .lockup.hero .wordmark { height: calc(var(--h) * 0.43); }
     }
     .sr-only {
       position: absolute;
@@ -411,11 +442,13 @@
 </head>
 <body>
   <main class="page">
-    <a class="brand" href="/" aria-label="Mahjong Alley home">
-      <img src="/assets/tile.png" alt="" width="30" height="39" />
-      <img class="wordmark" src="/assets/Mahjong-Alley.svg" alt="Mahjong Alley" />
-    </a>
-    <h1><img class="masthead" src="/assets/daily/TheDaily.png" alt="The Daily" width="964" height="387" /></h1>
+    <div class="lockup hero">
+      <h1 class="mast"><img src="/assets/daily/TheDaily.png" alt="The Daily" width="964" height="387" /></h1>
+      <a class="byline" href="/" aria-label="by Mahjong Alley, home">
+        <span class="by" aria-hidden="true">BY</span>
+        <img class="wordmark" src="/assets/Mahjong-Alley.svg" alt="" />
+      </a>
+    </div>
     <p class="dateline" id="dateline"></p>
 
     <p class="lede">Three free American Mahjong games, new every day, designed to make you a better player. Everyone gets the same three, so you can compare with friends.</p>
