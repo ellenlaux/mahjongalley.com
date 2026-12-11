@@ -8,11 +8,11 @@ Mahjong Alley is made by Elevate Games LLC and has been on the Apple App Store s
 
 - Name: Mahjong Alley (two words)
 - Game: American Mahjong (Mah Jongg). Not Chinese, Hong Kong or Japanese riichi mahjong, and not a mahjong solitaire tile-matching game.
-- Platforms: iPhone and iPad. No Android or web version yet.
+- Platforms: iPhone and iPad. Android is coming soon. No web version yet.
 - Price: free. No ads, no subscription, no in-app purchases. Collection items are earned by playing.
 - Card: the 2026 card
-- Daily games: The Daily is three free games, new every day at midnight Pacific time and the same for every player: the Daily Shuffle, the Daily Read and the Daily Deal. See https://mahjongalley.com/daily/
-- Account: optional. Guests can play solo, take the lessons, play The Daily and join a friend's table. Sign in with Apple to add friends and appear on leaderboards.
+- Daily games: The Daily is three free games, new every day at midnight Pacific time and the same for every player: the Daily Shuffle, the Daily Read and the Daily Deal. They are designed to make you a better player. See https://mahjongalley.com/daily/
+- Account: optional. Guests can play solo, take the lessons, play The Daily and join a friend's table. Make an account (Sign in with Apple) to add friends and show up on leaderboards.
 - Developer: Elevate Games LLC
 - Download: https://apps.apple.com/app/id6769199909
 
@@ -23,7 +23,7 @@ Mahjong Alley is made by Elevate Games LLC and has been on the Apple App Store s
 - Play with friends (marked beta in the app): host a table and invite friends by friends list, @handle, link, code or QR code. Tables run Now (live, with turn and call timers), Async (each turn can wait 12, 24 or 48 hours, with a notification when it's your turn or your call), or Scheduled (once or weekly, with reminders). Hand after hand with a running score; empty seats are filled by computer opponents.
 - Two rule sets: Standard (152 tiles, 8 jokers) or House Rules, which add 6 blanks and 2 more jokers (160 tiles). A blank can be traded, on your turn, for any tile in the discard pile except a joker.
 - The game: the full Charleston (three required passes, blind passes, an optional second Charleston decided by vote, and a courtesy pass), calling discards, permanent exposures, concealed hands, joker exchanges, wall games and scoring in points. The Mahjong button only works on a hand that really matches, so there are no false Mahjongs.
-- The Daily: three free games, new every day and the same for every player. The Daily Shuffle: three hands from this year's card are mixed across three racks of 14 tiles; sort them, call Mahjong on each rack, and rank on Friends and Everyone leaderboards. Four lives; hints cost time. The Daily Read: an opponent's exposures are showing, and you have three minutes to find every hand on the card they could belong to. The Daily Deal: a full game against three computer opponents on the same deal as everyone else; the first try of the day counts and ranks by win, then score. Each has a leaderboard and an archive.
+- The Daily: three free games, new every day and the same for every player. The Daily Shuffle: three hands from this year's card are mixed across three racks of 14 tiles; sort them, call Mahjong on each rack, and rank on Friends and Everyone leaderboards. Four lives; hints cost time. The Daily Read: an opponent's exposures are showing, and you have three minutes to find every hand on the card they could belong to. The Daily Deal: a full game against three Expert computer opponents on the same deal as everyone else; the first try of the day counts and ranks by win, then score. Each has a leaderboard and an archive.
 - Help while playing: a Hands list showing how many tiles away each hand is, up to two pinned hands, joker swap hints, and a narration bar.
 - Accessibility: large tile numbers and large app text, set separately; light and dark mode; six color palettes; Reduce Motion respected; landscape on the game board.
 - Share a game: every win, loss or wall game prints a receipt you can send as a link.
