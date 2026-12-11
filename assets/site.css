@@ -488,3 +488,12 @@ a:focus-visible, summary:focus-visible {
   thead th:nth-child(1) { width: 13%; }
   thead th:nth-child(2) { width: 18%; }
 }
+
+/* Trinkets page: a few pieces standing on a cream shelf. Sizes come from
+   the art's own shape, capped by height so tall and wide pieces sit level. */
+.trinket-fig { margin: 24px 0 8px; }
+.trinket-row { list-style: none; margin: 0; padding: 20px 16px 16px; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 14px 18px; background: var(--card); border-radius: 16px; }
+.trinket-row li { margin: 0; padding: 0; }
+.trinket-row img { display: block; height: 64px; width: auto; max-width: 96px; object-fit: contain; }
+.trinket-fig figcaption { font-size: 14px; color: var(--dim); margin-top: 10px; text-align: center; }
+@media (min-width: 720px) { .trinket-row img { height: 80px; } }
