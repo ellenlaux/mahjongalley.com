@@ -102,21 +102,21 @@
           "position": 1,
           "name": "Daily Shuffle",
           "description": "Three hands from this year's card are mixed across three racks. Sort the tiles until each rack is a Mahjong.",
-          "url": "https://mahjongalley.com/daily/#shuffle"
+          "url": "https://mahjongalley.com/daily/shuffle/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Daily Read",
           "description": "An opponent's exposures are showing. In three minutes, find the hands on the card they could be playing.",
-          "url": "https://mahjongalley.com/daily/#read"
+          "url": "https://mahjongalley.com/daily/read/"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Daily Deal",
           "description": "A full game against three Expert computer opponents on the same deal as every other player, played for score.",
-          "url": "https://mahjongalley.com/daily/#deal"
+          "url": "https://mahjongalley.com/daily/deal/"
         }
       ]
     },
@@ -343,6 +343,16 @@
       font-weight: 700;
       text-decoration: none;
     }
+    .about {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin: 4px 0 0 18px;
+      color: var(--dim);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+    }
     .btn {
       display: block;
       width: 100%;
@@ -418,6 +428,7 @@
         <h2>Three hands, shuffled. Sort them out.</h2>
         <p>Three hands from this year's card are mixed across three racks. Move the tiles until each rack is a Mahjong.</p>
         <a class="play" data-route="daily-deal" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily&amp;mt=8">Play today's Shuffle ›</a>
+        <a class="about" href="/daily/shuffle/">How it works ›</a>
       </li>
       <li class="game">
         <div class="badge" role="img" aria-label="The Daily Read">
@@ -426,6 +437,7 @@
         <h2>Their exposures are showing. What are they playing?</h2>
         <p>Look at the tiles a player has exposed and find the hands on the card they could be going for.</p>
         <a class="play" data-route="daily-read" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily&amp;mt=8">Play today's Read ›</a>
+        <a class="about" href="/daily/read/">How it works ›</a>
       </li>
       <li class="game">
         <div class="badge" role="img" aria-label="The Daily Deal">
@@ -434,6 +446,7 @@
         <h2>One deal, same for everyone. Play it for score.</h2>
         <p>A full game against three Expert opponents, dealt the same way for every player that day.</p>
         <a class="play" data-route="daily-table" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily&amp;mt=8">Play today's Deal ›</a>
+        <a class="about" href="/daily/deal/">How it works ›</a>
       </li>
     </ul>
 
@@ -462,6 +475,7 @@
         <li>Hints are there if you're stuck. Each one adds time to your clock.</li>
         <li>On the leaderboard, solving all three ranks first, a solve with no hints ranks above one with hints, and then the fastest time wins.</li>
       </ul>
+      <p><a href="/daily/shuffle/">More about the Daily Shuffle</a></p>
 
       <h3 id="read">The Daily Read</h3>
       <p>Practice for reading the table. An opponent's exposures are showing: one, two or three sets, depending on the day of the week.</p>
@@ -471,6 +485,7 @@
         <li>Hints cost points, not time.</li>
         <li>Find them all before the clock runs out, without a hint, and every second left is a bonus point.</li>
       </ul>
+      <p><a href="/daily/read/">More about the Daily Read</a></p>
 
       <h3 id="deal">The Daily Deal</h3>
       <p>A full game of American Mahjong against three Expert computer opponents, with the Charleston, on the same deal as every other player that day.</p>
@@ -478,6 +493,7 @@
         <li>Your first try of the day is the one that counts. After that you can replay the deal for practice.</li>
         <li>On the leaderboard, a win ranks first, then the higher score, then how close you came to Mahjong.</li>
       </ul>
+      <p><a href="/daily/deal/">More about the Daily Deal</a></p>
 
       <h2 id="questions">Questions people ask</h2>
       <div class="faq">
