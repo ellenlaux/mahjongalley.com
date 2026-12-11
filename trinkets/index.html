@@ -167,6 +167,30 @@
           }
         }
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "name": "The people want trinkets",
+      "description": "A short animated title for trinkets in Mahjong Alley.",
+      "contentUrl": "https://mahjongalley.com/assets/trinkets/video/people-want-trinkets.mp4",
+      "thumbnailUrl": "https://mahjongalley.com/assets/trinkets/video/people-want-trinkets.jpg",
+      "uploadDate": "2026-12-11",
+      "duration": "PT6S",
+      "isPartOf": {
+        "@id": "https://mahjongalley.com/trinkets/#page"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Winning a trinket in Mahjong Alley",
+      "description": "A win in Mahjong Alley, the gift on the win screen, a snow globe trinket unwrapped, and the receipt printing with the trinket on it.",
+      "contentUrl": "https://mahjongalley.com/assets/trinkets/video/win-a-trinket.mp4",
+      "thumbnailUrl": "https://mahjongalley.com/assets/trinkets/video/win-a-trinket.jpg",
+      "uploadDate": "2026-12-11",
+      "duration": "PT14S",
+      "isPartOf": {
+        "@id": "https://mahjongalley.com/trinkets/#page"
+      }
     }
   ]
 }
@@ -205,6 +229,10 @@
     <div class="app-buttons">
       <a class="btn btn-secondary" id="open-app" href="mahjong://shop?view=trinkets&amp;via=site" data-store="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-trinkets&amp;mt=8" hidden>Open in the app</a>
     </div>
+
+    <figure class="trinket-video intro">
+      <video src="/assets/trinkets/video/people-want-trinkets.mp4" poster="/assets/trinkets/video/people-want-trinkets.jpg" width="720" height="858" autoplay muted loop playsinline preload="auto" aria-label="Animated title: The people want trinkets"></video>
+    </figure>
 
     <div class="answer">
       <span class="label">The short answer</span>
@@ -246,6 +274,11 @@
       <li><strong>Open your gift.</strong> Your trinket comes wrapped on the win screen. Tap the gift to open it. Not now? It waits for you in your notifications (the bell) and in the Shop, under Trinkets.</li>
       <li><strong>Put it on your rack.</strong> Tap Put it on my rack. Up to 3 show at a time.</li>
     </ol>
+
+    <figure class="trinket-video phone">
+      <video src="/assets/trinkets/video/win-a-trinket.mp4" poster="/assets/trinkets/video/win-a-trinket.jpg" width="600" height="1230" autoplay muted loop playsinline preload="metadata" aria-label="In the app: a win, the gift on the win screen, a snow globe unwrapped, then the receipt printing with the trinket on it"></video>
+      <figcaption>A win, its gift, and the receipt with the trinket on it.</figcaption>
+    </figure>
     <p>You can win the same trinket more than once, and you keep every copy. The receipt for your win shows the trinket too, so you can send it to a friend.</p>
 
     <h2 id="where-your-trinkets-show">Where your trinkets show</h2>
@@ -374,5 +407,11 @@
     </div>
   </footer>
 
+  <script>
+    // Reduced motion: the videos stay on their still frame.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.trinket-video video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+    }
+  </script>
 </body>
 </html>
