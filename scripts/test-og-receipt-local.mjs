@@ -30,6 +30,11 @@ const samples = {
   'trinket-full': [at('/receipt/heart-eyes?cat=2026&line=3&pts=30&pat=FFF+2026+222+6666&jl=1&sp=1&chips=open-play,concealed,streak-4&tk=holiday26_gingerbread_yellow&i=ABCD2345&d=2026-12-04'), 'ElleBell'],
   'trinket-tall': [at('/receipt/heart-eyes?cat=2026&line=3&pts=30&pat=FFF+2026+222+6666&sp=1&tk=holiday26_nutcracker&d=2026-12-03'), null],
   'trinket-flat': [at('/receipt/big-money?cat=2026&line=3&pts=50&pat=FFF+2026+222+6666&tk=holiday26_cracker&d=2026-12-03'), null],
+  // The rare ones' drawings are far larger than the first set's (up to
+  // 700 wide, 679 tall); each is still fitted into the same box.
+  'trinket-icicle': [at('/receipt/heart-eyes?cat=2026&line=3&pts=30&pat=FFF+2026+222+6666&sp=1&tk=holiday26_ornament_icicle&d=2026-12-11'), 'ElleBell'],
+  'trinket-shades': [at('/receipt/big-money?cat=2026&line=3&pts=50&pat=FFF+2026+222+6666&tk=holiday26_tree_shades_green&d=2026-12-11'), 'ElleBell'],
+  'trinket-apostrophe': [at('/receipt/pouch-fill?cat=2026&line=3&pts=30&pat=FFF+2026+222+6666&tk=holiday26_ornament_vintage&d=2026-12-11'), null],
   // A win in Open play (the app's no-hints mode): its tag leads the chips.
   'open-play': [at('/receipt/pouch-fill?cat=2026&line=3&pts=30&pat=FFF+2026+222+6666&chips=open-play,concealed&i=ABCD2345&d=2026-11-28'), 'ElleBell'],
   'guest': [at('/receipt/big-money?cat=consecutive-run&line=5&pts=75&pat=11+222+3333+44444&jl=1&chips=50-points&d=2026-10-22'), null],

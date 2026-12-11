@@ -94,6 +94,18 @@ export const TRINKETS = {
   holiday26_stamp: 'Stamp',
   holiday26_cake: 'Cake',
   holiday26_bubbly: 'Bubbly',
+  // The rare ones (app PR #877): six ornaments and four colours of one
+  // pair of tree shades, each its own trinket under one name.
+  holiday26_ornament_ball: 'Glass bauble',
+  holiday26_ornament_heart: 'Heart of daisies',
+  holiday26_ornament_icicle: 'Icicle drop',
+  holiday26_ornament_pine_cone: 'Pine cone',
+  holiday26_ornament_rocking_horse: 'Rocking horse',
+  holiday26_ornament_vintage: "Grandma's ornament",
+  holiday26_tree_shades_green: 'Tree shades',
+  holiday26_tree_shades_blue: 'Tree shades',
+  holiday26_tree_shades_pink: 'Tree shades',
+  holiday26_tree_shades_violet: 'Tree shades',
 };
 
 const SEATS = { south: 'SOUTH', west: 'WEST', north: 'NORTH' };
