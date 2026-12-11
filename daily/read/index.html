@@ -295,25 +295,34 @@
       -webkit-text-size-adjust: 100%;
     }
     .page { width: 100%; max-width: 480px; margin: 0 auto; }
-    /* The site's own mark, as the content pages' header wears it: the
-       dragon tile and the wordmark, and the way home. */
-    .brand {
+    /* The masthead lockup, as Ellen drew it (Figma "Frame 192"): THE DAILY
+       around its dragon, then BY, then the Mahjong Alley wordmark, on one
+       line. Every size hangs off --h, the masthead's height, in the
+       drawing's own proportions (156 tall: wordmark 67, BY 16, gaps 32
+       and 24). The masthead goes to The Daily, the byline home. */
+    .lockup {
+      --h: min(64px, calc((100vw - 32px) / 5.4));
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      min-height: 48px;
+    }
+    .lockup .mast { display: block; line-height: 0; }
+    .lockup .mast img { display: block; height: var(--h); width: auto; }
+    .lockup .byline {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--ink);
       text-decoration: none;
     }
-    .brand img { display: block; width: 30px; height: auto; }
-    .brand img.wordmark { width: auto; height: 28px; }
-    .masthead {
-      display: block;
-      width: 100%;
-      max-width: 400px;
-      height: auto;
-      margin: 14px auto 0;
+    .lockup .by {
+      font-size: max(10px, calc(var(--h) * 0.105));
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      margin: 0 calc(var(--h) * 0.154) 0 calc(var(--h) * 0.205);
     }
+    .lockup .wordmark { display: block; height: calc(var(--h) * 0.43); width: auto; }
     .sr-only {
       position: absolute;
       width: 1px;
@@ -452,8 +461,6 @@
       border-radius: 38px;
       background: var(--cream);
     }
-    .section-link { display: block; width: 150px; margin: 10px auto 0; }
-    .section-link img { display: block; width: 100%; height: auto; }
     .hero { text-align: center; margin-top: 22px; }
     .hero .badge { --cap: 24px; }
     .hero h1 { line-height: 0; }
@@ -487,11 +494,13 @@
 </head>
 <body>
   <main class="page">
-    <a class="brand" href="/" aria-label="Mahjong Alley home">
-      <img src="/assets/tile.png" alt="" width="30" height="39" />
-      <img class="wordmark" src="/assets/Mahjong-Alley.svg" alt="Mahjong Alley" />
-    </a>
-    <a class="section-link" href="/daily/"><img src="/assets/daily/TheDaily.png" alt="The Daily" width="964" height="387" /></a>
+    <div class="lockup">
+      <a class="mast" href="/daily/"><img src="/assets/daily/TheDaily.png" alt="The Daily" width="964" height="387" /></a>
+      <a class="byline" href="/" aria-label="by Mahjong Alley, home">
+        <span class="by" aria-hidden="true">BY</span>
+        <img class="wordmark" src="/assets/Mahjong-Alley.svg" alt="" />
+      </a>
+    </div>
     <p class="dateline" id="dateline"></p>
 
     <div class="hero">
