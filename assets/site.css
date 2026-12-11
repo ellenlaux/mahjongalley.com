@@ -505,3 +505,123 @@ a:focus-visible, summary:focus-visible {
 .app-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
 .app-buttons .btn[hidden] { display: none; }
 .btn-secondary { background: transparent; color: var(--navy) !important; box-shadow: inset 0 0 0 2px var(--navy); }
+
+/* ---- About page (2026-12-11) ---- */
+/* Milestones: dated lines on a thin rule, the date above its line. */
+.milestones { list-style: none; padding-left: 0 !important; margin-top: 16px !important; border-left: 2px solid var(--line); }
+.milestones li { position: relative; margin-top: 0; padding: 0 0 16px 18px; }
+.milestones li:last-child { padding-bottom: 0; }
+.milestones li::before { content: ''; position: absolute; left: -6px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--pink); }
+.milestones time { display: block; font-size: 14px; font-weight: 700; color: var(--dim); }
+
+/* Press fact sheet: label and value side by side on the deeper card,
+   stacked on a narrow phone. Links on the card are navy (contrast). */
+.facts { background: var(--card); border-radius: 16px; padding: 4px 20px; margin-top: 16px; }
+.facts > div { display: grid; grid-template-columns: 136px 1fr; column-gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.facts > div:first-child { border-top: none; }
+.facts dt { font-weight: 600; color: var(--dim); }
+.facts dd { margin: 0; }
+.facts a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 480px) {
+  .facts > div { grid-template-columns: 1fr; padding: 10px 0; }
+}
+
+/* Logos and images: a card per file, the art on the page's own cream so
+   it reads as the file you'll get. The whole card is the download. */
+.press-assets { list-style: none; padding-left: 0 !important; margin-top: 16px !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.press-assets li { margin: 0; }
+.article .asset { display: flex; flex-direction: column; height: 100%; background: var(--card); border-radius: 16px; padding: 12px 12px 14px; color: var(--navy); text-decoration: none; }
+.asset-art { display: flex; align-items: center; justify-content: center; height: 112px; border-radius: 10px; background: var(--cream); padding: 12px; }
+.asset-art img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.asset-art img.icon { border-radius: 22%; }
+.asset-name { display: block; margin-top: 10px; font-weight: 700; }
+.asset-meta { display: block; font-size: 14px; color: var(--dim); }
+.asset { transition: transform 120ms ease-out, opacity 120ms ease-out; }
+.asset:active { transform: scale(0.98); opacity: 0.9; }
+@media (hover: hover) {
+  .asset:hover { box-shadow: 0 6px 18px rgba(26, 26, 46, 0.10); transform: translateY(-2px); }
+}
+
+/* App screenshots: three across on a phone, six across from 720px. */
+.shots-label { font-size: 14px; color: var(--dim); margin-top: 20px !important; }
+.press-shots { list-style: none; padding-left: 0 !important; margin-top: 10px !important; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.press-shots li { margin: 0; }
+.press-shots a { display: block; border-radius: 12px; overflow: hidden; background: var(--card); }
+.press-shots img { display: block; width: 100%; height: auto; }
+@media (min-width: 720px) { .press-shots { grid-template-columns: repeat(6, 1fr); } }
+
+/* ---- Contents beside the column (2026-12-11) ----
+   Ellen: a page's contents never sit in the middle of the content. On a
+   screen wide enough to hold it in the left margin, the list rides there,
+   fixed, and marks the section being read; anywhere narrower it isn't
+   drawn. */
+.toc-side { display: none; }
+@media (min-width: 1200px) {
+  .toc-side { display: block; position: fixed; top: 112px; left: calc(50% - 360px - 40px - 180px); width: 180px; margin: 0; }
+  .toc-side .toc-label { margin: 0 0 6px; }
+  .toc-side ul { display: block; margin: 0; }
+  .toc-side li { margin: 0; }
+  .article .toc-side a { display: flex; min-height: 36px; padding: 6px 0 6px 12px; border-left: 2px solid var(--line); font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--dim); text-decoration: none; }
+  .article .toc-side a:hover { color: var(--navy); }
+  .article .toc-side a[aria-current="true"] { color: var(--navy); border-left-color: var(--pink); }
+}
+
+/* ---- Release notes (2026-12-11) ----
+   One collapsible entry per release, newest first and the only one open
+   (Ellen 2026-12-11). The date is the title; the version sits beside it.
+   A thin rule between entries, the whole row is the tap target. */
+details.release { border-top: 1px solid var(--line); }
+details.release:first-of-type { margin-top: 32px; }
+details.release:last-of-type { border-bottom: 1px solid var(--line); }
+.release > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 14px 0; }
+.release > summary::-webkit-details-marker { display: none; }
+.article .release > summary h2 { flex: 1; margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; row-gap: 2px; }
+.release-version { font-size: 15px; font-weight: 600; color: var(--dim); letter-spacing: 0; }
+.release > summary::after { content: '+'; flex: none; font-size: 22px; font-weight: 700; color: var(--navy); }
+.release[open] > summary::after { content: '–'; }
+.release > summary:active { opacity: 0.7; }
+.release-body { padding-bottom: 28px; }
+.article .release-body > :first-child { margin-top: 0; }
+.release-summary { font-size: 18px; line-height: 1.55; }
+.release h3 { margin-top: 22px; }
+
+/* ---- Holiday jokers (2026-12-11) ----
+   One card per holiday, its jokers standing in a row with their names
+   under them; the cards sit side by side when there's room. */
+.joker-sets { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.joker-set { flex: 1 1 auto; background: var(--card); border-radius: 16px; padding: 14px 16px 12px; }
+.article .joker-set h3 { margin-top: 0; font-size: 16px; color: var(--dim); }
+.joker-set ul { list-style: none; padding-left: 0 !important; margin-top: 10px !important; display: flex; gap: 14px; }
+.joker-set li { margin: 0; }
+.joker-set figure { margin: 0; text-align: center; }
+.joker-set img { display: block; height: 96px; width: auto; margin: 0 auto; }
+.joker-set figcaption { font-size: 14px; font-weight: 600; margin-top: 6px; }
+/* From 720px the three holidays share one line: the tiles stay at their
+   phone size so two sets of three and Kwanzaa's one fit the column. */
+@media (min-width: 720px) {
+  .joker-sets { flex-wrap: nowrap; }
+  .joker-set { padding: 14px 14px 12px; }
+  .joker-set ul { gap: 10px; }
+  .joker-set img { height: 92px; }
+  .joker-set figcaption { white-space: nowrap; }
+}
+
+/* The event video under the short answer: the column's width, rounded
+   like the cards, on the video's own snow blue while it loads. */
+.video-fig { margin: 24px 0 8px; }
+.video-fig video { display: block; width: 100%; height: auto; border-radius: 16px; background: #D9F5F6; }
+.video-fig figcaption { font-size: 14px; color: var(--dim); margin-top: 10px; text-align: center; }
+
+/* The gift screen's three boxes, labelled. */
+.gift-fig { margin: 20px 0 8px; }
+.gift-row { list-style: none; padding: 18px 16px 14px !important; margin: 0 !important; display: flex; justify-content: center; gap: 24px; background: var(--card); border-radius: 16px; }
+.gift-row li { margin: 0; text-align: center; }
+.gift-row img { display: block; height: 72px; width: auto; margin: 0 auto; }
+.gift-row span { display: block; font-size: 14px; font-weight: 600; margin-top: 6px; }
+.gift-fig figcaption { font-size: 14px; color: var(--dim); margin-top: 10px; text-align: center; }
+@media (min-width: 720px) { .gift-row img { height: 88px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .asset { transition: none; }
+  .asset:active, .asset:hover { transform: none; }
+}
