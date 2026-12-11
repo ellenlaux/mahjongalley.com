@@ -10,15 +10,16 @@
   <meta property="og:title" content="Holiday jokers: seven to unwrap this season | Mahjong Alley" />
   <meta property="og:description" content="Seven holiday jokers for Hanukkah, Christmas and Kwanzaa in Mahjong Alley. Finish a puzzle in The Daily, win or lose, and unwrap one. Free, through January 1, 2027." />
   <meta property="og:url" content="https://mahjongalley.com/holiday-jokers/" />
-  <meta property="og:image" content="https://mahjongalley.com/assets/og-card.png?v=2" />
+  <meta property="og:image" content="https://mahjongalley.com/assets/holiday-jokers/og-holiday-jokers.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The seven Mahjong Alley holiday jokers on a rack." />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Mahjong Alley" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Holiday jokers: seven to unwrap this season | Mahjong Alley" />
   <meta name="twitter:description" content="Seven holiday jokers for Hanukkah, Christmas and Kwanzaa in Mahjong Alley. Finish a puzzle in The Daily, win or lose, and unwrap one. Free, through January 1, 2027." />
-  <meta name="twitter:image" content="https://mahjongalley.com/assets/og-card.png?v=2" />
+  <meta name="twitter:image" content="https://mahjongalley.com/assets/holiday-jokers/og-holiday-jokers.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="180x180" href="/assets/favicon-180.png" />
   <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
@@ -91,7 +92,20 @@
         "@type": "Thing",
         "name": "American Mahjong"
       },
-      "primaryImageOfPage": "https://mahjongalley.com/assets/holiday-jokers/joker_hanukkah_1.svg",
+      "primaryImageOfPage": "https://mahjongalley.com/assets/holiday-jokers/og-holiday-jokers.png",
+      "publisher": {
+        "@id": "https://mahjongalley.com/#org"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://mahjongalley.com/holiday-jokers/#video",
+      "name": "Holiday jokers in Mahjong Alley",
+      "description": "The seven holiday jokers line up on a rack, a gift opens to show the Tree stamp joker, and holiday jokers sit in a rack of tiles.",
+      "thumbnailUrl": "https://mahjongalley.com/assets/holiday-jokers/holiday-jokers-poster-1280x720.jpg",
+      "contentUrl": "https://mahjongalley.com/assets/holiday-jokers/holiday-jokers-1280x720.mp4",
+      "uploadDate": "2026-12-11",
+      "duration": "PT12S",
       "publisher": {
         "@id": "https://mahjongalley.com/#org"
       }
@@ -197,6 +211,29 @@
       <span class="label">The short answer</span>
       Holiday jokers are seven special joker tiles in Mahjong Alley: three for Hanukkah, three for Christmas and one for Kwanzaa. From December 4, 2026 through January 1, 2027, every puzzle you finish in <a href="/daily/">The Daily</a>, win or lose, gives you a gift. Pick Hanukkah, Christmas or Kwanzaa and unwrap that holiday's next joker. They're for MA Classic tiles, they're free, and every one you unwrap is yours to keep.
     </div>
+
+    <!-- The App Store event's video (Ellen's "Holiday Events Video", the
+         1920x1080 story cut), re-encoded at 1280x720 with no sound (its
+         track was silent). It plays muted on a loop, like the App Store
+         card; with Reduce Motion, or if the phone won't autoplay, it sits
+         on its poster with play controls. -->
+    <figure class="video-fig">
+      <video id="holiday-video" controls muted loop playsinline preload="metadata" width="1280" height="720"
+        poster="/assets/holiday-jokers/holiday-jokers-poster-1280x720.jpg"
+        aria-label="The seven holiday jokers line up on a rack, a gift opens to show the Tree stamp joker, and holiday jokers sit in a rack of tiles.">
+        <source src="/assets/holiday-jokers/holiday-jokers-1280x720.mp4" type="video/mp4" />
+      </video>
+      <figcaption>All seven holiday jokers, and a gift being unwrapped.</figcaption>
+    </figure>
+    <script>
+      (function () {
+        var v = document.getElementById('holiday-video');
+        if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        v.controls = false;
+        var p = v.play();
+        if (p && p.catch) p.catch(function () { v.controls = true; });
+      })();
+    </script>
 
     <nav class="toc" aria-label="On this page">
       <p class="toc-label">On this page</p>

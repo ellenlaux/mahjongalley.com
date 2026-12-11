@@ -571,6 +571,12 @@ a:focus-visible, summary:focus-visible {
   .joker-set figcaption { white-space: nowrap; }
 }
 
+/* The event video under the short answer: the column's width, rounded
+   like the cards, on the video's own snow blue while it loads. */
+.video-fig { margin: 24px 0 8px; }
+.video-fig video { display: block; width: 100%; height: auto; border-radius: 16px; background: #D9F5F6; }
+.video-fig figcaption { font-size: 14px; color: var(--dim); margin-top: 10px; text-align: center; }
+
 /* The gift screen's three boxes, labelled. */
 .gift-fig { margin: 20px 0 8px; }
 .gift-row { list-style: none; padding: 18px 16px 14px !important; margin: 0 !important; display: flex; justify-content: center; gap: 24px; background: var(--card); border-radius: 16px; }
