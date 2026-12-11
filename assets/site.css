@@ -542,12 +542,39 @@ a:focus-visible, summary:focus-visible {
 .press-shots img { display: block; width: 100%; height: auto; }
 @media (min-width: 720px) { .press-shots { grid-template-columns: repeat(6, 1fr); } }
 
+/* ---- Contents beside the column (2026-12-11) ----
+   Ellen: a page's contents never sit in the middle of the content. On a
+   screen wide enough to hold it in the left margin, the list rides there,
+   fixed, and marks the section being read; anywhere narrower it isn't
+   drawn. */
+.toc-side { display: none; }
+@media (min-width: 1200px) {
+  .toc-side { display: block; position: fixed; top: 112px; left: calc(50% - 360px - 40px - 180px); width: 180px; margin: 0; }
+  .toc-side .toc-label { margin: 0 0 6px; }
+  .toc-side ul { display: block; margin: 0; }
+  .toc-side li { margin: 0; }
+  .article .toc-side a { display: flex; min-height: 36px; padding: 6px 0 6px 12px; border-left: 2px solid var(--line); font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--dim); text-decoration: none; }
+  .article .toc-side a:hover { color: var(--navy); }
+  .article .toc-side a[aria-current="true"] { color: var(--navy); border-left-color: var(--pink); }
+}
+
 /* ---- Release notes (2026-12-11) ----
-   One section per version, newest first, each opened by a thin rule. */
-.release { margin-top: 44px; padding-top: 4px; border-top: 1px solid var(--line); }
-.release h2 { margin-top: 16px; }
-.release-date { font-size: 14px; font-weight: 600; color: var(--dim); margin-top: 2px !important; }
-.release-summary { font-size: 18px; line-height: 1.55; margin-top: 10px !important; }
+   One collapsible entry per release, newest first and the only one open
+   (Ellen 2026-12-11). The date is the title; the version sits beside it.
+   A thin rule between entries, the whole row is the tap target. */
+details.release { border-top: 1px solid var(--line); }
+details.release:first-of-type { margin-top: 32px; }
+details.release:last-of-type { border-bottom: 1px solid var(--line); }
+.release > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 14px 0; }
+.release > summary::-webkit-details-marker { display: none; }
+.article .release > summary h2 { flex: 1; margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; row-gap: 2px; }
+.release-version { font-size: 15px; font-weight: 600; color: var(--dim); letter-spacing: 0; }
+.release > summary::after { content: '+'; flex: none; font-size: 22px; font-weight: 700; color: var(--navy); }
+.release[open] > summary::after { content: '–'; }
+.release > summary:active { opacity: 0.7; }
+.release-body { padding-bottom: 28px; }
+.article .release-body > :first-child { margin-top: 0; }
+.release-summary { font-size: 18px; line-height: 1.55; }
 .release h3 { margin-top: 22px; }
 
 /* ---- Holiday jokers (2026-12-11) ----

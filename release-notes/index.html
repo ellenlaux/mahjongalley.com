@@ -28,15 +28,17 @@
     Adding a version (newest on top):
     1. Copy its What's New from the App Store listing (docs/APP_STORE_LISTING.md
        in the app repo, or the live listing's Version History) into a new
-       <section class="release"> above the last one, and move the old
-       "Since" section's items into it or clear them.
+       <details class="release" id="vX-Y-Z" open> at the top: the summary's
+       title is the release DATE, the version sits beside it. Only the top
+       one is open: take `open` off the one below, and move the old
+       "Since" entry's items into the new version or clear them.
     2. House rules for this site: no text in capitals ("SERVED" → "served"),
        today's names for things (the 1.7.1 "Daily Deal" is today's Daily
        Shuffle, so it carries a note), and the "Pull up a chair" sign-off
        once, in the closing box, not per version.
-    3. Update: the short answer, the On this page list, the "updated" line,
-       dateModified, softwareVersion (here, on /about/ and in llms.txt), the
-       fact sheet and milestones on /about/, and sitemap.xml's lastmod.
+    3. Update: the short answer, the "updated" line, dateModified,
+       softwareVersion (here, on /about/ and in llms.txt), the fact sheet
+       and milestones on /about/, and sitemap.xml's lastmod.
     "Since <version>" lists only what every player has: no team-only or
     preview flags, no secrets the app keeps (how rare trinkets are won).
   -->
@@ -183,22 +185,10 @@
       The latest version of Mahjong Alley is 1.7.5, released December 10, 2026. It added holiday jokers, a Shop where you set your whole table, and more help while you play. Since then, the Daily Read and the Daily Deal have opened to every player, and every win comes with a trinket. To get the newest version, update Mahjong Alley in the App Store.
     </div>
 
-    <nav class="toc" aria-label="On this page">
-      <p class="toc-label">On this page</p>
-      <ul>
-        <li><a href="#since-1-7-5">Since 1.7.5</a></li>
-        <li><a href="#v1-7-5">1.7.5 · December 10</a></li>
-        <li><a href="#v1-7-4">1.7.4 · November 16</a></li>
-        <li><a href="#v1-7-3">1.7.3 · November 11</a></li>
-        <li><a href="#v1-7-2">1.7.2 · October 14</a></li>
-        <li><a href="#v1-7-1">1.7.1 · October 3</a></li>
-        <li><a href="#v1-7-0">1.7.0 · September 8</a></li>
-      </ul>
-    </nav>
 
-    <section class="release" aria-labelledby="since-1-7-5">
-      <h2 id="since-1-7-5">Since 1.7.5</h2>
-      <p class="release-date">December 2026</p>
+    <details class="release" id="since-1-7-5" open>
+      <summary><h2><time datetime="2026-12-11">December 11, 2026</time> <span class="release-version">Since 1.7.5</span></h2></summary>
+      <div class="release-body">
       <p>These came after 1.7.5, with no new version to download.</p>
 
       <h3>The Daily Read and the Daily Deal are open to everyone</h3>
@@ -213,11 +203,12 @@
         <li>On a trinket's own screen, swipe to see the next one.</li>
         <li>In the Daily Shuffle, a hint for a rack you've named now always belongs to that rack's hand.</li>
       </ul>
-    </section>
+      </div>
+    </details>
 
-    <section class="release" aria-labelledby="v1-7-5">
-      <h2 id="v1-7-5">Version 1.7.5</h2>
-      <p class="release-date"><time datetime="2026-12-10">December 10, 2026</time></p>
+    <details class="release" id="v1-7-5">
+      <summary><h2><time datetime="2026-12-10">December 10, 2026</time> <span class="release-version">Version 1.7.5</span></h2></summary>
+      <div class="release-body">
       <p class="release-summary">Seven holiday jokers, a redesigned Shop experience to style your whole table, and more help while you play.</p>
 
       <h3>Holiday jokers are here</h3>
@@ -252,11 +243,12 @@
 
       <h3>Fixes</h3>
       <p>Plenty of small ones on the board, in The Daily and in the lessons.</p>
-    </section>
+      </div>
+    </details>
 
-    <section class="release" aria-labelledby="v1-7-4">
-      <h2 id="v1-7-4">Version 1.7.4</h2>
-      <p class="release-date"><time datetime="2026-11-16">November 16, 2026</time></p>
+    <details class="release" id="v1-7-4">
+      <summary><h2><time datetime="2026-11-16">November 16, 2026</time> <span class="release-version">Version 1.7.4</span></h2></summary>
+      <div class="release-body">
       <p class="release-summary">A small one, all fixes.</p>
 
       <h3>Sign in with Apple</h3>
@@ -268,11 +260,12 @@
         <li>The Daily Shuffle no longer closes when you tap Check on certain puzzles.</li>
         <li>Long messages in your feedback conversations show their last line.</li>
       </ul>
-    </section>
+      </div>
+    </details>
 
-    <section class="release" aria-labelledby="v1-7-3">
-      <h2 id="v1-7-3">Version 1.7.3</h2>
-      <p class="release-date"><time datetime="2026-11-11">November 11, 2026</time></p>
+    <details class="release" id="v1-7-3">
+      <summary><h2><time datetime="2026-11-11">November 11, 2026</time> <span class="release-version">Version 1.7.3</span></h2></summary>
+      <div class="release-body">
       <p class="release-summary">We've been cookin' up a bunch of new things for you.</p>
 
       <h3>Introducing the Daily Shuffle</h3>
@@ -318,11 +311,12 @@
         <li>You'll hear "Call" the moment you claim a tile.</li>
         <li>Five "1 or 2 suits" hands now show their one-suit version in the Hands list too.</li>
       </ul>
-    </section>
+      </div>
+    </details>
 
-    <section class="release" aria-labelledby="v1-7-2">
-      <h2 id="v1-7-2">Version 1.7.2</h2>
-      <p class="release-date"><time datetime="2026-10-14">October 14, 2026</time></p>
+    <details class="release" id="v1-7-2">
+      <summary><h2><time datetime="2026-10-14">October 14, 2026</time> <span class="release-version">Version 1.7.2</span></h2></summary>
+      <div class="release-body">
       <p class="release-summary">With the help of some of you, we found and fixed a few things.</p>
       <ul>
         <li>Someone's game crashed when they rotated their phone, so we fixed that.</li>
@@ -332,11 +326,12 @@
         <li>Fixed a courtesy pass glitch at multiplayer tables.</li>
         <li>And a small one: double-tap a button in the main nav and it jumps you back to the top.</li>
       </ul>
-    </section>
+      </div>
+    </details>
 
-    <section class="release" aria-labelledby="v1-7-1">
-      <h2 id="v1-7-1">Version 1.7.1</h2>
-      <p class="release-date"><time datetime="2026-10-03">October 3, 2026</time></p>
+    <details class="release" id="v1-7-1">
+      <summary><h2><time datetime="2026-10-03">October 3, 2026</time> <span class="release-version">Version 1.7.1</span></h2></summary>
+      <div class="release-body">
       <p class="release-summary">Hi all! Here's what's changed over the past few weeks.</p>
 
       <h3>A daily puzzle (rolling out to a few of you first)</h3>
@@ -361,11 +356,12 @@
         <li>Hosts can rename a table in the lobby.</li>
         <li>Give Feedback has an optional email field, so we can write back.</li>
       </ul>
-    </section>
+      </div>
+    </details>
 
-    <section class="release" aria-labelledby="v1-7-0">
-      <h2 id="v1-7-0">Version 1.7.0</h2>
-      <p class="release-date"><time datetime="2026-09-08">September 8, 2026</time></p>
+    <details class="release" id="v1-7-0">
+      <summary><h2><time datetime="2026-09-08">September 8, 2026</time> <span class="release-version">Version 1.7.0</span></h2></summary>
+      <div class="release-body">
       <p class="release-summary">Mahjong Alley's first day on the App Store.</p>
       <ul>
         <li><strong>American Mahjong, built to mirror real play.</strong> All 152 tiles, a real Charleston, standard rules, and blanks when you want them.</li>
@@ -376,7 +372,20 @@
         <li><strong>Make the table yours.</strong> Tile sets and table colors to change, and tiles to unlock as you play.</li>
         <li><strong>Made for the way you hold your phone.</strong> Play in portrait, or turn it for a wider table.</li>
       </ul>
-    </section>
+      </div>
+    </details>
+
+    <script>
+      // A link to one release (#v1-7-3) opens it; the newest stays open.
+      (function () {
+        function openFromHash() {
+          var el = location.hash && document.getElementById(location.hash.slice(1));
+          if (el && el.tagName === 'DETAILS' && !el.open) { el.open = true; el.scrollIntoView(); }
+        }
+        openFromHash();
+        window.addEventListener('hashchange', openFromHash);
+      })();
+    </script>
 
     <h2 id="questions">Questions</h2>
     <div class="faq">

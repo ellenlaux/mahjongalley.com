@@ -235,7 +235,7 @@
       })();
     </script>
 
-    <nav class="toc" aria-label="On this page">
+    <nav class="toc toc-side" aria-label="On this page">
       <p class="toc-label">On this page</p>
       <ul>
         <li><a href="#meet-the-jokers">Meet the jokers</a></li>
@@ -331,6 +331,25 @@
       <p>No. They're free, and the only way to get one is to finish a puzzle in The Daily.</p>
     </details>
     </div>
+
+    <script>
+      // The contents beside the column: mark the section being read.
+      (function () {
+        var nav = document.querySelector('.toc-side');
+        if (!nav) return;
+        var links = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
+        var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+        var queued = false;
+        function mark() {
+          queued = false;
+          var current = null;
+          heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < window.innerHeight * 0.3) current = i; });
+          links.forEach(function (a, i) { if (i === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+        }
+        window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+        mark();
+      })();
+    </script>
 
     <aside class="cta">
       <p class="cta-title">Unwrap your first one</p>

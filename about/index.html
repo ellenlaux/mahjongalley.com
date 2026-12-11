@@ -200,7 +200,7 @@
       Mahjong Alley is an American Mahjong app for iPhone and iPad, made by Elevate Games LLC, an independent studio in Phoenix, Arizona. It came out on the App Store on September 8, 2026. You can learn the game from zero, practice against computer opponents, play online with friends and play three new daily games every day. It's free, with no ads, no subscription and nothing to buy.
     </div>
 
-    <nav class="toc" aria-label="On this page">
+    <nav class="toc toc-side" aria-label="On this page">
       <p class="toc-label">On this page</p>
       <ul>
         <li><a href="#what-we-make">What we make</a></li>
@@ -209,6 +209,7 @@
         <li><a href="#milestones">Milestones</a></li>
         <li><a href="#who-makes-it">Who makes it</a></li>
         <li><a href="#press">Press</a></li>
+        <li><a href="#questions">Questions</a></li>
       </ul>
     </nav>
 
@@ -335,6 +336,25 @@
       <p>Email <a href="mailto:hey@mahjongalley.com">hey@mahjongalley.com</a>. The fact sheet, logos and screenshots are <a href="#press">above</a>.</p>
     </details>
     </div>
+
+    <script>
+      // The contents beside the column: mark the section being read.
+      (function () {
+        var nav = document.querySelector('.toc-side');
+        if (!nav) return;
+        var links = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
+        var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+        var queued = false;
+        function mark() {
+          queued = false;
+          var current = null;
+          heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < window.innerHeight * 0.3) current = i; });
+          links.forEach(function (a, i) { if (i === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+        }
+        window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+        mark();
+      })();
+    </script>
 
     <aside class="cta">
       <p class="cta-title">Pull up a chair</p>
