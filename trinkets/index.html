@@ -193,6 +193,14 @@
     <p class="lede">Little keepsakes for your rack. In Mahjong Alley, you win them.</p>
     <p class="updated">Updated December 11, 2026</p>
 
+    <!-- Get the app leads: most people reading this came from a search and
+         don't have it yet. Open in the app shows only on an iPhone or iPad
+         (the script at the end of the page). -->
+    <div class="app-buttons">
+      <a class="btn btn-primary" id="get-app" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-trinkets&amp;mt=8">Get the app</a>
+      <a class="btn btn-secondary" id="open-app" href="mahjong://shop?view=trinkets" hidden>Open in the app</a>
+    </div>
+
     <div class="answer">
       <span class="label">The short answer</span>
       A trinket is a small keepsake a player sets on or beside their rack. It doesn't change the game. It makes your seat yours. In Mahjong Alley, every game you win, solo or online, gives you a trinket. You can show up to 3 on your rack, and the players at an online table see them there.
@@ -281,6 +289,37 @@
       <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-trinkets&amp;mt=8">Get the app</a>
     </aside>
   </main>
+
+  <script>
+    // "Open in the app" (Ellen 2026-12-11) opens the app's Shop on Trinkets.
+    // It uses the app's own scheme, not the https /shop link: Safari keeps a
+    // tap on a link to this same site inside Safari, and /shop redirects back
+    // here. The scheme's first word is the route (`mahjong://shop`), so an app
+    // from before app PR 884 opens the Shop and ignores the view; 884 on
+    // opens Trinkets. Only an iPhone or iPad can have the app (an iPad says
+    // "Macintosh" but has touch points), so the button shows only there. A
+    // scheme link with no app to answer it is a dead end in Safari ("cannot
+    // open the page"): try it, and if this page is still the one on screen a
+    // moment later, go to the App Store instead. `document.hidden`, or the
+    // timer firing late after a suspended tab wakes, means the app opened.
+    (function () {
+      var canHaveApp = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var open = document.getElementById('open-app');
+      var store = document.getElementById('get-app');
+      if (!canHaveApp || !open || !store) return;
+      open.hidden = false;
+      open.addEventListener('click', function (e) {
+        e.preventDefault();
+        var started = Date.now();
+        location.href = open.getAttribute('href');
+        setTimeout(function () {
+          if (document.hidden || Date.now() - started > 2500) return;
+          location.href = store.href;
+        }, 1200);
+      });
+    })();
+  </script>
 
   <footer class="site-footer">
     <div class="wrap">

@@ -497,3 +497,11 @@ a:focus-visible, summary:focus-visible {
 .trinket-row img { display: block; height: 64px; width: auto; max-width: 96px; object-fit: contain; }
 .trinket-fig figcaption { font-size: 14px; color: var(--dim); margin-top: 10px; text-align: center; }
 @media (min-width: 720px) { .trinket-row img { height: 80px; } }
+
+/* Two buttons side by side under a page's title (the Trinkets page, Ellen
+   2026-12-11): Get the app leads, Open in the app is the outlined second.
+   They wrap onto two lines on a narrow phone. `hidden` must win over
+   .btn's display, or a button the script hasn't shown would show. */
+.app-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+.app-buttons .btn[hidden] { display: none; }
+.btn-secondary { background: transparent; color: var(--navy) !important; box-shadow: inset 0 0 0 2px var(--navy); }
