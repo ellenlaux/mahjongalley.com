@@ -14,7 +14,8 @@ Mahjong Alley is made by Elevate Games LLC and has been on the Apple App Store s
 - Daily games: The Daily is three free games, new every day at midnight Pacific time and the same for every player: the Daily Shuffle, the Daily Read and the Daily Deal. They are designed to make you a better player. See https://mahjongalley.com/daily/
 - Account: optional. Guests can play solo, take the lessons, play The Daily and join a friend's table. Make an account (Sign in with Apple or Google) to add friends and show up on leaderboards.
 - Trinkets: small keepsakes won by playing. Every win, solo or online, gives one, wrapped as a gift to open. Up to 3 show on your rack, and players at an online table see them. They come in seasonal sets (Holiday 2026 now); once a set ends you keep what you won. Trinkets can't be bought, and they can be turned off in Settings. See https://mahjongalley.com/trinkets/
-- Developer: Elevate Games LLC
+- Developer: Elevate Games LLC, an independent studio in Phoenix, Arizona. About and press: https://mahjongalley.com/about/
+- Latest version: 1.7.5, December 10, 2026. Every version and what it added: https://mahjongalley.com/release-notes/
 - Download: https://apps.apple.com/app/id6769199909
 
 ## What's in the app
@@ -58,6 +59,8 @@ Mahjong Alley is made by Elevate Games LLC and has been on the Apple App Store s
 
 ## About the app
 
+- [About and press](https://mahjongalley.com/about/): who makes Mahjong Alley, what we care about, milestones, and a press kit (fact sheet, a description to quote, logos, screenshots, contact)
+- [Release notes](https://mahjongalley.com/release-notes/): every version of the app and what it added, newest first, plus what has come since the latest version
 - [FAQ](https://mahjongalley.com/faq/): price, devices, the card, opponents, async tables, blanks, The Daily, accounts, accessibility
 - [American Mahjong apps compared](https://mahjongalley.com/american-mahjong-apps/): price, platforms and features of the main American Mahjong apps, checked against each app's own listing
 - [App Store](https://apps.apple.com/app/id6769199909): download, ratings and reviews
