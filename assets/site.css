@@ -38,7 +38,9 @@
   --cobalt: #536AFA;
   --pink: #FB79B9;
   --dim: #5A5F72;
-  --card: #FFFFFF;
+  /* Cards, answer boxes, question boxes and the table: the cream, a shade
+     deeper. Tonal with the page, never white (Ellen 2026-12-11). */
+  --card: #EADDC6;
   --line: rgba(26, 26, 46, 0.12);
   --tint: rgba(83, 106, 250, 0.10);
 }
@@ -183,11 +185,11 @@ th, td {
   padding: 10px 12px;
   border-bottom: 1px solid var(--line);
 }
-thead th { font-weight: 700; background: #EEF0FE; }
+thead th { font-weight: 700; background: #DBD2CB; }
 tbody th { font-weight: 700; background: var(--card); }
 tr:last-child td, tr:last-child th { border-bottom: none; }
 /* The app column stays put while the rest scrolls sideways on a phone.
-   Sticky cells need opaque fills, so these are the tints pre-mixed on white. */
+   Sticky cells need opaque fills, so these are the tints pre-mixed on --card. */
 th[scope="row"], thead th:first-child {
   position: sticky;
   left: 0;
@@ -195,7 +197,7 @@ th[scope="row"], thead th:first-child {
   min-width: 120px;
   box-shadow: 1px 0 0 var(--line);
 }
-td.us, th.us { background: #FEEFF6; }
+td.us, th.us { background: #ECD1C4; }
 
 /* ---- FAQ ---- */
 .faq details {
@@ -301,3 +303,16 @@ a:focus-visible, summary:focus-visible {
   .tile-card, .btn, .faq summary { transition: none; }
   .tile-card:active, .btn:active, .tile-card:hover { transform: none; }
 }
+
+/* ---- Links on the deeper card (2026-12-11) ----
+   Cobalt text is about 3.3:1 on --card, under the 4.5:1 it needs. On a
+   card, a box or the table, links are navy and underlined; the colour
+   stays for the page's own ground. */
+.tile-card .more,
+.answer a, .faq details a, table a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.answer .label { color: var(--navy); }
+.faq summary::after { color: var(--navy); }
