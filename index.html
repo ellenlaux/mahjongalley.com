@@ -176,6 +176,35 @@
     /* Sections stand apart: more air over a heading than under it. */
     .home-facts h2 { margin-top: 56px; }
     .home-facts .grid { margin-top: 24px; }
+    /* The screenshots: a row wider than the text column, scrolled sideways
+       with snap where it doesn't fit. Its side padding puts the first
+       shot on the column's left edge, and lets the last one reach it. */
+    .home-facts .shots {
+      list-style: none;
+      display: flex;
+      gap: 12px;
+      margin: 24px -16px 0;
+      padding: 4px 16px 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .home-facts .shots li { flex: none; width: 62%; max-width: 240px; margin-top: 0; scroll-snap-align: start; }
+    .home-facts .shots img { display: block; width: 100%; height: auto; border-radius: 16px; }
+    @media (min-width: 1100px) {
+      /* Room for all six: the row breaks out of the 720px column, centred. */
+      .home-facts .shots {
+        width: 1064px;
+        margin-left: calc(50% - 532px);
+        margin-right: 0;
+        padding-left: 0;
+        padding-right: 0;
+        overflow: visible;
+        gap: 16px;
+      }
+      .home-facts .shots li { width: auto; max-width: none; flex: 1 1 0; }
+    }
     /* Cards in a row keep their links level, whatever their text length. */
     .home-facts .tile-card { display: flex; flex-direction: column; }
     .home-facts .tile-card .more { margin-top: auto; padding-top: 10px; }
@@ -311,6 +340,18 @@
   <div class="article wrap home-facts" id="about">
     <h2 class="home-title">American Mahjong, the way it's played at the table</h2>
     <p class="lede">Mahjong Alley is American Mahjong for iPhone and iPad, played on the 2026 card. You get all 152 tiles, a real Charleston, jokers, calling and exposures, and scoring. Play by standard rules, or switch on House Rules for blanks. It's free, with no ads and no subscription.</p>
+
+    <!-- The game itself: the App Store listing's own screenshots (Ellen's),
+         in a row that scrolls sideways on a phone. Swap a file here when
+         the listing's screenshots change. -->
+    <ul class="shots" tabindex="0" aria-label="Screenshots of Mahjong Alley">
+      <li><img src="/assets/home/shot-play-and-learn.jpg" alt="Play and learn American Mahjong: a game board with discards in the middle and an opponent's exposed tiles." width="600" height="1304" loading="lazy" /></li>
+      <li><img src="/assets/home/shot-host-friends.jpg" alt="Host friends at your table: an online game with a friend's clapping reaction over the board." width="600" height="1304" loading="lazy" /></li>
+      <li><img src="/assets/home/shot-daily-puzzles.jpg" alt="Daily puzzles designed to challenge you: the Daily Shuffle's three racks of tiles." width="600" height="1304" loading="lazy" /></li>
+      <li><img src="/assets/home/shot-learning.jpg" alt="Learning that feels like play: a dragon coach explaining a hand, with tiles laid over the pattern." width="600" height="1304" loading="lazy" /></li>
+      <li><img src="/assets/home/shot-practice.jpg" alt="Practice to sharpen your game: a solo game in landscape, in a light and a dark table colour." width="600" height="1304" loading="lazy" /></li>
+      <li><img src="/assets/home/shot-customize.jpg" alt="Customize your table: a pile of tiles in several tile styles." width="600" height="1304" loading="lazy" /></li>
+    </ul>
 
     <div class="grid">
       <a class="tile-card" href="/learn/">
