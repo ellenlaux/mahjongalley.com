@@ -100,11 +100,47 @@ body.content {
   white-space: nowrap;
 }
 .site-nav a[aria-current="page"] { color: var(--cobalt); }
+
+/* The header's Get the app (Ellen 2026-12-11): on every article page, top
+   right. It is the QUIET one: outlined in navy, never filled, so a page's
+   own filled button (the box at the end of an article) is the only filled
+   button in view. 36px to look at; the ::after takes its tap area to 44. */
+.header-get {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--navy);
+  color: var(--navy) !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: opacity 120ms ease-out;
+}
+.header-get::after { content: ''; position: absolute; inset: -4px -2px; }
+.header-get:active { opacity: 0.8; }
+@media (hover: hover) { .header-get:hover { opacity: 0.8; } }
+/* Wider than a phone: one line, wordmark | menu … Get the app. The menu's
+   spacing came down from 18px so the button fits beside it in the 688px
+   column; the row doesn't wrap, so a late-loading font can't drop the
+   button onto a line of its own. */
+@media (min-width: 641px) {
+  .site-header .wrap { flex-wrap: nowrap; column-gap: 12px; }
+  .site-nav { column-gap: 14px; margin-left: auto; }
+}
+
 /* On a phone the nav wrapped onto two lines and pushed the page's title
    down. It is one line that scrolls sideways instead. */
 @media (max-width: 640px) {
   .site-header { padding: 12px 0 0; }
   .site-header .wrap { gap: 0 20px; }
+  /* Get the app sits on the wordmark's line, at the right; the menu takes
+     the line below. */
+  .header-get { order: 2; }
+  .site-nav { order: 3; }
   .site-nav {
     flex-wrap: nowrap;
     width: calc(100% + 32px);
