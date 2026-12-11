@@ -115,11 +115,13 @@ body.content {
     -webkit-overflow-scrolling: touch;
   }
   .site-nav::-webkit-scrollbar { display: none; }
-  main.article { padding-top: 12px; }
+  main.article { padding-top: 20px; }
 }
 
 /* ---- Article ---- */
-main.article { padding-top: 24px; padding-bottom: 8px; }
+/* No breadcrumb line: the nav shows where you are, and the trail stays in
+   the page's structured data for search results (Ellen 2026-12-11). */
+main.article { padding-top: 32px; padding-bottom: 8px; }
 .crumbs {
   font-size: 14px;
   color: var(--dim);
