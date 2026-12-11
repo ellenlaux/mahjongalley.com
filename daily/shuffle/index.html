@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-itunes-app" content="app-id=6769199909" />
+  <!-- The Daily Shuffle's own page: one of The Daily's three games (/daily/).
+       It wears The Daily's colours and its badge. The rules and numbers are
+       the app's own (its how-to and ranking sheets): when the game changes
+       there, change them here, in the visible text AND the JSON-LD.
+       The app's route for this game is `daily-deal`. -->
+  <title>Daily Shuffle: a free daily American Mahjong puzzle | Mahjong Alley</title>
+  <meta name="description" content="The Daily Shuffle is a free daily puzzle in the Mahjong Alley app. Three hands from this year's card are mixed across three racks. Sort them out and call Mahjong on each." />
+  <link rel="canonical" href="https://mahjongalley.com/daily/shuffle/" />
+  <meta property="og:title" content="The Daily Shuffle · Mahjong Alley" />
+  <meta property="og:description" content="Three hands from the card, shuffled across three racks. Sort them out. A free puzzle every day." />
+  <meta property="og:url" content="https://mahjongalley.com/daily/shuffle/" />
+  <meta property="og:image" content="https://mahjongalley.com/assets/daily/og-daily-shuffle.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mahjong Alley" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Daily Shuffle · Mahjong Alley" />
+  <meta name="twitter:description" content="Three hands from the card, shuffled across three racks. Sort them out. A free puzzle every day." />
+  <meta name="twitter:image" content="https://mahjongalley.com/assets/daily/og-daily-shuffle.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/favicon-180.png" />
+  <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
+  <link rel="preload" href="/assets/fonts/TAYNapili.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mahjongalley.com/#org",
+      "name": "Elevate Games LLC",
+      "url": "https://mahjongalley.com/",
+      "brand": {
+        "@type": "Brand",
+        "name": "Mahjong Alley"
+      },
+      "sameAs": [
+        "https://www.instagram.com/mahjongalley/"
+      ],
+      "email": "hey@mahjongalley.com"
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://mahjongalley.com/#app",
+      "name": "Mahjong Alley",
+      "alternateName": "Mahjong Alley American Mahjong",
+      "operatingSystem": "iOS, iPadOS",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Board game",
+      "genre": "American Mahjong",
+      "url": "https://mahjongalley.com/",
+      "installUrl": "https://apps.apple.com/app/id6769199909",
+      "downloadUrl": "https://apps.apple.com/app/id6769199909",
+      "image": "https://mahjongalley.com/assets/og-card.png",
+      "description": "American Mahjong for iPhone and iPad. Learn with interactive lessons, practice against three computer opponents at four levels, and play online with friends. Free, with no ads and no subscription.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "https://mahjongalley.com/#org"
+      },
+      "datePublished": "2026-09-08"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mahjongalley.com/daily/shuffle/#page",
+      "url": "https://mahjongalley.com/daily/shuffle/",
+      "name": "Daily Shuffle: a free daily American Mahjong puzzle | Mahjong Alley",
+      "description": "The Daily Shuffle is a free daily puzzle in the Mahjong Alley app. Three hands from this year's card are mixed across three racks. Sort them out and call Mahjong on each.",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-10",
+      "primaryImageOfPage": "https://mahjongalley.com/assets/daily/og-daily-shuffle.png",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Mahjong Alley",
+        "url": "https://mahjongalley.com/"
+      },
+      "about": {
+        "@id": "https://mahjongalley.com/#app"
+      },
+      "publisher": {
+        "@id": "https://mahjongalley.com/#org"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://mahjongalley.com/daily/shuffle/#howto",
+      "name": "How to play the Daily Shuffle",
+      "description": "The Daily Shuffle is a free daily puzzle in the Mahjong Alley app for iPhone and iPad. Three hands from this year's card, 42 tiles in all, are mixed across three racks. You move the tiles until each rack is a Mahjong. Everyone gets the same shuffle, and a new one comes out every day at midnight Pacific time.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Find three Mahjongs",
+          "text": "Every shuffle hides three hands from this year's card. Their 42 tiles are mixed up across three racks."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Move tiles between racks",
+          "text": "Drag any tile to any rack. Keep sorting until each rack holds one hand of 14."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Press Mahjong",
+          "text": "Tap a rack to pick it, then press Mahjong. A right hand, laid out like the card, locks in. A wrong one costs a life, and you have four. A near miss, like the right tiles in the wrong order, costs nothing."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Stuck? Take a hint",
+          "text": "A hint can tell you what kind of hand to look for, which adds 1:00 to your clock, or place a meld for you, which adds 1:30."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Watch the clock",
+          "text": "It starts once the racks are dealt and runs until the shuffle is over, even if you leave. Your time is the clock plus any time your hints added."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://mahjongalley.com/daily/shuffle/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the Daily Shuffle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A free daily puzzle in the Mahjong Alley app. Three hands from this year's card are mixed across three racks, and you sort the tiles until each rack is a Mahjong."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to know the card to play?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It helps, and the Shuffle is a good way to learn it. If you're stuck, a hint can name the kind of hand to look for."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if I call Mahjong on a wrong hand?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It costs a life. You have four. A near miss, like the right tiles in the wrong order, costs nothing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does a new Shuffle come out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every day at midnight Pacific time. Everyone gets the same one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I play past Shuffles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Shuffle keeps an archive of earlier days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It is free, with no ads, no subscription and nothing to buy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You can play without one. Make an account to show up on the leaderboards and add friends."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I find it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the Mahjong Alley app, in The Daily, on Home and on the Play tab. The app is free on iPhone and iPad. Android is coming soon."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mahjongalley.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "The Daily",
+          "item": "https://mahjongalley.com/daily/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Daily Shuffle",
+          "item": "https://mahjongalley.com/daily/shuffle/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    @font-face {
+      font-family: 'TAY Napili';
+      src: url('/assets/fonts/TAYNapili.woff2') format('woff2'),
+           url('/assets/fonts/TAYNapili.woff') format('woff'),
+           url('/assets/fonts/TAYNapili.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('/assets/fonts/Inter-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('/assets/fonts/Inter-SemiBold.ttf') format('truetype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('/assets/fonts/Inter-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      /* The Daily's colours (og-daily.mjs, daily-invite/index.html). */
+      --apricot: #F6BC74;
+      --orange: #CC6D00;
+      --cream: #F6F2EA;
+      --ink: #141414;
+      --dim: rgba(20, 20, 20, 0.7);
+      --cap: 17px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--apricot);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 16px 16px 32px;
+      -webkit-text-size-adjust: 100%;
+    }
+    .page { width: 100%; max-width: 480px; margin: 0 auto; }
+    /* The site's own mark, as the content pages' header wears it: the
+       dragon tile and the wordmark, and the way home. */
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      text-decoration: none;
+    }
+    .brand img { display: block; width: 30px; height: auto; }
+    .brand img.wordmark { width: auto; height: 28px; }
+    .masthead {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      margin: 14px auto 0;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    /* The paper's dateline, between two rules. */
+    .dateline {
+      font-family: 'TAY Napili', 'Inter', sans-serif;
+      font-size: 17px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-align: center;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      /* TAY Napili's capitals sit low in its line: 13px tall on a 17px
+         line, with 4.5px of empty line under the baseline. The padding
+         makes up the difference so the capitals stand 12px from each
+         rule. Measured in the browser, not guessed. */
+      line-height: 17px;
+      padding: 13px 0 8px;
+      margin-top: 14px;
+      min-height: 42px;
+    }
+    .lede { font-size: 18px; line-height: 1.45; text-align: center; margin-top: 18px; }
+    .games { list-style: none; margin-top: 22px; }
+    .game {
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 18px 18px 8px;
+      margin-top: 12px;
+    }
+    /* THE DAILY — SHUFFLE, as the game's own screen wears it. */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      height: calc(var(--cap) * 1.75);
+      padding: 0 calc(var(--cap) * 7 / 16);
+      border-radius: 4px;
+      background: var(--orange);
+    }
+    /* Ellen's wordmark, printed in cream: the outline is the mask. */
+    .badge-mark {
+      display: block;
+      height: var(--cap);
+      background: var(--cream);
+      -webkit-mask: var(--mark) no-repeat center / contain;
+      mask: var(--mark) no-repeat center / contain;
+    }
+    /* TAY Napili, the heading face that pairs with Inter. It has one
+       weight, so the heading asks for normal and the browser fakes none. */
+    .game h2 {
+      font-family: 'TAY Napili', 'Inter', sans-serif;
+      font-size: 27px;
+      font-weight: normal;
+      letter-spacing: 0.3px;
+      line-height: 1.12;
+      margin-top: 14px;
+    }
+    .game p { font-size: 16px; line-height: 1.5; color: var(--dim); margin-top: 6px; }
+    .play {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 4px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 24px;
+      background: var(--ink);
+      color: var(--cream);
+    }
+    /* ---- Below the games: how each one works, and questions. The part a
+       search engine or an assistant reads; the cards above are the part a
+       person taps. ---- */
+    .more { margin-top: 40px; }
+    .more h2, .more h3 {
+      font-family: 'TAY Napili', 'Inter', sans-serif;
+      font-weight: normal;
+      letter-spacing: 0.3px;
+      line-height: 1.12;
+    }
+    .more h2 { font-size: 30px; margin-top: 40px; }
+    .more h3 { font-size: 23px; margin-top: 26px; scroll-margin-top: 16px; }
+    .more p { font-size: 16px; line-height: 1.55; margin-top: 8px; }
+    .more ul { margin-top: 8px; padding-left: 20px; }
+    .more li { font-size: 16px; line-height: 1.55; margin-top: 4px; }
+    .more a { color: var(--ink); font-weight: 600; }
+    .answer { background: var(--cream); border-radius: 16px; padding: 16px 18px; margin-top: 14px; }
+    .answer p { margin-top: 0; }
+    .faq details { background: var(--cream); border-radius: 14px; padding: 0 18px; margin-top: 10px; }
+    .faq summary {
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.4;
+      padding: 14px 0;
+      min-height: 48px;
+      list-style: none;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; flex: none; }
+    .faq details[open] summary::after { content: '–'; }
+    .faq details p { margin-top: 0; padding-bottom: 16px; }
+    .updated { font-size: 13px; color: var(--dim); }
+    .independence { font-size: 13px; line-height: 1.5; color: var(--dim); text-align: center; margin-top: 12px; }
+    .hint { color: var(--dim); font-size: 14px; line-height: 1.5; text-align: center; margin-top: 14px; }
+    .footer { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+    .footer a { color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; padding: 6px 0; }
+    /* ---- A game's own page (daily/shuffle, daily/read, daily/deal) ---- */
+    /* The game as it looks in the app: a portrait screenshot in a plain
+       phone outline. (A landscape one can sit beside it later.) */
+    .preview { margin: 30px auto 0; max-width: 300px; }
+    .preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 6px solid var(--ink);
+      border-radius: 38px;
+      background: var(--cream);
+    }
+    .section-link { display: block; width: 150px; margin: 10px auto 0; }
+    .section-link img { display: block; width: 100%; height: auto; }
+    .hero { text-align: center; margin-top: 22px; }
+    .hero .badge { --cap: 24px; }
+    .hero h1 { line-height: 0; }
+    .headline {
+      font-family: 'TAY Napili', 'Inter', sans-serif;
+      font-weight: normal;
+      font-size: 38px;
+      line-height: 1.06;
+      letter-spacing: 0.3px;
+      margin-top: 18px;
+    }
+    .hero .lede { margin-top: 12px; }
+    .hero .btn { margin-top: 22px; }
+    .more ol { margin-top: 8px; padding-left: 22px; }
+    .more ol li { margin-top: 10px; }
+    .others { list-style: none; margin-top: 14px; padding-left: 0 !important; }
+    .others li { margin-top: 10px; }
+    .others a {
+      display: block;
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 16px 18px;
+      text-decoration: none;
+      font-weight: 400;
+    }
+    .others strong { display: block; font-size: 17px; }
+    .others span { display: block; color: var(--dim); margin-top: 2px; }
+    .crumbs { font-size: 13px; color: var(--dim); text-align: center; margin-top: 10px; }
+    .crumbs a { color: var(--ink); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="brand" href="/" aria-label="Mahjong Alley home">
+      <img src="/assets/tile.png" alt="" width="30" height="39" />
+      <img class="wordmark" src="/assets/Mahjong-Alley.svg" alt="Mahjong Alley" />
+    </a>
+    <a class="section-link" href="/daily/"><img src="/assets/daily/TheDaily.png" alt="The Daily" width="964" height="387" /></a>
+    <p class="dateline" id="dateline"></p>
+
+    <div class="hero">
+      <h1>
+        <span class="badge" role="img" aria-label="The Daily Shuffle">
+          <span class="badge-mark" style="--mark: url(/assets/daily/TheDailyWordmarkShuffle.svg); width: calc(var(--cap) * 272.57 / 37)"></span>
+        </span>
+      </h1>
+      <p class="headline">Three hands, shuffled. Sort them out.</p>
+      <p class="lede">A free puzzle every day that teaches you the hands on the card.</p>
+      <a class="btn play" data-route="daily-deal" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily-shuffle&amp;mt=8">Play today's Shuffle</a>
+      <p class="hint">Opens in Mahjong Alley, free on iPhone and iPad. Don't have the app? The button takes you to the App Store.</p>
+      <figure class="preview">
+        <img src="/assets/daily/preview-shuffle-portrait.jpg" alt="The Daily Shuffle in the app: three racks of 14 mixed tiles, four hearts for lives, a clock, and a Mahjong button." width="780" height="1691" loading="lazy" />
+      </figure>
+    </div>
+
+    <section class="more" aria-labelledby="what">
+      <h2 id="what">What is the Daily Shuffle?</h2>
+      <div class="answer">
+        <p>The Daily Shuffle is a free daily puzzle in the Mahjong Alley app for iPhone and iPad. Three hands from this year's card, 42 tiles in all, are mixed across three racks. You move the tiles until each rack is a Mahjong. Everyone gets the same shuffle, and a new one comes out every day at midnight Pacific time.</p>
+      </div>
+
+      <h2 id="how">How to play</h2>
+      <ol>
+        <li><strong>Find three Mahjongs.</strong> Every shuffle hides three hands from this year's card. Their 42 tiles are mixed up across three racks.</li>
+        <li><strong>Move tiles between racks.</strong> Drag any tile to any rack. Keep sorting until each rack holds one hand of 14.</li>
+        <li><strong>Press Mahjong.</strong> Tap a rack to pick it, then press Mahjong. A right hand, laid out like the card, locks in. A wrong one costs a life, and you have four. A near miss, like the right tiles in the wrong order, costs nothing.</li>
+        <li><strong>Stuck? Take a hint.</strong> A hint can tell you what kind of hand to look for, which adds 1:00 to your clock, or place a meld for you, which adds 1:30.</li>
+        <li><strong>Watch the clock.</strong> It starts once the racks are dealt and runs until the shuffle is over, even if you leave. Your time is the clock plus any time your hints added.</li>
+      </ol>
+
+      <h2 id="ranking">How the leaderboard ranks</h2>
+      <p>The Shuffle has a leaderboard for your friends and one for everyone.</p>
+      <ul>
+        <li>Find all three hands and you rank above everyone who didn't.</li>
+        <li>Found all three without a hint? You rank above everyone who took one.</li>
+        <li>Then the fastest time ranks highest.</li>
+        <li>Didn't find all three? Then more hands found ranks higher, and time doesn't count.</li>
+        <li>Still tied? Whoever finished first ranks higher.</li>
+      </ul>
+
+      <h2 id="teaches">What it teaches</h2>
+      <p>The Shuffle teaches you the hands on the card. You look at 42 tiles and ask which hands they could make, which is the same question you ask of your own rack at the start of every game.</p>
+      <p>Play it for a few weeks and you'll spot a hand in your rack sooner, and you'll know which hands share tiles when it's time to switch.</p>
+
+      <h2 id="questions">Questions people ask</h2>
+      <div class="faq">
+        <details>
+          <summary>What is the Daily Shuffle?</summary>
+          <p>A free daily puzzle in the Mahjong Alley app. Three hands from this year's card are mixed across three racks, and you sort the tiles until each rack is a Mahjong.</p>
+        </details>
+        <details>
+          <summary>Do I need to know the card to play?</summary>
+          <p>It helps, and the Shuffle is a good way to learn it. If you're stuck, a hint can name the kind of hand to look for.</p>
+        </details>
+        <details>
+          <summary>What happens if I call Mahjong on a wrong hand?</summary>
+          <p>It costs a life. You have four. A near miss, like the right tiles in the wrong order, costs nothing.</p>
+        </details>
+        <details>
+          <summary>When does a new Shuffle come out?</summary>
+          <p>Every day at midnight Pacific time. Everyone gets the same one.</p>
+        </details>
+        <details>
+          <summary>Can I play past Shuffles?</summary>
+          <p>Yes. The Shuffle keeps an archive of earlier days.</p>
+        </details>
+        <details>
+          <summary>Is it free?</summary>
+          <p>Yes. It is free, with no ads, no subscription and nothing to buy.</p>
+        </details>
+        <details>
+          <summary>Do I need an account?</summary>
+          <p>No. You can play without one. Make an account to show up on the leaderboards and add friends.</p>
+        </details>
+        <details>
+          <summary>Where do I find it?</summary>
+          <p>In the Mahjong Alley app, in The Daily, on Home and on the Play tab. The app is free on iPhone and iPad. Android is coming soon.</p>
+        </details>
+      </div>
+
+      <h2 id="others">The other two daily games</h2>
+      <ul class="others">
+        <li><a href="/daily/read/"><strong>The Daily Read</strong><span>Their exposures are showing. What are they playing?</span></a></li>
+        <li><a href="/daily/deal/"><strong>The Daily Deal</strong><span>One deal, same for everyone. Play it for score.</span></a></li>
+      </ul>
+      <p><a href="/daily/">All of The Daily</a> · <a href="/learn/how-to-play/">How to play American Mahjong</a></p>
+      <p class="updated">Updated December 10, 2026</p>
+    </section>
+
+    <a class="btn" id="get-app" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily-shuffle&amp;mt=8">Get the app</a>
+
+    <nav class="footer" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/daily/">The Daily</a>
+      <a href="/learn/">Learn</a>
+      <a href="/play-with-friends/">Play with friends</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/american-mahjong-apps/">Compare apps</a>
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="https://www.instagram.com/mahjongalley/">@mahjongalley</a>
+    </nav>
+    <p class="independence">Mahjong Alley is an independent app made by Elevate Games LLC. It is not affiliated with or endorsed by the National Mah Jongg League.</p>
+  </main>
+
+  <script>
+    // Today is the Pacific day: the day the app and its server deal by
+    // (the app's dailyDate, src/lib/dailyDealAttempt.ts).
+    (function () {
+      var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+        'August', 'September', 'October', 'November', 'December'];
+
+      function todayPacific() {
+        try {
+          // en-CA formats a date as YYYY-MM-DD.
+          var s = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit',
+          }).format(new Date());
+          if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+        } catch (e) { /* fall through */ }
+        // Close enough without Intl: Pacific standard time, UTC-8.
+        return new Date(Date.now() - 8 * 3600 * 1000).toISOString().slice(0, 10);
+      }
+
+      var date = todayPacific();
+      var p = date.split('-');
+      var weekday = WEEKDAYS[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()];
+      document.getElementById('dateline').textContent =
+        weekday + ', ' + MONTHS[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0];
+
+      // The Play button opens today's game in the app by the app's own
+      // scheme (app/+native-intent.tsx). A scheme link with no app to
+      // answer it is a dead end on iOS, so the tap is handled here: try
+      // the scheme, and if this page is still on screen a moment later, go
+      // to the App Store — the link's own href, which is also where it
+      // goes with no script at all.
+      var links = document.querySelectorAll('a.play');
+      Array.prototype.forEach.call(links, function (a) {
+        var store = a.href;
+        var scheme = 'mahjong://' + a.getAttribute('data-route') + '/' + date;
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          var started = Date.now();
+          location.href = scheme;
+          setTimeout(function () {
+            if (document.hidden || Date.now() - started > 2500) return;
+            location.href = store;
+          }, 1200);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
