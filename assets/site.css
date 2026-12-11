@@ -76,12 +76,14 @@ body.content {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  min-height: 44px;
   text-decoration: none;
   color: var(--navy);
 }
-.brand img { width: 30px; height: auto; display: block; }
-.brand img.wordmark { width: auto; height: 28px; }
+/* The header's mark is the script wordmark alone (Ellen 2026-12-11: no
+   tile beside it). */
+.brand img { display: block; }
+.brand img.wordmark { width: auto; height: 32px; }
 .site-nav {
   display: flex;
   flex-wrap: wrap;
