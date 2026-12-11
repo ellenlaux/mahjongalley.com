@@ -28,11 +28,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="180x180" href="/assets/favicon-180.png" />
   <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
-  <link rel="preload" href="/assets/fonts/TAYNapili.otf" as="font" type="font/otf" crossorigin />
+  <link rel="preload" href="/assets/fonts/TAYNapili.woff2" as="font" type="font/woff2" crossorigin />
   <style>
     @font-face {
       font-family: 'TAY Napili';
-      src: url('/assets/fonts/TAYNapili.otf') format('opentype');
+      src: url('/assets/fonts/TAYNapili.woff2') format('woff2'),
+           url('/assets/fonts/TAYNapili.woff') format('woff'),
+           url('/assets/fonts/TAYNapili.otf') format('opentype');
       font-weight: normal;
       font-style: normal;
       font-display: swap;
@@ -77,21 +79,24 @@
       -webkit-text-size-adjust: 100%;
     }
     .page { width: 100%; max-width: 480px; margin: 0 auto; }
-    .home {
-      display: inline-flex;
+    /* The site's own mark, as the content pages' header wears it: the
+       dragon tile and the wordmark, and the way home. */
+    .brand {
+      display: flex;
       align-items: center;
-      min-height: 44px;
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 600;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
       text-decoration: none;
     }
+    .brand img { display: block; width: 30px; height: auto; }
+    .brand img.wordmark { width: auto; height: 28px; }
     .masthead {
       display: block;
       width: 100%;
       max-width: 400px;
       height: auto;
-      margin: 4px auto 0;
+      margin: 14px auto 0;
     }
     .sr-only {
       position: absolute;
@@ -110,7 +115,12 @@
       text-align: center;
       border-top: 2px solid var(--ink);
       border-bottom: 2px solid var(--ink);
-      padding: 9px 0 6px;
+      /* TAY Napili's capitals sit low in its line: 13px tall on a 17px
+         line, with 4.5px of empty line under the baseline. The padding
+         makes up the difference so the capitals stand 12px from each
+         rule. Measured in the browser, not guessed. */
+      line-height: 17px;
+      padding: 13px 0 8px;
       margin-top: 14px;
       min-height: 42px;
     }
@@ -139,8 +149,17 @@
       -webkit-mask: var(--mark) no-repeat center / contain;
       mask: var(--mark) no-repeat center / contain;
     }
-    .game h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.2px; line-height: 1.3; margin-top: 12px; }
-    .game p { font-size: 16px; line-height: 1.5; color: var(--dim); margin-top: 4px; }
+    /* TAY Napili, the heading face that pairs with Inter. It has one
+       weight, so the heading asks for normal and the browser fakes none. */
+    .game h2 {
+      font-family: 'TAY Napili', 'Inter', sans-serif;
+      font-size: 27px;
+      font-weight: normal;
+      letter-spacing: 0.3px;
+      line-height: 1.12;
+      margin-top: 14px;
+    }
+    .game p { font-size: 16px; line-height: 1.5; color: var(--dim); margin-top: 6px; }
     .play {
       display: inline-flex;
       align-items: center;
@@ -172,7 +191,10 @@
 </head>
 <body>
   <main class="page">
-    <a class="home" href="/">‹ Mahjong Alley</a>
+    <a class="brand" href="/" aria-label="Mahjong Alley home">
+      <img src="/assets/tile.png" alt="" width="30" height="39" />
+      <img class="wordmark" src="/assets/Mahjong-Alley.svg" alt="Mahjong Alley" />
+    </a>
     <img class="masthead" src="/assets/daily/TheDaily.png" alt="" aria-hidden="true" width="964" height="387" />
     <h1 class="sr-only">The Daily</h1>
     <p class="dateline" id="dateline"></p>
