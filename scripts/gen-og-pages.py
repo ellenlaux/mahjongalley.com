@@ -38,6 +38,16 @@ body {{ background: #FBE5AC; color: #1A1A2E; font-family: 'Inter', sans-serif; }
 h1 {{ font-family: 'Barro', sans-serif; font-weight: 400; font-size: 84px; line-height: 0.98; margin-top: 40px; letter-spacing: 0.5px; }}
 .sub {{ font-size: 31px; font-weight: 600; line-height: 1.3; color: #4E5366; margin-top: 26px; }}
 .art {{ flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }}
+/* A wide card: the words on top, a whole rack across the bottom (How to
+   play's 14-tile hand). */
+.card.stack {{ flex-direction: column; align-items: stretch; justify-content: center; gap: 0; }}
+.card.stack .words {{ flex: none; }}
+.card.stack h1 {{ margin-top: 26px; }}
+.card.stack .sub {{ margin-top: 16px; }}
+.card.stack .art {{ flex: none; height: auto; margin-top: 40px; justify-content: flex-start; margin-left: -18px; }}
+.hand .row {{ gap: 7px; }}
+.hand .tile {{ width: 62px; }}
+.hand .gap {{ width: 6px; flex: none; }}
 .rack {{ display: flex; flex-direction: column; align-items: center; }}
 .rack .row {{ display: flex; gap: 10px; align-items: flex-end; position: relative; z-index: 1; padding: 0 18px; }}
 .rack .bar {{ height: 30px; width: 100%; margin-top: -18px; background: #A99CF2; border-radius: 15px; }}
@@ -62,12 +72,12 @@ h1 {{ font-family: 'Barro', sans-serif; font-weight: 400; font-size: 84px; line-
 
 CARDS = []
 
-def page(slug, title, sub, art):
+def page(slug, title, sub, art, cls=""):
     CARDS.append(slug)
     if ONLY and slug not in ONLY:
         return
     doc = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head>
-<body><div class="card"><div class="words">{wordmark}<h1>{title}</h1><p class="sub">{sub}</p></div>
+<body><div class="card {cls}"><div class="words">{wordmark}<h1>{title}</h1><p class="sub">{sub}</p></div>
 <div class="art">{art}</div></div></body></html>"""
     open(os.path.join(OUT, slug + ".html"), "w").write(doc)
 
@@ -75,9 +85,15 @@ T = lambda n: f'<img class="trink" src="{A("assets/trinkets/holiday26_" + n + ".
 
 page("learn", "Learn American Mahjong", "Plain-language guides, from your first game on.",
      f'<img class="pile" src="{A("assets/invite-pile.png")}" alt="" />')
+# A whole hand of 14: two flowers, then 1s, 2s and 3s in three suits, two
+# of the kongs held with a joker.
+GAP = '<span class="gap"></span>'
 page("how-to-play", "How to play American Mahjong", "The tiles, the card, a turn, and Mahjong.",
-     '<div>' + rack(tile("bam_1"), tile("dot_5"), tile("crak_7"), tile("dragon_red")) +
-     rack(tile("wind_east"), tile("flower_1"), tile("joker_1"), tile("dot_9")) + '</div>')
+     rack(tile("flower_1"), tile("flower_2"), GAP,
+          tile("dot_1"), tile("dot_1"), tile("dot_1"), tile("joker_4"), GAP,
+          tile("bam_2"), tile("bam_2"), tile("bam_2"), tile("bam_2"), GAP,
+          tile("crak_3"), tile("joker_1"), tile("crak_3"), tile("crak_3"), cls="hand"),
+     cls="stack")
 page("charleston", "The Charleston, pass by pass", "Three tiles at a time: right, over, left.",
      '<div style="display:flex;gap:22px">' +
      ''.join(f'<div class="pass"><span class="lab">{l}</span><span class="arrow">{a}</span>{tile(t)}</div>'
