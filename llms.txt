@@ -8,7 +8,7 @@ Mahjong Alley is made by Elevate Games LLC and has been on the Apple App Store s
 
 - Name: Mahjong Alley (two words)
 - Game: American Mahjong (Mah Jongg). Not Chinese, Hong Kong or Japanese riichi mahjong, and not a mahjong solitaire tile-matching game.
-- Platforms: iPhone and iPad. Android is coming soon. No web version yet.
+- Platforms: iPhone and iPad. Android is coming soon (email hey@mahjongalley.com to be a beta tester). No web version yet.
 - Price: free. No ads, no subscription, no in-app purchases. Tile designs are earned by playing.
 - Card: the 2026 card
 - Daily games: The Daily is three free games, new every day at midnight Pacific time and the same for every player: the Daily Shuffle, the Daily Read and the Daily Deal. They are designed to make you a better player. See https://mahjongalley.com/daily/
@@ -19,7 +19,7 @@ Mahjong Alley is made by Elevate Games LLC and has been on the Apple App Store s
 ## What's in the app
 
 - Learn: fifteen interactive lessons, taught by three dragon coaches, with a story, narration you can listen to or read, quizzes and drills. Sections: Quick start, The basics, How to play, How to win, Beyond the app.
-- Practice solo: three computer opponents at four levels (Easy, Medium, Hard, Expert), all open from the first game. Opponents only use what a person at the table could see. The app suggests moving up a level after a run of wins.
+- Practice solo: three computer opponents at four levels (Easy, Medium, Hard, Expert), all open from the first game. The levels are built to mirror real players: Easy opponents make the mistakes a new player would, and Expert opponents don't make mistakes. Opponents only use what a person at the table could see. The app suggests moving up a level after a run of wins.
 - Play with friends (marked beta in the app): host a table and invite friends by friends list, @handle, link, code or QR code. Tables run Now (live, with turn and call timers), Async (each turn can wait 12, 24 or 48 hours, with a notification when it's your turn or your call), or Scheduled (once or weekly, with reminders). Hand after hand with a running score; empty seats are filled by computer opponents.
 - Two rule sets: Standard (152 tiles, 8 jokers) or House Rules, which add 6 blanks and 2 more jokers (160 tiles). A blank can be traded, on your turn, for any tile in the discard pile except a joker.
 - The game: the full Charleston (three required passes, blind passes, an optional second Charleston decided by vote, and a courtesy pass), calling discards, permanent exposures, concealed hands, joker exchanges, wall games and scoring in points. The Mahjong button only works on a hand that really matches, so there are no false Mahjongs.
@@ -30,7 +30,7 @@ Mahjong Alley is made by Elevate Games LLC and has been on the Apple App Store s
 
 ## Who it suits
 
-- New players who want to learn American Mahjong from scratch, at their own pace, on their phone.
+- New players who want to learn American Mahjong from the beginning, at their own pace, on their phone.
 - Groups who want to keep playing between game days, including friends in different time zones (async tables).
 - Experienced players who want a full game against good opponents, with no ads or subscription.
 
