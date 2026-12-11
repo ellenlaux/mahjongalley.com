@@ -185,6 +185,9 @@
         <a href="/faq/">FAQ</a>
         <a href="/american-mahjong-apps/">Compare apps</a>
       </nav>
+      <!-- The quiet Get the app: outlined, never filled, so a page's own
+           button stays the one filled button in view. -->
+      <a class="header-get" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-header&amp;mt=8">Get the app</a>
     </div>
   </header>
 
@@ -193,12 +196,13 @@
     <p class="lede">Little keepsakes for your rack. In Mahjong Alley, you win them.</p>
     <p class="updated">Updated December 11, 2026</p>
 
-    <!-- Get the app leads: most people reading this came from a search and
-         don't have it yet. Open in the app shows only on an iPhone or iPad
-         (the script at the end of the page). -->
+    <!-- Open in the app only: Get the app is in the header, right above,
+         and one filled button per screen (Ellen 2026-12-11) leaves the
+         filled one for the box at the end. Shows only on an iPhone or iPad
+         (the script at the end of the page); with no app, the tap goes on
+         to the App Store (data-store). -->
     <div class="app-buttons">
-      <a class="btn btn-primary" id="get-app" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-trinkets&amp;mt=8">Get the app</a>
-      <a class="btn btn-secondary" id="open-app" href="mahjong://shop?view=trinkets&amp;via=site" hidden>Open in the app</a>
+      <a class="btn btn-secondary" id="open-app" href="mahjong://shop?view=trinkets&amp;via=site" data-store="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-trinkets&amp;mt=8" hidden>Open in the app</a>
     </div>
 
     <div class="answer">
@@ -307,7 +311,7 @@
       var canHaveApp = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       var open = document.getElementById('open-app');
-      var store = document.getElementById('get-app');
+      var store = open && open.getAttribute('data-store');
       if (!canHaveApp || !open || !store) return;
       open.hidden = false;
       open.addEventListener('click', function (e) {
@@ -316,7 +320,7 @@
         location.href = open.getAttribute('href');
         setTimeout(function () {
           if (document.hidden || Date.now() - started > 2500) return;
-          location.href = store.href;
+          location.href = store;
         }, 1200);
       });
     })();
