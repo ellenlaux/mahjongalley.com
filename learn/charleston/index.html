@@ -150,6 +150,7 @@
     <nav class="toc" aria-label="On this page">
       <p class="toc-label">On this page</p>
       <ul>
+        <li><a href="#rollor">ROLLOR: the order of the passes</a></li>
         <li><a href="#why-it-exists">Why it exists</a></li>
         <li><a href="#the-first-charleston-required">The first Charleston: required</a></li>
         <li><a href="#the-second-charleston-optional">The second Charleston: optional</a></li>
@@ -160,60 +161,115 @@
       </ul>
     </nav>
 
+    <h2 id="rollor">ROLLOR: the order of the passes</h2>
+    <p>Six letters hold the whole Charleston: <strong>R</strong>ight, <strong>O</strong>ver, <strong>L</strong>eft, then <strong>L</strong>eft, <strong>O</strong>ver, <strong>R</strong>ight. "Over" is the pass to the player across from you. The first three passes are required and the last three are optional.</p>
+    <figure class="charleston-fig">
+      <div class="rollor">
+        <div class="rollor-group">
+          <p class="rollor-title">First Charleston, required</p>
+          <ol class="passes">
+          <li class="pass">
+            <span class="pass-letter" aria-hidden="true">R</span>
+            <svg viewBox="0 0 120 120" role="img" aria-label="Pass 1: Right. Three tiles to the player on your right.">
+              <rect class="table" x="28" y="28" width="64" height="64" rx="12" />
+              <rect class="seat" x="44" y="10" width="32" height="10" rx="5" />
+              <rect class="seat" x="10" y="44" width="10" height="32" rx="5" />
+              <rect class="seat" x="100" y="44" width="10" height="32" rx="5" />
+              <rect class="seat you" x="44" y="100" width="32" height="10" rx="5" />
+              <path class="arrow" d="M60 84 Q60 60 84 60" />
+              <polygon class="arrowhead" points="92,60 83,54 83,66" />
+            </svg>
+            <span class="pass-name">Right</span>
+          </li>
+          <li class="pass">
+            <span class="pass-letter" aria-hidden="true">O</span>
+            <svg viewBox="0 0 120 120" role="img" aria-label="Pass 2: Over. Three tiles to the player across from you.">
+              <rect class="table" x="28" y="28" width="64" height="64" rx="12" />
+              <rect class="seat" x="44" y="10" width="32" height="10" rx="5" />
+              <rect class="seat" x="10" y="44" width="10" height="32" rx="5" />
+              <rect class="seat" x="100" y="44" width="10" height="32" rx="5" />
+              <rect class="seat you" x="44" y="100" width="32" height="10" rx="5" />
+              <path class="arrow" d="M60 84 L60 42" />
+              <polygon class="arrowhead" points="60,34 54,43 66,43" />
+            </svg>
+            <span class="pass-name">Over</span>
+          </li>
+          <li class="pass">
+            <span class="pass-letter" aria-hidden="true">L</span>
+            <svg viewBox="0 0 120 120" role="img" aria-label="Pass 3: Left. Three tiles to the player on your left.">
+              <rect class="table" x="28" y="28" width="64" height="64" rx="12" />
+              <rect class="seat" x="44" y="10" width="32" height="10" rx="5" />
+              <rect class="seat" x="10" y="44" width="10" height="32" rx="5" />
+              <rect class="seat" x="100" y="44" width="10" height="32" rx="5" />
+              <rect class="seat you" x="44" y="100" width="32" height="10" rx="5" />
+              <path class="arrow" d="M60 84 Q60 60 36 60" />
+              <polygon class="arrowhead" points="28,60 37,54 37,66" />
+            </svg>
+            <span class="pass-name">Left</span>
+          </li>
+          </ol>
+        </div>
+        <div class="rollor-group optional">
+          <p class="rollor-title">Second Charleston, optional</p>
+          <ol class="passes">
+          <li class="pass">
+            <span class="pass-letter" aria-hidden="true">L</span>
+            <svg viewBox="0 0 120 120" role="img" aria-label="Pass 4: Left. Three tiles to the player on your left.">
+              <rect class="table" x="28" y="28" width="64" height="64" rx="12" />
+              <rect class="seat" x="44" y="10" width="32" height="10" rx="5" />
+              <rect class="seat" x="10" y="44" width="10" height="32" rx="5" />
+              <rect class="seat" x="100" y="44" width="10" height="32" rx="5" />
+              <rect class="seat you" x="44" y="100" width="32" height="10" rx="5" />
+              <path class="arrow" d="M60 84 Q60 60 36 60" />
+              <polygon class="arrowhead" points="28,60 37,54 37,66" />
+            </svg>
+            <span class="pass-name">Left</span>
+          </li>
+          <li class="pass">
+            <span class="pass-letter" aria-hidden="true">O</span>
+            <svg viewBox="0 0 120 120" role="img" aria-label="Pass 5: Over. Three tiles to the player across from you.">
+              <rect class="table" x="28" y="28" width="64" height="64" rx="12" />
+              <rect class="seat" x="44" y="10" width="32" height="10" rx="5" />
+              <rect class="seat" x="10" y="44" width="10" height="32" rx="5" />
+              <rect class="seat" x="100" y="44" width="10" height="32" rx="5" />
+              <rect class="seat you" x="44" y="100" width="32" height="10" rx="5" />
+              <path class="arrow" d="M60 84 L60 42" />
+              <polygon class="arrowhead" points="60,34 54,43 66,43" />
+            </svg>
+            <span class="pass-name">Over</span>
+          </li>
+          <li class="pass">
+            <span class="pass-letter" aria-hidden="true">R</span>
+            <svg viewBox="0 0 120 120" role="img" aria-label="Pass 6: Right. Three tiles to the player on your right.">
+              <rect class="table" x="28" y="28" width="64" height="64" rx="12" />
+              <rect class="seat" x="44" y="10" width="32" height="10" rx="5" />
+              <rect class="seat" x="10" y="44" width="10" height="32" rx="5" />
+              <rect class="seat" x="100" y="44" width="10" height="32" rx="5" />
+              <rect class="seat you" x="44" y="100" width="32" height="10" rx="5" />
+              <path class="arrow" d="M60 84 Q60 60 84 60" />
+              <polygon class="arrowhead" points="92,60 83,54 83,66" />
+            </svg>
+            <span class="pass-name">Right</span>
+          </li>
+          </ol>
+        </div>
+      </div>
+      <figcaption>Each table is seen from above, and your seat is the dark one. Every pass is three tiles.</figcaption>
+    </figure>
+
     <h2 id="why-it-exists">Why it exists</h2>
     <p>Your first 13 tiles are luck. The Charleston lets you trade away what doesn't fit the hands you're considering and take a chance on what comes back. Good passing is a skill: give away tiles you're sure you won't need, and keep the ones that leave you two or three hands to choose from.</p>
 
     <h2 id="the-first-charleston-required">The first Charleston: required</h2>
     <ol>
       <li><strong>Right.</strong> Pass three tiles to the player on your right.</li>
-      <li><strong>Across.</strong> Pass three tiles to the player across from you.</li>
+      <li><strong>Over.</strong> Pass three tiles to the player across from you.</li>
       <li><strong>Left.</strong> Pass three tiles to the player on your left. This pass may be a blind pass (below).</li>
     </ol>
-    <figure class="charleston-fig">
-      <div class="passes">
-      <div class="pass">
-        <svg viewBox="0 0 120 120" role="img" aria-label="First pass: three tiles to the player on your right">
-          <rect class="table" x="28" y="28" width="64" height="64" rx="12" />
-          <rect class="seat" x="44" y="10" width="32" height="10" rx="5" />
-          <rect class="seat" x="10" y="44" width="10" height="32" rx="5" />
-          <rect class="seat" x="100" y="44" width="10" height="32" rx="5" />
-          <rect class="seat you" x="44" y="100" width="32" height="10" rx="5" />
-          <path class="arrow" d="M60 84 Q60 60 84 60" />
-          <polygon class="arrowhead" points="92,60 83,54 83,66" />
-        </svg>
-        <span class="pass-name">1. Right</span>
-      </div>
-      <div class="pass">
-        <svg viewBox="0 0 120 120" role="img" aria-label="Second pass: three tiles to the player across from you">
-          <rect class="table" x="28" y="28" width="64" height="64" rx="12" />
-          <rect class="seat" x="44" y="10" width="32" height="10" rx="5" />
-          <rect class="seat" x="10" y="44" width="10" height="32" rx="5" />
-          <rect class="seat" x="100" y="44" width="10" height="32" rx="5" />
-          <rect class="seat you" x="44" y="100" width="32" height="10" rx="5" />
-          <path class="arrow" d="M60 84 L60 42" />
-          <polygon class="arrowhead" points="60,34 54,43 66,43" />
-        </svg>
-        <span class="pass-name">2. Across</span>
-      </div>
-      <div class="pass">
-        <svg viewBox="0 0 120 120" role="img" aria-label="Third pass: three tiles to the player on your left">
-          <rect class="table" x="28" y="28" width="64" height="64" rx="12" />
-          <rect class="seat" x="44" y="10" width="32" height="10" rx="5" />
-          <rect class="seat" x="10" y="44" width="10" height="32" rx="5" />
-          <rect class="seat" x="100" y="44" width="10" height="32" rx="5" />
-          <rect class="seat you" x="44" y="100" width="32" height="10" rx="5" />
-          <path class="arrow" d="M60 84 Q60 60 36 60" />
-          <polygon class="arrowhead" points="28,60 37,54 37,66" />
-        </svg>
-        <span class="pass-name">3. Left</span>
-      </div>
-      </div>
-      <figcaption>The first Charleston, seen from your seat (the dark one). Each pass is three tiles. A second Charleston goes the other way: left, across, right.</figcaption>
-    </figure>
 
 
     <h2 id="the-second-charleston-optional">The second Charleston: optional</h2>
-    <p>After the first Charleston, players decide whether to do a second. It goes the other way round: <strong>left, across, right</strong>. Any one player can stop it; if anyone says no, there's no second Charleston. The last pass, to the right, may be a blind pass.</p>
+    <p>After the first Charleston, players decide whether to do a second. It goes the other way round: <strong>left, over, right</strong>. Any one player can stop it; if anyone says no, there's no second Charleston. The last pass, to the right, may be a blind pass.</p>
 
     <h2 id="blind-passes">Blind passes</h2>
     <p>On the last pass of each Charleston (the first left and the last right), you may pass along some or all of the tiles you were just handed, without looking at them, instead of tiles from your own rack. It's called a blind pass, and it's useful when you have nothing you're willing to give up.</p>
