@@ -10,7 +10,7 @@
        there, change them here, in the visible text AND the JSON-LD.
        The app's route for this game is `daily-read`. -->
   <title>Daily Read: a free daily puzzle for reading exposures | Mahjong Alley</title>
-  <meta name="description" content="The Daily Read is a free daily American Mahjong puzzle in the Mahjong Alley app. An opponent's exposures are showing. You have three minutes to find every hand they could be playing." />
+  <meta name="description" content="The Daily Read is a free daily American Mahjong puzzle. An opponent's exposures are showing. You have three minutes to find every hand they could be playing." />
   <link rel="canonical" href="https://mahjongalley.com/daily/read/" />
   <meta property="og:title" content="The Daily Read · Mahjong Alley" />
   <meta property="og:description" content="Their exposures are showing. What are they playing? Three minutes, every day, free." />
@@ -75,9 +75,9 @@
       "@id": "https://mahjongalley.com/daily/read/#page",
       "url": "https://mahjongalley.com/daily/read/",
       "name": "Daily Read: a free daily puzzle for reading exposures | Mahjong Alley",
-      "description": "The Daily Read is a free daily American Mahjong puzzle in the Mahjong Alley app. An opponent's exposures are showing. You have three minutes to find every hand they could be playing.",
+      "description": "The Daily Read is a free daily American Mahjong puzzle. An opponent's exposures are showing. You have three minutes to find every hand they could be playing.",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-11",
       "primaryImageOfPage": "https://mahjongalley.com/assets/daily/og-daily-read.png",
       "isPartOf": {
         "@type": "WebSite",
@@ -167,14 +167,6 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Each hand you find scores its value on the card, and the same hand in another suit scores 10. Hints cost 10 or 20 points. Find every hand in time without a hint and each second left is a bonus point."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why does the number of exposures change?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It changes from day to day, between one and three sets. Fewer exposures means more hands are still possible."
           }
         },
         {
@@ -349,11 +341,11 @@
          rule. Measured in the browser, not guessed. */
       line-height: 17px;
       padding: 13px 0 8px;
-      margin-top: 14px;
+      margin-top: 16px;
       min-height: 42px;
     }
-    .lede { font-size: 18px; line-height: 1.45; text-align: center; margin-top: 18px; }
-    .games { list-style: none; margin-top: 22px; }
+    .lede { font-size: 18px; line-height: 1.45; text-align: center; margin-top: 16px; }
+    .games { list-style: none; margin-top: 24px; }
     .game {
       background: var(--card);
       border-radius: 16px;
@@ -421,15 +413,15 @@
       letter-spacing: 0.3px;
       line-height: 1.12;
     }
-    .more h2 { font-size: 30px; margin-top: 40px; }
-    .more h3 { font-size: 23px; margin-top: 26px; scroll-margin-top: 16px; }
+    .more h2 { font-size: 32px; margin-top: 40px; }
+    .more h3 { font-size: 24px; margin-top: 24px; scroll-margin-top: 16px; }
     .more p { font-size: 16px; line-height: 1.55; margin-top: 8px; }
     .more ul { margin-top: 8px; padding-left: 20px; }
     .more li { font-size: 16px; line-height: 1.55; margin-top: 4px; }
     .more a { color: var(--ink); font-weight: 600; }
     .answer { background: var(--card); border-radius: 16px; padding: 16px 18px; margin-top: 14px; }
     .answer p { margin-top: 0; }
-    .faq details { background: var(--card); border-radius: 14px; padding: 0 18px; margin-top: 10px; }
+    .faq details { background: var(--card); border-radius: 16px; padding: 0 18px; margin-top: 10px; }
     .faq summary {
       cursor: pointer;
       display: flex;
@@ -447,11 +439,11 @@
     .faq summary::after { content: '+'; flex: none; }
     .faq details[open] summary::after { content: '–'; }
     .faq details p { margin-top: 0; padding-bottom: 16px; }
-    .updated { font-size: 13px; color: var(--dim); }
-    .independence { font-size: 13px; line-height: 1.5; color: var(--dim); text-align: center; margin-top: 12px; }
-    .hint { color: var(--dim); font-size: 14px; line-height: 1.5; text-align: center; margin-top: 14px; }
-    .footer { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
-    .footer a { color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; padding: 6px 0; }
+    .updated { font-size: 14px; color: var(--dim); }
+    .independence { font-size: 14px; line-height: 1.5; color: var(--dim); text-align: center; margin-top: 12px; }
+    .hint { color: var(--dim); font-size: 14px; line-height: 1.5; text-align: center; margin-top: 12px; }
+    .footer { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px; }
+    .footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
     /* ---- A game's own page (daily/shuffle, daily/read, daily/deal) ---- */
     /* The game as it looks in the app: a portrait screenshot in a plain
        phone outline. (A landscape one can sit beside it later.) */
@@ -465,15 +457,12 @@
       background: var(--cream);
     }
     .hero { text-align: center; margin-top: 22px; }
-    .hero .badge { --cap: 24px; }
-    .hero h1 { line-height: 0; }
     .headline {
       font-family: 'TAY Napili', 'Inter', sans-serif;
       font-weight: normal;
-      font-size: 38px;
-      line-height: 1.06;
+      font-size: 44px;
+      line-height: 1.02;
       letter-spacing: 0.3px;
-      margin-top: 18px;
     }
     .hero .lede { margin-top: 12px; }
     .hero .btn { margin-top: 22px; }
@@ -493,6 +482,55 @@
     .others span { display: block; color: var(--dim); margin-top: 2px; }
     .crumbs { font-size: 13px; color: var(--dim); text-align: center; margin-top: 10px; }
     .crumbs a { color: var(--ink); font-weight: 600; text-decoration: none; }
+    /* ---- Design pass, 2026-12-11 ----
+       One type scale: Napili 17 / 24 / 32 / 44, Inter 14 / 16 / 18.
+       One spacing scale: 8 / 12 / 16 / 24 / 40. One box radius: 16. */
+    /* Every link and button answers a press, and shows keyboard focus. */
+    .btn, .pill, .about, .others a, .footer a, .byline, .lockup .mast {
+      transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out;
+    }
+    .btn:active, .pill:active, .others a:active { transform: scale(0.98); opacity: 0.85; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+    @media (hover: hover) {
+      .pill:hover { background: var(--ink); color: var(--cream); }
+      .btn:hover { opacity: 0.88; }
+      .others a:hover, .about:hover { opacity: 0.75; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .pill, .about, .others a, .footer a, .byline, .lockup .mast { transition: none; }
+      .btn:active, .pill:active, .others a:active { transform: none; }
+    }
+    /* A wide screen is not a big phone: the column grows to the masthead's
+       width, then to a three-card row; running text keeps a 640px measure. */
+    @media (min-width: 720px) {
+      .page { max-width: 660px; }
+    }
+    @media (min-width: 1000px) {
+      .page { max-width: 960px; }
+      .lede, .hint, .more, .footer, .independence, #get-app { max-width: 640px; margin-left: auto; margin-right: auto; }
+      /* The game's own page: the words on the left, the game on the right. */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        column-gap: 64px;
+        align-items: center;
+        text-align: left;
+        max-width: 860px;
+        margin: 40px auto 0;
+      }
+      /* Rows 1 and 6 are the slack, so the words sit level with the
+         middle of the phone, not at its top. */
+      .hero { grid-template-rows: 1fr auto auto auto auto 1fr; }
+      .hero > * { grid-column: 1; }
+      .hero .headline { grid-row: 2; }
+      .hero .lede { grid-row: 3; }
+      .hero .btn { grid-row: 4; }
+      .hero .hint { grid-row: 5; }
+      .hero .preview { grid-column: 2; grid-row: 1 / span 6; margin: 0; }
+      .hero .lede, .hero .hint { text-align: left; margin-left: 0; }
+      .hero .btn { max-width: 320px; }
+      .headline { font-size: 64px; }
+    }
   </style>
 </head>
 <body>
@@ -507,15 +545,10 @@
     <p class="dateline" id="dateline"></p>
 
     <div class="hero">
-      <h1>
-        <span class="badge" role="img" aria-label="The Daily Read">
-          <span class="badge-mark" style="--mark: url(/assets/daily/TheDailyWordmarkRead.svg); width: calc(var(--cap) * 236.98 / 36)"></span>
-        </span>
-      </h1>
-      <p class="headline">Their exposures are showing. What are they playing?</p>
-      <p class="lede">A three-minute puzzle every day that teaches you to read an opponent's hand.</p>
+      <h1 class="headline">The Daily Read</h1>
+      <p class="lede">Their exposures are showing. What are they playing? A three-minute puzzle every day that teaches you to read an opponent's hand.</p>
       <a class="btn play" data-route="daily-read" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily-read&amp;mt=8">Play today's Read</a>
-      <p class="hint">Opens in Mahjong Alley, free on iPhone and iPad. Don't have the app? The button takes you to the App Store.</p>
+      <p class="hint">Opens today's game in Mahjong Alley. No app yet? It takes you to the App Store.</p>
       <figure class="preview">
         <img src="/assets/daily/preview-read-portrait.jpg" alt="The Daily Read in the app: an opponent's two exposed sets on a rack, a keyboard of every tile below, and a three-minute clock." width="780" height="1691" loading="lazy" />
       </figure>
@@ -549,8 +582,7 @@
       </ul>
 
       <h2 id="teaches">What it teaches</h2>
-      <p>The Read teaches you to read the table. Once a player has called a tile, their exposure tells you a lot: which hands they can still be playing, and which they can't.</p>
-      <p>Get quick at it and you'll know what an opponent needs, what's safe to throw, and when to hold a tile back.</p>
+      <p>The Read is practice for reading exposures. Once a player has called a tile, what they show tells you which hands they can still be playing.</p>
 
       <h2 id="questions">Questions people ask</h2>
       <div class="faq">
@@ -565,10 +597,6 @@
         <details>
           <summary>How is the Read scored?</summary>
           <p>Each hand you find scores its value on the card, and the same hand in another suit scores 10. Hints cost 10 or 20 points. Find every hand in time without a hint and each second left is a bonus point.</p>
-        </details>
-        <details>
-          <summary>Why does the number of exposures change?</summary>
-          <p>It changes from day to day, between one and three sets. Fewer exposures means more hands are still possible.</p>
         </details>
         <details>
           <summary>When does a new Read come out?</summary>
@@ -598,7 +626,7 @@
         <li><a href="/daily/deal/"><strong>The Daily Deal</strong><span>One deal, same for everyone. Play it for score.</span></a></li>
       </ul>
       <p><a href="/daily/">All of The Daily</a> · <a href="/learn/how-to-play/">How to play American Mahjong</a></p>
-      <p class="updated">Updated December 10, 2026</p>
+      <p class="updated">Updated December 11, 2026</p>
     </section>
 
     <a class="btn" id="get-app" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily-read&amp;mt=8">Get the app</a>
@@ -650,7 +678,22 @@
       // the scheme, and if this page is still on screen a moment later, go
       // to the App Store — the link's own href, which is also where it
       // goes with no script at all.
+      // Only an iPhone or iPad can have the app (an iPad says "Macintosh"
+      // but has touch points). Anywhere else a Play button would only lead
+      // to the App Store, so the page says so instead of pretending.
+      var canHaveApp = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (!canHaveApp) document.documentElement.classList.add('no-app');
+
       var links = document.querySelectorAll('a.play');
+      if (!canHaveApp) {
+        // The hero button, off an iPhone or iPad: it is the way to the
+        // App Store, and says so.
+        Array.prototype.forEach.call(links, function (a) { a.textContent = 'Get the app'; });
+        var hint = document.querySelector('.hero .hint');
+        if (hint) hint.textContent = 'Mahjong Alley is free on iPhone and iPad. Android is coming soon.';
+        return;
+      }
       Array.prototype.forEach.call(links, function (a) {
         var store = a.href;
         var scheme = 'mahjong://' + a.getAttribute('data-route') + '/' + date;

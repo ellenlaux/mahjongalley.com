@@ -11,7 +11,7 @@
        The names and lines are the app's DAILY_CHALLENGES (src/lib/theDaily.ts)
        by way of netlify/functions/daily-invite.mjs: keep them in step. -->
   <title>The Daily: three free daily American Mahjong games | Mahjong Alley</title>
-  <meta name="description" content="The Daily is three free American Mahjong games in the Mahjong Alley app, new every day and designed to make you a better player: the Daily Shuffle, the Daily Read and the Daily Deal." />
+  <meta name="description" content="Three free American Mahjong games, new every day in the Mahjong Alley app and designed to make you a better player: the Daily Shuffle, Read and Deal." />
   <link rel="canonical" href="https://mahjongalley.com/daily/" />
   <meta property="og:title" content="The Daily · Mahjong Alley" />
   <meta property="og:description" content="Three free American Mahjong games, new every day: the Daily Shuffle, the Daily Read and the Daily Deal." />
@@ -76,9 +76,9 @@
       "@id": "https://mahjongalley.com/daily/#page",
       "url": "https://mahjongalley.com/daily/",
       "name": "The Daily: three free daily American Mahjong games | Mahjong Alley",
-      "description": "The Daily is three free American Mahjong games in the Mahjong Alley app, new every day and designed to make you a better player: the Daily Shuffle, the Daily Read and the Daily Deal.",
+      "description": "Three free American Mahjong games, new every day in the Mahjong Alley app and designed to make you a better player: the Daily Shuffle, Read and Deal.",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-11",
       "primaryImageOfPage": "https://mahjongalley.com/assets/daily/og-the-daily.png",
       "isPartOf": {
         "@type": "WebSite",
@@ -328,15 +328,15 @@
          rule. Measured in the browser, not guessed. */
       line-height: 17px;
       padding: 13px 0 8px;
-      margin-top: 14px;
+      margin-top: 16px;
       min-height: 42px;
     }
-    .lede { font-size: 18px; line-height: 1.45; text-align: center; margin-top: 18px; }
-    .games { list-style: none; margin-top: 22px; }
+    .lede { font-size: 18px; line-height: 1.45; text-align: center; margin-top: 16px; }
+    .games { list-style: none; margin-top: 24px; }
     .game {
       background: var(--card);
       border-radius: 16px;
-      padding: 20px 18px 8px;
+      padding: 20px 18px 16px;
       margin-top: 12px;
     }
     /* THE DAILY — SHUFFLE, as the game's own screen wears it. */
@@ -360,29 +360,53 @@
        weight, so the heading asks for normal and the browser fakes none. */
     .game h2 {
       font-family: 'TAY Napili', 'Inter', sans-serif;
-      font-size: 36px;
+      font-size: 32px;
       font-weight: normal;
       letter-spacing: 0.3px;
       line-height: 1.05;
     }
-    .game p { font-size: 16px; line-height: 1.5; color: var(--dim); margin-top: 8px; }
-    .play {
+    .game h2 a { color: inherit; text-decoration: none; }
+    /* The card is a column so its actions sit on its floor: three cards in
+       a row keep their buttons level whatever the length of their lines. */
+    .game { display: flex; flex-direction: column; }
+    .game .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: auto; padding-top: 12px; }
+    /* One action per card reads as a button: an outline, so the page's one
+       filled button (Get the app) stays the loudest thing on it. */
+    .pill {
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-      margin-top: 4px;
+      padding: 0 18px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
       color: var(--ink);
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       text-decoration: none;
     }
+    /* On a device the app can't be on, "Play today's…" would only lead to
+       the App Store. The button goes; How it works becomes the action. */
+    .no-app .game .play { display: none; }
+    .lacks-app { display: none; }
+    .no-app .has-app { display: none; }
+    .no-app .lacks-app { display: inline; }
+    .no-app .game .about {
+      min-height: 44px;
+      padding: 0 18px;
+      margin: 0;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .game p { font-size: 16px; line-height: 1.5; color: var(--dim); margin-top: 8px; }
     .about {
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-      margin: 4px 0 0 18px;
       color: var(--dim);
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
       text-decoration: none;
     }
@@ -409,15 +433,15 @@
       letter-spacing: 0.3px;
       line-height: 1.12;
     }
-    .more h2 { font-size: 30px; margin-top: 40px; }
-    .more h3 { font-size: 23px; margin-top: 26px; scroll-margin-top: 16px; }
+    .more h2 { font-size: 32px; margin-top: 40px; }
+    .more h3 { font-size: 24px; margin-top: 24px; scroll-margin-top: 16px; }
     .more p { font-size: 16px; line-height: 1.55; margin-top: 8px; }
     .more ul { margin-top: 8px; padding-left: 20px; }
     .more li { font-size: 16px; line-height: 1.55; margin-top: 4px; }
     .more a { color: var(--ink); font-weight: 600; }
     .answer { background: var(--card); border-radius: 16px; padding: 16px 18px; margin-top: 14px; }
     .answer p { margin-top: 0; }
-    .faq details { background: var(--card); border-radius: 14px; padding: 0 18px; margin-top: 10px; }
+    .faq details { background: var(--card); border-radius: 16px; padding: 0 18px; margin-top: 10px; }
     .faq summary {
       cursor: pointer;
       display: flex;
@@ -435,11 +459,40 @@
     .faq summary::after { content: '+'; flex: none; }
     .faq details[open] summary::after { content: '–'; }
     .faq details p { margin-top: 0; padding-bottom: 16px; }
-    .updated { font-size: 13px; color: var(--dim); }
-    .independence { font-size: 13px; line-height: 1.5; color: var(--dim); text-align: center; margin-top: 12px; }
-    .hint { color: var(--dim); font-size: 14px; line-height: 1.5; text-align: center; margin-top: 14px; }
-    .footer { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
-    .footer a { color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; padding: 6px 0; }
+    .updated { font-size: 14px; color: var(--dim); }
+    .independence { font-size: 14px; line-height: 1.5; color: var(--dim); text-align: center; margin-top: 12px; }
+    .hint { color: var(--dim); font-size: 14px; line-height: 1.5; text-align: center; margin-top: 12px; }
+    .footer { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px; }
+    .footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+    /* ---- Design pass, 2026-12-11 ----
+       One type scale: Napili 17 / 24 / 32 / 44, Inter 14 / 16 / 18.
+       One spacing scale: 8 / 12 / 16 / 24 / 40. One box radius: 16. */
+    /* Every link and button answers a press, and shows keyboard focus. */
+    .btn, .pill, .about, .others a, .footer a, .byline, .lockup .mast {
+      transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out;
+    }
+    .btn:active, .pill:active, .others a:active { transform: scale(0.98); opacity: 0.85; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+    @media (hover: hover) {
+      .pill:hover { background: var(--ink); color: var(--cream); }
+      .btn:hover { opacity: 0.88; }
+      .others a:hover, .about:hover { opacity: 0.75; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .pill, .about, .others a, .footer a, .byline, .lockup .mast { transition: none; }
+      .btn:active, .pill:active, .others a:active { transform: none; }
+    }
+    /* A wide screen is not a big phone: the column grows to the masthead's
+       width, then to a three-card row; running text keeps a 640px measure. */
+    @media (min-width: 720px) {
+      .page { max-width: 660px; }
+    }
+    @media (min-width: 1000px) {
+      .page { max-width: 960px; }
+      .lede, .hint, .more, .footer, .independence, #get-app { max-width: 640px; margin-left: auto; margin-right: auto; }
+      .games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .game { margin-top: 0; }
+    }
   </style>
 </head>
 <body>
@@ -457,27 +510,33 @@
 
     <ul class="games">
       <li class="game">
-        <h2>The Daily Shuffle</h2>
+        <h2><a href="/daily/shuffle/">The Daily Shuffle</a></h2>
         <p>Three hands from this year's card, shuffled across three racks. Sort them out until each rack is a Mahjong.</p>
-        <a class="play" data-route="daily-deal" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily&amp;mt=8">Play today's Shuffle ›</a>
-        <a class="about" href="/daily/shuffle/">How it works ›</a>
+        <div class="actions">
+          <a class="play pill" data-route="daily-deal" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily&amp;mt=8">Play today's Shuffle</a>
+          <a class="about" href="/daily/shuffle/">How it works</a>
+        </div>
       </li>
       <li class="game">
-        <h2>The Daily Read</h2>
+        <h2><a href="/daily/read/">The Daily Read</a></h2>
         <p>Their exposures are showing. What are they playing? Find the hands on the card they could be going for.</p>
-        <a class="play" data-route="daily-read" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily&amp;mt=8">Play today's Read ›</a>
-        <a class="about" href="/daily/read/">How it works ›</a>
+        <div class="actions">
+          <a class="play pill" data-route="daily-read" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily&amp;mt=8">Play today's Read</a>
+          <a class="about" href="/daily/read/">How it works</a>
+        </div>
       </li>
       <li class="game">
-        <h2>The Daily Deal</h2>
+        <h2><a href="/daily/deal/">The Daily Deal</a></h2>
         <p>One deal, same for everyone. Play a full game against three Expert opponents for score.</p>
-        <a class="play" data-route="daily-table" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily&amp;mt=8">Play today's Deal ›</a>
-        <a class="about" href="/daily/deal/">How it works ›</a>
+        <div class="actions">
+          <a class="play pill" data-route="daily-table" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily&amp;mt=8">Play today's Deal</a>
+          <a class="about" href="/daily/deal/">How it works</a>
+        </div>
       </li>
     </ul>
 
     <a class="btn" id="get-app" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily&amp;mt=8">Get the app</a>
-    <p class="hint">The Daily is in Mahjong Alley, free on iPhone and iPad. Have the app already? The links above open today's games in it.</p>
+    <p class="hint"><span class="has-app">Free on iPhone and iPad. Have the app already? The Play buttons open today's games in it.</span><span class="lacks-app">Free on iPhone and iPad. Android is coming soon.</span></p>
 
     <section class="more" aria-labelledby="how">
       <h2 id="how">How The Daily works</h2>
@@ -488,38 +547,11 @@
       <h3 id="better">Designed to make you a better player</h3>
       <p>Each game works on one skill you use at a real table. A few minutes a day adds up.</p>
       <ul>
-        <li><strong>The Daily Shuffle</strong> teaches you the hands on the card, so you spot them faster in your own rack.</li>
-        <li><strong>The Daily Read</strong> teaches you to read an opponent's exposures, so you know what they're playing and what not to throw.</li>
-        <li><strong>The Daily Deal</strong> puts it all together in a full game, and shows how your choices compare with everyone else's on the same tiles.</li>
+        <li><strong><a href="/daily/shuffle/">The Daily Shuffle</a></strong> teaches you the hands on the card, so you spot them faster in your own rack.</li>
+        <li><strong><a href="/daily/read/">The Daily Read</a></strong> teaches you to read an opponent's exposures, so you know what they're playing and what not to throw.</li>
+        <li><strong><a href="/daily/deal/">The Daily Deal</a></strong> puts it all together in a full game, and shows how your choices compare with everyone else's on the same tiles.</li>
       </ul>
-
-      <h3 id="shuffle">The Daily Shuffle</h3>
-      <p>A sorting puzzle that teaches the hands on the card. Three hands from this year's card, 42 tiles in all, are mixed across three racks.</p>
-      <ul>
-        <li>Drag tiles between racks until each rack holds one hand of 14, then press Mahjong on it.</li>
-        <li>You have four lives. A wrong Mahjong costs one.</li>
-        <li>Hints are there if you're stuck. Each one adds time to your clock.</li>
-        <li>On the leaderboard, solving all three ranks first, a solve with no hints ranks above one with hints, and then the fastest time wins.</li>
-      </ul>
-      <p><a href="/daily/shuffle/">More about the Daily Shuffle</a></p>
-
-      <h3 id="read">The Daily Read</h3>
-      <p>Practice for reading the table. An opponent's exposures are showing: one, two or three sets.</p>
-      <ul>
-        <li>You have three minutes to build every hand on the card that those exposures could belong to.</li>
-        <li>Each hand you find scores its value on the card.</li>
-        <li>Hints cost points, not time.</li>
-        <li>Find them all before the clock runs out, without a hint, and every second left is a bonus point.</li>
-      </ul>
-      <p><a href="/daily/read/">More about the Daily Read</a></p>
-
-      <h3 id="deal">The Daily Deal</h3>
-      <p>A full game of American Mahjong against three Expert computer opponents, with the Charleston, on the same deal as every other player that day.</p>
-      <ul>
-        <li>Your first try of the day is the one that counts. After that you can replay the deal for practice.</li>
-        <li>On the leaderboard, a win ranks first, then the higher score, then how close you came to Mahjong.</li>
-      </ul>
-      <p><a href="/daily/deal/">More about the Daily Deal</a></p>
+      <p>Each game has a page with how to play and how its leaderboard ranks: <a href="/daily/shuffle/">the Daily Shuffle</a>, <a href="/daily/read/">the Daily Read</a> and <a href="/daily/deal/">the Daily Deal</a>.</p>
 
       <h2 id="questions">Questions people ask</h2>
       <div class="faq">
@@ -554,7 +586,7 @@
       </div>
 
       <p>New to the game? Start with <a href="/learn/how-to-play/">how to play American Mahjong</a>, or see the <a href="/faq/">full FAQ</a>.</p>
-      <p class="updated">Updated December 10, 2026</p>
+      <p class="updated">Updated December 11, 2026</p>
     </section>
 
     <nav class="footer" aria-label="Site">
@@ -603,7 +635,15 @@
       // handled here: try the scheme, and if this page is still the one on
       // screen a moment later, go to the App Store — the link's own href,
       // which is also where it goes with no script at all.
+      // Only an iPhone or iPad can have the app (an iPad says "Macintosh"
+      // but has touch points). Anywhere else a Play button would only lead
+      // to the App Store, so the page says so instead of pretending.
+      var canHaveApp = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (!canHaveApp) document.documentElement.classList.add('no-app');
+
       var links = document.querySelectorAll('a.play');
+      if (!canHaveApp) return;
       Array.prototype.forEach.call(links, function (a) {
         var store = a.href;
         var scheme = 'mahjong://' + a.getAttribute('data-route') + '/' + date;

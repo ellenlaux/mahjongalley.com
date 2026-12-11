@@ -10,7 +10,7 @@
        there, change them here, in the visible text AND the JSON-LD.
        The app's route for this game is `daily-deal`. -->
   <title>Daily Shuffle: a free daily American Mahjong puzzle | Mahjong Alley</title>
-  <meta name="description" content="The Daily Shuffle is a free daily puzzle in the Mahjong Alley app. Three hands from this year's card are mixed across three racks. Sort them out and call Mahjong on each." />
+  <meta name="description" content="The Daily Shuffle is a free daily puzzle in the Mahjong Alley app. Three hands from this year's card are mixed across three racks. Sort them out." />
   <link rel="canonical" href="https://mahjongalley.com/daily/shuffle/" />
   <meta property="og:title" content="The Daily Shuffle · Mahjong Alley" />
   <meta property="og:description" content="Three hands from the card, shuffled across three racks. Sort them out. A free puzzle every day." />
@@ -75,9 +75,9 @@
       "@id": "https://mahjongalley.com/daily/shuffle/#page",
       "url": "https://mahjongalley.com/daily/shuffle/",
       "name": "Daily Shuffle: a free daily American Mahjong puzzle | Mahjong Alley",
-      "description": "The Daily Shuffle is a free daily puzzle in the Mahjong Alley app. Three hands from this year's card are mixed across three racks. Sort them out and call Mahjong on each.",
+      "description": "The Daily Shuffle is a free daily puzzle in the Mahjong Alley app. Three hands from this year's card are mixed across three racks. Sort them out.",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-11",
       "primaryImageOfPage": "https://mahjongalley.com/assets/daily/og-daily-shuffle.png",
       "isPartOf": {
         "@type": "WebSite",
@@ -329,11 +329,11 @@
          rule. Measured in the browser, not guessed. */
       line-height: 17px;
       padding: 13px 0 8px;
-      margin-top: 14px;
+      margin-top: 16px;
       min-height: 42px;
     }
-    .lede { font-size: 18px; line-height: 1.45; text-align: center; margin-top: 18px; }
-    .games { list-style: none; margin-top: 22px; }
+    .lede { font-size: 18px; line-height: 1.45; text-align: center; margin-top: 16px; }
+    .games { list-style: none; margin-top: 24px; }
     .game {
       background: var(--card);
       border-radius: 16px;
@@ -401,15 +401,15 @@
       letter-spacing: 0.3px;
       line-height: 1.12;
     }
-    .more h2 { font-size: 30px; margin-top: 40px; }
-    .more h3 { font-size: 23px; margin-top: 26px; scroll-margin-top: 16px; }
+    .more h2 { font-size: 32px; margin-top: 40px; }
+    .more h3 { font-size: 24px; margin-top: 24px; scroll-margin-top: 16px; }
     .more p { font-size: 16px; line-height: 1.55; margin-top: 8px; }
     .more ul { margin-top: 8px; padding-left: 20px; }
     .more li { font-size: 16px; line-height: 1.55; margin-top: 4px; }
     .more a { color: var(--ink); font-weight: 600; }
     .answer { background: var(--card); border-radius: 16px; padding: 16px 18px; margin-top: 14px; }
     .answer p { margin-top: 0; }
-    .faq details { background: var(--card); border-radius: 14px; padding: 0 18px; margin-top: 10px; }
+    .faq details { background: var(--card); border-radius: 16px; padding: 0 18px; margin-top: 10px; }
     .faq summary {
       cursor: pointer;
       display: flex;
@@ -427,11 +427,11 @@
     .faq summary::after { content: '+'; flex: none; }
     .faq details[open] summary::after { content: '–'; }
     .faq details p { margin-top: 0; padding-bottom: 16px; }
-    .updated { font-size: 13px; color: var(--dim); }
-    .independence { font-size: 13px; line-height: 1.5; color: var(--dim); text-align: center; margin-top: 12px; }
-    .hint { color: var(--dim); font-size: 14px; line-height: 1.5; text-align: center; margin-top: 14px; }
-    .footer { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
-    .footer a { color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; padding: 6px 0; }
+    .updated { font-size: 14px; color: var(--dim); }
+    .independence { font-size: 14px; line-height: 1.5; color: var(--dim); text-align: center; margin-top: 12px; }
+    .hint { color: var(--dim); font-size: 14px; line-height: 1.5; text-align: center; margin-top: 12px; }
+    .footer { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px; }
+    .footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
     /* ---- A game's own page (daily/shuffle, daily/read, daily/deal) ---- */
     /* The game as it looks in the app: a portrait screenshot in a plain
        phone outline. (A landscape one can sit beside it later.) */
@@ -445,15 +445,12 @@
       background: var(--cream);
     }
     .hero { text-align: center; margin-top: 22px; }
-    .hero .badge { --cap: 24px; }
-    .hero h1 { line-height: 0; }
     .headline {
       font-family: 'TAY Napili', 'Inter', sans-serif;
       font-weight: normal;
-      font-size: 38px;
-      line-height: 1.06;
+      font-size: 44px;
+      line-height: 1.02;
       letter-spacing: 0.3px;
-      margin-top: 18px;
     }
     .hero .lede { margin-top: 12px; }
     .hero .btn { margin-top: 22px; }
@@ -473,6 +470,55 @@
     .others span { display: block; color: var(--dim); margin-top: 2px; }
     .crumbs { font-size: 13px; color: var(--dim); text-align: center; margin-top: 10px; }
     .crumbs a { color: var(--ink); font-weight: 600; text-decoration: none; }
+    /* ---- Design pass, 2026-12-11 ----
+       One type scale: Napili 17 / 24 / 32 / 44, Inter 14 / 16 / 18.
+       One spacing scale: 8 / 12 / 16 / 24 / 40. One box radius: 16. */
+    /* Every link and button answers a press, and shows keyboard focus. */
+    .btn, .pill, .about, .others a, .footer a, .byline, .lockup .mast {
+      transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out;
+    }
+    .btn:active, .pill:active, .others a:active { transform: scale(0.98); opacity: 0.85; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+    @media (hover: hover) {
+      .pill:hover { background: var(--ink); color: var(--cream); }
+      .btn:hover { opacity: 0.88; }
+      .others a:hover, .about:hover { opacity: 0.75; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .pill, .about, .others a, .footer a, .byline, .lockup .mast { transition: none; }
+      .btn:active, .pill:active, .others a:active { transform: none; }
+    }
+    /* A wide screen is not a big phone: the column grows to the masthead's
+       width, then to a three-card row; running text keeps a 640px measure. */
+    @media (min-width: 720px) {
+      .page { max-width: 660px; }
+    }
+    @media (min-width: 1000px) {
+      .page { max-width: 960px; }
+      .lede, .hint, .more, .footer, .independence, #get-app { max-width: 640px; margin-left: auto; margin-right: auto; }
+      /* The game's own page: the words on the left, the game on the right. */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        column-gap: 64px;
+        align-items: center;
+        text-align: left;
+        max-width: 860px;
+        margin: 40px auto 0;
+      }
+      /* Rows 1 and 6 are the slack, so the words sit level with the
+         middle of the phone, not at its top. */
+      .hero { grid-template-rows: 1fr auto auto auto auto 1fr; }
+      .hero > * { grid-column: 1; }
+      .hero .headline { grid-row: 2; }
+      .hero .lede { grid-row: 3; }
+      .hero .btn { grid-row: 4; }
+      .hero .hint { grid-row: 5; }
+      .hero .preview { grid-column: 2; grid-row: 1 / span 6; margin: 0; }
+      .hero .lede, .hero .hint { text-align: left; margin-left: 0; }
+      .hero .btn { max-width: 320px; }
+      .headline { font-size: 64px; }
+    }
   </style>
 </head>
 <body>
@@ -487,15 +533,10 @@
     <p class="dateline" id="dateline"></p>
 
     <div class="hero">
-      <h1>
-        <span class="badge" role="img" aria-label="The Daily Shuffle">
-          <span class="badge-mark" style="--mark: url(/assets/daily/TheDailyWordmarkShuffle.svg); width: calc(var(--cap) * 272.57 / 37)"></span>
-        </span>
-      </h1>
-      <p class="headline">Three hands, shuffled. Sort them out.</p>
-      <p class="lede">A free puzzle every day that teaches you the hands on the card.</p>
+      <h1 class="headline">The Daily Shuffle</h1>
+      <p class="lede">Three hands, shuffled. Sort them out. A free puzzle every day that teaches you the hands on the card.</p>
       <a class="btn play" data-route="daily-deal" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily-shuffle&amp;mt=8">Play today's Shuffle</a>
-      <p class="hint">Opens in Mahjong Alley, free on iPhone and iPad. Don't have the app? The button takes you to the App Store.</p>
+      <p class="hint">Opens today's game in Mahjong Alley. No app yet? It takes you to the App Store.</p>
       <figure class="preview">
         <img src="/assets/daily/preview-shuffle-portrait.jpg" alt="The Daily Shuffle in the app: three racks of 14 mixed tiles, four hearts for lives, a clock, and a Mahjong button." width="780" height="1691" loading="lazy" />
       </figure>
@@ -527,8 +568,7 @@
       </ul>
 
       <h2 id="teaches">What it teaches</h2>
-      <p>The Shuffle teaches you the hands on the card. You look at 42 tiles and ask which hands they could make, which is the same question you ask of your own rack at the start of every game.</p>
-      <p>Play it for a few weeks and you'll spot a hand in your rack sooner, and you'll know which hands share tiles when it's time to switch.</p>
+      <p>The Shuffle teaches you the patterns on the card. You look at a rack of tiles and ask which hand it could make, the same question you ask of your own rack at the start of every game.</p>
 
       <h2 id="questions">Questions people ask</h2>
       <div class="faq">
@@ -572,7 +612,7 @@
         <li><a href="/daily/deal/"><strong>The Daily Deal</strong><span>One deal, same for everyone. Play it for score.</span></a></li>
       </ul>
       <p><a href="/daily/">All of The Daily</a> · <a href="/learn/how-to-play/">How to play American Mahjong</a></p>
-      <p class="updated">Updated December 10, 2026</p>
+      <p class="updated">Updated December 11, 2026</p>
     </section>
 
     <a class="btn" id="get-app" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily-shuffle&amp;mt=8">Get the app</a>
@@ -624,7 +664,22 @@
       // the scheme, and if this page is still on screen a moment later, go
       // to the App Store — the link's own href, which is also where it
       // goes with no script at all.
+      // Only an iPhone or iPad can have the app (an iPad says "Macintosh"
+      // but has touch points). Anywhere else a Play button would only lead
+      // to the App Store, so the page says so instead of pretending.
+      var canHaveApp = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (!canHaveApp) document.documentElement.classList.add('no-app');
+
       var links = document.querySelectorAll('a.play');
+      if (!canHaveApp) {
+        // The hero button, off an iPhone or iPad: it is the way to the
+        // App Store, and says so.
+        Array.prototype.forEach.call(links, function (a) { a.textContent = 'Get the app'; });
+        var hint = document.querySelector('.hero .hint');
+        if (hint) hint.textContent = 'Mahjong Alley is free on iPhone and iPad. Android is coming soon.';
+        return;
+      }
       Array.prototype.forEach.call(links, function (a) {
         var store = a.href;
         var scheme = 'mahjong://' + a.getAttribute('data-route') + '/' + date;
