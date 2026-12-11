@@ -270,6 +270,12 @@
             var art = document.createElement('img');
             art.src = '/assets/trinkets/' + line.trinket + '.svg';
             art.alt = '';
+            // A lean for the piece that asks for one (the function's
+            // TRINKET_TILT); room on the right so it stays on the slip.
+            if (typeof line.tilt === 'number' && isFinite(line.tilt)) {
+              art.style.transform = 'rotate(' + line.tilt + 'deg)';
+              art.style.marginRight = '8px';
+            }
             el.appendChild(art);
           } else {
             el.appendChild(span(line.r || ''));
