@@ -138,15 +138,28 @@
       justify-content: center;
       padding: 24px 16px;
     }
+    /* The site's nav sits at the top of the first screen and the way down
+       at its foot; the two auto margins keep the tile and the button
+       centred between them. */
+    .home-nav { justify-content: center; margin-bottom: auto; }
     .more-link {
-      display: inline-block;
-      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: auto;
       color: var(--dim) !important;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       text-decoration: none;
-      padding: 12px;
+      padding: 0 12px;
     }
+    /* The three facts that win the comparison, under the one button. */
+    .proof { color: var(--dim); font-size: 14px; line-height: 1.5; margin-top: 12px; }
+    .home-facts .cta .btn { display: inline-block; width: auto; padding: 14px 28px; margin-top: 16px; }
+    .btn { transition: transform 120ms ease-out, opacity 120ms ease-out; }
+    .btn:active { transform: scale(0.98); opacity: 0.85; }
+    @media (hover: hover) { .btn:hover { opacity: 0.9; } }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
     .home-facts { text-align: left; padding-top: 8px; font-size: 16px; line-height: 1.6; }
     .home-facts h2:first-child { margin-top: 8px; }
     .card {
@@ -179,7 +192,7 @@
       color: var(--navy);
     }
     .invite-headline { font-size: 26px; font-weight: 500; letter-spacing: -0.3px; margin-top: 16px; }
-    .sub { color: var(--dim); font-size: 15px; line-height: 1.5; margin-top: 40px; }
+    .sub { color: var(--dim); font-size: 16px; line-height: 1.5; margin-top: 32px; }
     .sub .tagline {
       display: block;
       font-family: 'TAY Barro', 'Inter', -apple-system, sans-serif;
@@ -219,7 +232,7 @@
     }
     .btn-primary { background: var(--cobalt); color: #fff; }
     .btn-secondary { background: rgba(83,106,250,0.18); color: var(--navy); }
-    .buttons { margin-top: 28px; }
+    .buttons { margin-top: 24px; }
     .hint { color: var(--dim); font-size: 13px; line-height: 1.5; margin-top: 20px; }
     .footer { margin-top: 36px; }
     .footer a { color: var(--cobalt); font-size: 13px; font-weight: 600; text-decoration: none; }
@@ -228,6 +241,13 @@
 </head>
 <body>
   <section class="hero">
+  <nav class="site-nav home-nav" aria-label="Main">
+    <a href="/learn/">Learn</a>
+    <a href="/play-with-friends/">Play with friends</a>
+    <a href="/daily/">The Daily</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/american-mahjong-apps/">Compare apps</a>
+  </nav>
   <main class="card">
     <img class="tile-img" src="/assets/tile-wordmark.svg?v=3" alt="Mahjong Alley" aria-hidden="true" />
     <h1 class="sr-only">Mahjong Alley</h1>
@@ -241,20 +261,11 @@
 
     <div class="buttons">
       <a class="btn btn-primary" id="open-app" href="#" hidden>Open in the app</a>
-      <a class="btn btn-secondary" id="get-app" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-home&amp;mt=8">Get the app</a>
+      <a class="btn btn-primary" id="get-app" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-home&amp;mt=8">Get the app</a>
     </div>
 
     <p class="hint" id="hint" hidden></p>
-
-    <p class="footer">
-      <a href="/support/">Support</a>
-      <span class="footer-sep">·</span>
-      <a href="/privacy/">Privacy</a>
-      <span class="footer-sep">·</span>
-      <a href="/terms/">Terms</a>
-      <span class="footer-sep">·</span>
-      <a href="https://www.instagram.com/mahjongalley/">@mahjongalley</a>
-    </p>
+    <p class="proof" id="proof">Free on iPhone and iPad. No ads, no subscription.</p>
   </main>
   <a class="more-link" href="#about">What's inside ↓</a>
   </section>
@@ -316,6 +327,12 @@
       <li><a href="/play-with-friends/">Playing American Mahjong online with friends</a></li>
       <li><a href="/american-mahjong-apps/">American Mahjong apps compared</a></li>
     </ul>
+
+    <aside class="cta">
+      <p class="cta-title">Pull up a chair</p>
+      <p>Learn it, practice it, and play it with friends in Mahjong Alley. Free on iPhone and iPad, with no ads and no subscription.</p>
+      <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-home&amp;mt=8">Get the app</a>
+    </aside>
   </div>
 
   <footer class="site-footer">

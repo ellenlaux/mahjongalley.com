@@ -202,7 +202,7 @@ td.us, th.us { background: #FEEFF6; }
 /* ---- FAQ ---- */
 .faq details {
   background: var(--card);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 0 18px;
   margin-top: 10px;
 }
@@ -279,4 +279,27 @@ td.us, th.us { background: #FEEFF6; }
 @media (max-width: 480px) {
   h1 { font-size: 30px; }
   .lede { font-size: 17px; }
+}
+
+/* ---- Press, hover and focus (design pass, 2026-12-11) ----
+   Everything pressable answers the press; keyboard focus is visible; the
+   in-page jump glides unless the reader asked for less motion. */
+html { scroll-behavior: smooth; }
+.tile-card, .btn, .faq summary {
+  transition: transform 120ms ease-out, opacity 120ms ease-out, box-shadow 120ms ease-out;
+}
+.tile-card:active, .btn:active { transform: scale(0.98); opacity: 0.9; }
+a:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+@media (hover: hover) {
+  .tile-card:hover { box-shadow: 0 6px 18px rgba(26, 26, 46, 0.10); transform: translateY(-2px); }
+  .btn:hover { opacity: 0.9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tile-card, .btn, .faq summary { transition: none; }
+  .tile-card:active, .btn:active, .tile-card:hover { transform: none; }
 }
