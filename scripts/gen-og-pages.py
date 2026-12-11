@@ -84,7 +84,7 @@ page("charleston", "The Charleston, pass by pass", "Three tiles at a time: right
      ''.join(f'<div class="pass"><span class="lab">{l}</span><span class="arrow">{a}</span>{tile(t)}</div>'
              for l, a, t in [("Right", "→", "dot_3"), ("Over", "↑", "bam_6"), ("Left", "←", "crak_2")]) + '</div>')
 page("jokers", "Joker rules", "Where a joker can go, and how the swap works.",
-     rack(tile("dot_5"), tile("joker_1"), tile("dot_5"), cls="big"))
+     rack(tile("dot_7"), tile("joker_4"), tile("dot_7"), cls="big"))
 page("blanks", "Playing with blanks", "House Rules: trade a blank for a tile in the discards.",
      '<div style="display:flex;align-items:center;gap:26px" class="big">' + tile("blank") +
      '<span class="arrow" style="font-size:64px">⇄</span>' + tile("dot_7") + '</div>')
