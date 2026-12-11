@@ -50,7 +50,6 @@ h1 {{ font-family: 'Barro', sans-serif; font-weight: 400; font-size: 84px; line-
 .pass .lab {{ font-size: 28px; font-weight: 700; }}
 .pass .arrow {{ font-size: 48px; line-height: 1; }}
 .pass .tile {{ width: 118px; }}
-.chip {{ display: inline-flex; align-items: center; height: 54px; padding: 0 20px; border-radius: 999px; background: #1A1A2E; color: #FBE5AC; font-size: 23px; font-weight: 700; white-space: nowrap; }}
 .panel {{ background: #F2E8D5; border-radius: 24px; padding: 26px 30px; width: 100%; }}
 .panel .r {{ display: flex; align-items: center; gap: 16px; font-size: 26px; font-weight: 600; height: 54px; border-top: 2px solid rgba(26,26,46,0.10); }}
 .panel .r:first-child {{ border-top: 0; }}
@@ -94,8 +93,7 @@ page("trinkets", "Trinkets", "Keepsakes for your rack, the way players bring the
      '<div>' + f'<div class="rack"><div class="row">{T("snow_globe")}{T("nutcracker")}{T("hot_cocoa")}</div><div class="bar"></div></div>' +
      f'<div class="rack"><div class="row">{T("gingerbread")}{T("candy_cane")}{T("cake")}</div><div class="bar"></div></div>' + '</div>')
 page("faq", "Questions and answers", "Price, devices, rules, and playing with friends.",
-     f'<div style="display:flex;flex-direction:column;align-items:center;gap:30px"><img class="icon" src="{A("assets/press/app-icon.png")}" alt="" />'
-     '<div style="display:flex;gap:10px"><span class="chip">Free</span><span class="chip">iPhone and iPad</span><span class="chip">No ads</span></div></div>')
+     f'<img class="icon" src="{A("assets/press/app-icon.png")}" alt="" />')
 page("american-mahjong-apps", "American Mahjong apps compared", "Ten apps, side by side, for 2026.",
      '<div class="panel">' + ''.join(f'<div class="r"><span class="dot"></span>{x}</div>' for x in
      ["Cost", "Platforms", "Solo vs computer", "Online with friends", "Async play", "Lessons", "Blanks"]) + '</div>')
