@@ -86,11 +86,11 @@ T = lambda n: f'<img class="trink" src="{A("assets/trinkets/holiday26_" + n + ".
 page("learn", "Learn American Mahjong", "Plain-language guides, from your first game on.",
      f'<img class="pile" src="{A("assets/invite-pile.png")}" alt="" />')
 # A whole hand of 14: two flowers, then 1s, 2s and 3s in three suits, two
-# of the kongs held with a joker.
+# of the kongs held with a joker, each hugged by its tiles (Ellen 2026-12-11).
 GAP = '<span class="gap"></span>'
 page("how-to-play", "How to play American Mahjong", "The tiles, the card, a turn, and Mahjong.",
      rack(tile("flower_1"), tile("flower_2"), GAP,
-          tile("dot_1"), tile("dot_1"), tile("dot_1"), tile("joker_4"), GAP,
+          tile("dot_1"), tile("joker_4"), tile("dot_1"), tile("dot_1"), GAP,
           tile("bam_2"), tile("bam_2"), tile("bam_2"), tile("bam_2"), GAP,
           tile("crak_3"), tile("joker_1"), tile("crak_3"), tile("crak_3"), cls="hand"),
      cls="stack")
