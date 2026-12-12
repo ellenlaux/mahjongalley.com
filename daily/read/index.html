@@ -439,10 +439,7 @@
     .faq details[open] summary::after { content: '–'; }
     .faq details p { margin-top: 0; padding-bottom: 16px; }
     .updated { font-size: 14px; color: var(--dim); }
-    .independence { font-size: 14px; line-height: 1.5; color: var(--dim); text-align: center; margin-top: 12px; }
     .hint { color: var(--dim); font-size: 14px; line-height: 1.5; text-align: center; margin-top: 12px; }
-    .footer { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px; }
-    .footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
     /* ---- A game's own page (daily/shuffle, daily/read, daily/deal) ---- */
     /* The game as it looks in the app: a portrait screenshot in a plain
        phone outline. (A landscape one can sit beside it later.) */
@@ -485,7 +482,7 @@
        One type scale: Napili 17 / 24 / 32 / 44, Inter 14 / 16 / 18.
        One spacing scale: 8 / 12 / 16 / 24 / 40. One box radius: 16. */
     /* Every link and button answers a press, and shows keyboard focus. */
-    .btn, .pill, .about, .others a, .footer a, .byline, .lockup .mast {
+    .btn, .pill, .about, .others a, .byline, .lockup .mast {
       transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out;
     }
     .btn:active, .pill:active, .others a:active { transform: scale(0.98); opacity: 0.85; }
@@ -496,7 +493,7 @@
       .others a:hover, .about:hover { opacity: 0.75; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .btn, .pill, .about, .others a, .footer a, .byline, .lockup .mast { transition: none; }
+      .btn, .pill, .about, .others a, .byline, .lockup .mast { transition: none; }
       .btn:active, .pill:active, .others a:active { transform: none; }
     }
     /* A wide screen is not a big phone: the column grows to the masthead's
@@ -506,7 +503,7 @@
     }
     @media (min-width: 1000px) {
       .page { max-width: 960px; }
-      .lede, .hint, .more, .footer, .independence, #get-app { max-width: 640px; margin-left: auto; margin-right: auto; }
+      .lede, .hint, .more, #get-app { max-width: 640px; margin-left: auto; margin-right: auto; }
       /* The game's own page: the words on the left, the game on the right. */
       .hero {
         display: grid;
@@ -530,7 +527,11 @@
       .hero .btn { max-width: 320px; }
       .headline { font-size: 64px; }
     }
+    /* The site footer (footer.css) runs edge to edge: out past the
+       body's 16px sides and its 32px foot. */
+    .site-footer { margin: 48px -16px -32px; }
   </style>
+  <link rel="stylesheet" href="/assets/footer.css?v=1" />
 </head>
 <body>
   <main class="page">
@@ -629,23 +630,57 @@
     </section>
 
     <a class="btn" id="get-app" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-daily-read&amp;mt=8">Get the app</a>
-
-    <nav class="footer" aria-label="Site">
-      <a href="/">Home</a>
-      <a href="/daily/">The Daily</a>
-      <a href="/learn/">Learn</a>
-      <a href="/play-with-friends/">Play with friends</a>
-      <a href="/faq/">FAQ</a>
-      <a href="/american-mahjong-apps/">Compare apps</a>
-      <a href="/about/">About</a>
-      <a href="/release-notes/">Release notes</a>
-      <a href="/support/">Support</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/terms/">Terms</a>
-      <a href="https://www.instagram.com/mahjongalley/">@mahjongalley</a>
-    </nav>
-    <p class="independence">Mahjong Alley is an independent app made by Elevate Games LLC. It is not affiliated with or endorsed by the National Mah Jongg League.</p>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-wrap">
+      <div class="footer-top">
+        <a class="footer-home" href="/"><img src="/assets/Mahjong-Alley.svg" alt="Mahjong Alley home" width="134" height="28" /></a>
+        <a class="footer-get" href="https://apps.apple.com/app/apple-store/id6769199909?pt=128903811&amp;ct=site-footer&amp;mt=8">Download the app</a>
+      </div>
+      <nav class="footer-groups" aria-label="Site">
+        <div class="footer-group">
+          <h2 class="footer-head">Learn</h2>
+          <ul>
+            <li><a href="/learn/how-to-play/">How to play</a></li>
+            <li><a href="/learn/charleston/">The Charleston</a></li>
+            <li><a href="/learn/jokers/">Jokers</a></li>
+            <li><a href="/learn/blanks/">Blanks</a></li>
+            <li><a href="/learn/">All guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2 class="footer-head">The app</h2>
+          <ul>
+            <li><a href="/play-with-friends/">Play with friends</a></li>
+            <li><a href="/daily/">The Daily</a></li>
+            <li><a href="/release-notes/">Release notes</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/american-mahjong-apps/">Compare apps</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2 class="footer-head">In-app events</h2>
+          <ul>
+            <li><a href="/holiday-jokers/">Holiday jokers</a></li>
+            <li><a href="/trinkets/">Trinkets</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2 class="footer-head">Company</h2>
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/about/#press">Press</a></li>
+            <li><a href="/support/">Support</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/terms/">Terms</a></li>
+            <li><a href="https://www.instagram.com/mahjongalley/">Instagram</a></li>
+          </ul>
+        </div>
+      </nav>
+      <p class="footer-note">Mahjong Alley is an independent app made by Elevate Games LLC. It is not affiliated with or endorsed by the National Mah Jongg League. To play at a real table you need your own official card, sold by the League.</p>
+    </div>
+  </footer>
 
   <script>
     // Today is the Pacific day: the day the app and its server deal by
