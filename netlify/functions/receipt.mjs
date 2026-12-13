@@ -84,11 +84,13 @@ export const TRINKET_TILT = { holiday26_ornament_icicle: 20 };
 export const TRINKETS = {
   holiday26_ornament: 'Ornament',
   holiday26_candy_cane: 'Candy cane',
-  holiday26_gingerbread: 'Red gingerbread',
-  holiday26_gingerbread_brown: 'Brown gingerbread',
-  holiday26_gingerbread_green: 'Green gingerbread',
-  holiday26_gingerbread_pink: 'Pink gingerbread',
-  holiday26_gingerbread_yellow: 'Yellow gingerbread',
+  // Five colours of one cookie, each its own trinket under one name: the
+  // colour is never spelled out (Ellen 2026-12-10, app PR #873).
+  holiday26_gingerbread: 'Gingerbread cookie',
+  holiday26_gingerbread_brown: 'Gingerbread cookie',
+  holiday26_gingerbread_green: 'Gingerbread cookie',
+  holiday26_gingerbread_pink: 'Gingerbread cookie',
+  holiday26_gingerbread_yellow: 'Gingerbread cookie',
   holiday26_snow_globe: 'Snow globe',
   holiday26_hot_cocoa: 'Hot cocoa',
   holiday26_holly: 'Holly',
