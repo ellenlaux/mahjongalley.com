@@ -609,7 +609,8 @@ export function receiptLines(r, name) {
       lines.push({ l: away === null ? 'NO READABLE HAND' : away <= 0 ? 'READY FOR MAHJONG' : `${away} AWAY`, r: signedPoints(t.closeness) });
     }
     lines.push({ l: `FED ${t.fedCount}`, r: signedPoints(tableFedPoints(t.fedCount)) });
-    lines.push({ l: 'WALL LEFT', r: `${tableWallLeft(t.pace)} TILES`, dim: true });
+    const wallLeft = tableWallLeft(t.pace);
+    lines.push({ l: 'WALL LEFT', r: `${wallLeft} ${wallLeft === 1 ? 'TILE' : 'TILES'}`, dim: true });
     lines.push(...rankStampLines(t.rank));
     lines.push('---');
     lines.push({ l: 'TOTAL', r: `${signedPoints(tableScore(t))} PTS`, bold: true });
