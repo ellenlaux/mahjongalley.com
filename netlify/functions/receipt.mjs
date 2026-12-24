@@ -475,9 +475,10 @@ export function ordinalCaps(n) {
 export function ordinalWord(n) {
   return ordinalCaps(n).toLowerCase().replace(/^(\d+)/, '$1');
 }
-/** `+160`, `−40`, `0`. */
+/** `160`, `−40`, `0`: no plus on a positive, as the app's screens say it
+ *  (Ellen 2026-12-24). Mirrors the app's signedPoints. */
 export function signedPoints(n) {
-  if (n > 0) return `+${n}`;
+  if (n > 0) return String(n);
   if (n < 0) return `−${Math.abs(n)}`;
   return '0';
 }
@@ -608,7 +609,8 @@ export function receiptLines(r, name) {
       const away = t.tilesAway !== null ? t.tilesAway : r.away;
       lines.push({ l: away === null ? 'NO READABLE HAND' : away <= 0 ? 'READY FOR MAHJONG' : `${away} AWAY`, r: signedPoints(t.closeness) });
     }
-    lines.push({ l: `FED ${t.fedCount}`, r: signedPoints(tableFedPoints(t.fedCount)) });
+    // CALLED, the game's word (Ellen 2026-12-24); it printed FED.
+    lines.push({ l: `CALLED ${t.fedCount}`, r: signedPoints(tableFedPoints(t.fedCount)) });
     const wallLeft = tableWallLeft(t.pace);
     lines.push({ l: 'WALL LEFT', r: `${wallLeft} ${wallLeft === 1 ? 'TILE' : 'TILES'}`, dim: true });
     lines.push(...rankStampLines(t.rank));
