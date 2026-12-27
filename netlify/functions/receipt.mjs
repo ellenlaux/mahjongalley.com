@@ -118,10 +118,15 @@ export const TRINKETS = {
 
 const SEATS = { south: 'SOUTH', west: 'WEST', north: 'NORTH' };
 
-// One card-pattern token: a number group (2026, 1111, 33333), the 1D of
-// the Winds & Dragons lines, flowers, dragons, winds, or NEWS. Six tokens
-// at most — a hand is four groups, the longest lines five.
-const TOKEN = /^(?:[0-9]{1,5}|1D|F{2,6}|D{1,4}|N{1,4}|E{2,4}|W{2,4}|S{2,4}|NEWS)$/;
+// One card-pattern token: a number group (2026, 1111, 33333) or run
+// (135579, the longest: six tiles), the 1D of the Winds & Dragons lines,
+// flowers, dragons, winds, or NEWS. A pattern prints one character a tile,
+// so 14 at most, in nine tokens at most (2 4 66 88 2 4 66 88 88). The app
+// checks its whole card against these three limits
+// (__tests__/lib/receiptPatternRule.test.ts there): change both together.
+const PATTERN_TOKENS = 9;
+const PATTERN_TILES = 14;
+const TOKEN = /^(?:[0-9]{1,6}|1D|F{2,6}|D{1,4}|N{1,4}|E{2,4}|W{2,4}|S{2,4}|NEWS)$/;
 
 /**
  * Parse + validate a receipt request. Moment from the preserved pathname
@@ -146,7 +151,10 @@ export function parseReceipt(url) {
   const points = /^\d{1,3}$/.test(ptsRaw) && Number(ptsRaw) > 0 ? Number(ptsRaw) : null;
 
   const tokens = (q.get('pat') ?? '').toUpperCase().trim().split(/\s+/).filter(Boolean);
-  const pattern = tokens.length > 0 && tokens.length <= 6 && tokens.every((t) => TOKEN.test(t)) ? tokens.join(' ') : null;
+  const pattern =
+    tokens.length > 0 && tokens.length <= PATTERN_TOKENS && tokens.join('').length <= PATTERN_TILES && tokens.every((t) => TOKEN.test(t))
+      ? tokens.join(' ')
+      : null;
 
   const chips = [];
   if (outcome === 'win') {
