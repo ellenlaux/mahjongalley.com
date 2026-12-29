@@ -116,7 +116,14 @@ export const TRINKETS = {
   holiday26_tree_shades_violet: 'Tree shades',
 };
 
-const SEATS = { south: 'SOUTH', west: 'WEST', north: 'NORTH' };
+// Who won on the player's discard (`w`). The app names a bot (its
+// AI_NAME_POOL) and sends nothing for a real person. Links from before
+// 2026-12-29 carry the seat instead. On a Daily Deal (`dd`) each seat is
+// always the same bot; anywhere else it may have been a person at a Social
+// Play table, so it prints nothing. A wind is a seat, never a name.
+const WINNERS = { carmen: 'CARMEN', billie: 'BILLIE', ruth: 'RUTH' };
+const SEAT_WINNERS = { south: 'CARMEN', west: 'BILLIE', north: 'RUTH' };
+const own = (map, key) => (Object.hasOwn(map, key) ? map[key] : null);
 
 // One card-pattern token: a number group (2026, 1111, 33333) or run
 // (135579, the longest: six tiles), the 1D of the Winds & Dragons lines,
@@ -180,7 +187,8 @@ export function parseReceipt(url) {
   const awayRaw = q.get('away') ?? '';
   const away = outcome !== 'win' && /^\d{1,2}$/.test(awayRaw) && Number(awayRaw) <= 14 ? Number(awayRaw) : null;
 
-  const winnerSeat = moment === 'match-lit' ? SEATS[(q.get('w') ?? '').toLowerCase()] ?? null : null;
+  const w = (q.get('w') ?? '').toLowerCase();
+  const winner = moment === 'match-lit' ? own(WINNERS, w) ?? (q.has('dd') ? own(SEAT_WINNERS, w) : null) : null;
 
   // A ranked Daily Deal (the app's kind 'table'): the day and the score's
   // parts — TABLE (what the hand paid, signed), the closeness bonus (the
@@ -350,7 +358,7 @@ export function parseReceipt(url) {
 
   // `top`: the day's top ten under a daily's own slip, filled from the
   // day's board by peeks.withTopTen (never from the link); null until then.
-  return { moment, outcome, handLine, points, pattern, chips, trinket, jokerless, selfPick, away, winnerSeat, table, session, shuffle, read, board, code, date, top: null };
+  return { moment, outcome, handLine, points, pattern, chips, trinket, jokerless, selfPick, away, winner, table, session, shuffle, read, board, code, date, top: null };
 }
 
 /** Which day's board a daily's OWN receipt prints the top ten of (Ellen
@@ -593,7 +601,7 @@ export function receiptLines(r, name) {
   } else {
     if (r.moment === 'match-lit') {
       lines.push({ q: 1, l: 'WINNING TILE', r: 'THROWN' });
-      if (r.winnerSeat) lines.push({ l: 'WINNER', r: r.winnerSeat });
+      if (r.winner) lines.push({ l: 'WINNER', r: r.winner });
     }
     if (r.moment === 'dead-hand') {
       lines.push({ q: 1, l: 'DEAD HAND', r: '' });
