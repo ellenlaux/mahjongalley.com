@@ -8,7 +8,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { BADGE_FILES, parseGroupLink } from '../netlify/functions/group.mjs';
 import { TILE_SVG_B64 } from '../netlify/functions/og-group-assets.mjs';
 import page from '../netlify/functions/group-preview.mjs';
-import card from '../netlify/functions/og-group.mjs';
+import card, { drawable } from '../netlify/functions/og-group.mjs';
 
 const args = process.argv.slice(2);
 const out = args.find((a) => !a.startsWith('--')) ?? '/tmp';
@@ -64,7 +64,7 @@ for (const bad of ['/g/', '/g/ab', '/g/-abc', '/g/a--b', '/g/a_b_c', '/g/a%20b',
 // Public: the count, and the sender only when the database names them.
 let r = await html('/g/tuesday-mahj?by=RUTH2345');
 assert.equal(r.status, 200);
-for (const s of ['<h1>Tuesday Mahj</h1>', 'Public group · 12 members<br />From @ruth', '/assets/tiles/dot_5.svg', `${SITE}/og/g/tuesday-mahj.png?by=RUTH2345`, 'ct=link-group', 'content="noindex"']) assert.ok(r.text.includes(s), s);
+for (const s of ['<h1 dir="auto">Tuesday Mahj</h1>', 'Public group · 12 members<br />From @ruth', '/assets/tiles/dot_5.svg', `${SITE}/og/g/tuesday-mahj.png?by=RUTH2345`, 'ct=link-group', 'content="noindex"']) assert.ok(r.text.includes(s), s);
 r = await html('/g/tuesday-mahj?by=XXXX2345');
 assert.ok(!r.text.includes('From @') && !r.text.includes('XXXX2345'), 'an outsider’s code shows nobody and is not printed');
 assert.ok((await html('/g/just-me')).text.includes('Public group · 1 member<'));
@@ -79,7 +79,7 @@ for (const path of ['/g/tuesday-mahj', '/g/family', '/g/nobody']) assert.ok(!/ma
 
 // A player's text is text.
 r = await html('/g/marks');
-assert.ok(r.text.includes('<h1>&lt;b&gt;&quot;A&quot; &amp; $&amp; &#39;B&#39;&lt;/b&gt;</h1>') && !r.text.includes('<b>'));
+assert.ok(r.text.includes('<h1 dir="auto">&lt;b&gt;&quot;A&quot; &amp; $&amp; &#39;B&#39;&lt;/b&gt;</h1>') && !r.text.includes('<b>'));
 
 // Dead, not there yet, and couldn't ask.
 r = await html('/g/no-such-group');
@@ -100,6 +100,9 @@ assert.equal((await get(card, '/og/g/no-such-group.png')).headers.get('location'
 // Every badge has its tile on the site and in the card.
 for (const file of Object.values(BADGE_FILES)) assert.ok(existsSync(new URL(`../assets/tiles/${file}.svg`, import.meta.url)) && TILE_SVG_B64[file], file);
 assert.equal(Object.keys(BADGE_FILES).length, 40);
+
+// The card's name is the group's name, or none: never part of one.
+for (const [name, drawn] of [['Crak Addicts 🀄️🔥', 'Crak Addicts'], ['Łódź & Þór 7', 'Łódź & Þór 7'], ['麻雀 & Tea 7', ''], ['מאהג׳ונג Club', ''], ['🀄 & 🔥', ''], ['🔥 13', '13']]) assert.equal(drawable(name), drawn, name);
 
 await Promise.all(
   Object.keys(GROUPS).map(async (address) => {

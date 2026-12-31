@@ -97,11 +97,11 @@ function groupPage(group, url, address, by) {
     description: esc(from ? `${kind}. ${from}.` : `${kind}.`),
     image: esc(image),
     body: `    <img class="badge" src="/assets/tiles/${badgeFile(group.badge)}.svg" width="105" height="135" alt="" />
-    <h1>${esc(group.name)}</h1>
+    <h1 dir="auto">${esc(group.name)}</h1>
     <p class="kind">${esc(kind)}${from ? `<br />${esc(from)}` : ''}</p>
     <p class="about">A group on Mahjong Alley plays the daily mahjong games and sees who’s ahead.</p>
 ${getApp}
-    <p class="hint">Once you have the app, sign in, then ask whoever sent you this link to invite you by your @name.</p>`,
+    <p class="hint">Once you have the app, sign in and choose a handle. Then send it to whoever shared this link, so they can invite you.</p>`,
   });
 }
 

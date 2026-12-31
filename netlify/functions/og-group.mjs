@@ -27,13 +27,17 @@ const FONTS = [
 ];
 const el = (type, style, children) => ({ type, props: { style, ...(children !== undefined ? { children } : {}) } });
 
-/** A name as Inter can draw it. A player may put an emoji in one, and the
- *  font would print an empty box; the page and the app show it whole. */
-export const drawable = (name) =>
-  name
-    .replace(/[^\u0020-\u007E\u00A0-\u024F\u0300-\u036F\u0370-\u03FF\u0400-\u04FF\u1E00-\u1EFF\u2010-\u2027\u2030-\u205E\u20A0-\u20BF]/gu, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+const UNDRAWN = /[^\u0020-\u007E\u00A0-\u024F\u0300-\u036F\u0370-\u03FF\u0400-\u04FF\u1E00-\u1EFF\u2010-\u2027\u2030-\u205E\u20A0-\u20BF]/gu;
+
+/** A name as Inter can draw it: emoji come out, since the font would print
+ *  empty boxes. '' when that would leave a different name: one with letters
+ *  Inter doesn't have ("麻雀 & Tea" is not "& Tea"), or nothing but marks.
+ *  The page and the app show every name whole. */
+export function drawable(name) {
+  if ((name.match(UNDRAWN) ?? []).some((ch) => /\p{L}/u.test(ch))) return '';
+  const left = name.replace(UNDRAWN, '').replace(/\s+/g, ' ').trim();
+  return /[\p{L}\p{N}]/u.test(left) ? left : '';
+}
 
 const nameSize = (name) => (name.length > 22 ? 56 : name.length > 12 ? 66 : 80);
 
