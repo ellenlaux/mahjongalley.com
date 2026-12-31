@@ -39,7 +39,7 @@ const PAGE = `<!DOCTYPE html>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { background: #000; color: #F6F2EA; font: 600 16px/1.4 'Inter', -apple-system, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
     main { width: 100%; max-width: 480px; text-align: center; }
-    img { display: block; width: 100%; height: auto; aspect-ratio: 10 / 9; }
+    img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
     .go { display: block; margin: 12px 8% 0; padding: 18px 12px; background: #536AFA; color: #fff; font-size: 18px; text-decoration: none; overflow-wrap: anywhere; }
     .go:focus-visible { outline: 3px solid #F6F2EA; outline-offset: 3px; }
     footer { margin-top: 28px; font-size: 13px; }
@@ -48,7 +48,7 @@ const PAGE = `<!DOCTYPE html>
 </head>
 <body>
   <main>
-    <h1><img src="{{PICTURE}}" width="1200" height="1080" alt="{{TITLE}}. {{SIGN}} {{DESCRIPTION}}" /></h1>
+    <h1><img src="{{IMAGE}}" width="1200" height="1200" alt="{{TITLE}}. {{SIGN}} {{DESCRIPTION}}" /></h1>
     <a class="go" id="play" data-scheme="{{SCHEME}}" href="${STORE}">{{BUTTON}}</a>
     <footer><a href="/">Mahjong Alley</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></footer>
   </main>
@@ -85,7 +85,6 @@ export default async (req) => {
     DESCRIPTION: description,
     SIGN: signOf(s).join(' '),
     IMAGE: image,
-    PICTURE: `${image}&shape=page`,
     // The app opens on the friend ceremony when the sender's code is here.
     // Once everyone has the game, a link with no code can open it
     // (mahjong://joker-blaster).

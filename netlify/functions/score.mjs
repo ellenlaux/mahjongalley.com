@@ -1,8 +1,7 @@
 /**
  * score — a shared arcade score: what its link may say, the words around it,
- * and its picture, a stylized view of the game's own end screen (Ellen
- * 2026-12-31: "for share, let's not print a receipt. Let's show a stylized
- * view of the end screen"). Pure: the picture is an SVG string.
+ * and its picture, in the game's own arcade look (Ellen 2026-12-31: "for share,
+ * let's not print a receipt"). Pure: the picture is an SVG string.
  *
  *   /score/joker-blaster?p=7060&lv=14&m=6&b=purse&best=1&i=ABCD2345&d=2026-12-31
  *
@@ -50,7 +49,7 @@ export function scoreCopy(s, name) {
 }
 
 /** The app's colors for the game (theme/blasterColors, the first palette). */
-const C = { ground: '#000000', ink: '#F6F2EA', quiet: '#96938A', you: '#536AFA', onYou: '#FFFFFF', gold: '#E0B86A', best: '#2FD978' };
+const C = { ground: '#000000', ink: '#F6F2EA', quiet: '#96938A', gold: '#E0B86A' };
 
 /** The app's arcade letters (components/dev/PixelText): seven rows a letter,
  *  each a five-bit number, left to right. */
@@ -72,11 +71,6 @@ const GLYPHS = {
   '!': [4, 4, 4, 4, 4, 0, 4], '-': [0, 0, 0, 14, 0, 0, 0], '’': [12, 4, 8, 0, 0, 0, 0],
 };
 const cols = (text) => text.length * 6 - 1;
-/** The name in the arcade letters, or null when it has one they don't. */
-const nameInLetters = (name) => {
-  const n = (name ?? '').toUpperCase().replace(/'/g, '’').trim();
-  return n && [...n].every((c) => c === ' ' || GLYPHS[c]) ? n : null;
-};
 
 /** Words centered on `x`, their top at `y`, one square `px` wide. */
 function letters(text, x, y, px, color) {
@@ -95,73 +89,52 @@ const drawing = (id, x, y, w, turn = 0) => {
   return `<image x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" transform="rotate(${turn} ${x} ${y})" xlink:href="data:image/png;base64,${a.b64}"/>`;
 };
 
-/** The sign across the top (Ellen 2026-12-31: "something funny … like No
- *  Singles. No Pairs.", then "mix"; all hers but the first). A game always gets
- *  the same one, so its card, its page and its tall picture agree. */
+/** The joke under the tiles, a line at a time (Ellen 2026-12-31: "something
+ *  funny … like No Singles. No Pairs.", then "mix"; all hers but the first). A
+ *  game always gets the same one, so its card, page and tall picture agree. */
 export const SIGNS = [
-  ['No singles. No pairs. No mercy.'],
-  ['Three’s a party. Two’s a funeral.'],
-  ['Parties of three or more only.'],
-  ['No singles. No pairs. No runs. Ever.'],
-  ['This joker was in a pair. Was.'],
-  ['What do you call a joker in a pair?', 'Dead.'],
+  ['No singles.', 'No pairs.', 'No mercy.'],
+  ['Three’s a party.', 'Two’s a funeral.'],
+  ['Parties of three', 'or more only.'],
+  ['No singles.', 'No pairs.', 'No runs. Ever.'],
+  ['This joker was', 'in a pair. Was.'],
+  ['What do you call', 'a joker in a pair?', 'Dead.'],
 ];
 export const signOf = (s) => SIGNS[(s.points / 10 + s.level * 7 + s.mahjongs * 3 | 0) % SIGNS.length];
 
-/** Square for a link's preview; tall for a Story, clear of what Instagram and
- *  TikTok lay over the top and the foot. The words are spread evenly from
- *  `top` to `scene`. */
+/** Square for a link's preview and its page; tall for a Story, clear of what
+ *  Instagram and TikTok lay over the top and the foot. `name`, `score` and
+ *  `foot` are tops; `tiles` and `joke` are middles. */
 export const SHAPES = {
-  square: { w: 1200, h: 1200, score: 26, top: 64, words: 640, most: 1000, scene: 836, tile: 186, blaster: 220, button: 1010, foot: 1140 },
-  // The page has a real button, so its picture stops above the drawn one.
-  page: { w: 1200, h: 1080, score: 26, top: 64, words: 640, most: 1000, scene: 836, tile: 186, blaster: 220, foot: 1010 },
-  tall: { w: 1080, h: 1920, score: 30, top: 260, words: 980, most: 900, scene: 1230, tile: 210, blaster: 260, button: 1450, foot: 1590 },
+  square: { w: 1200, h: 1200, most: 1040, name: 62, score: 170, tiles: 604, tile: 232, joke: 968 },
+  tall: { w: 1080, h: 1920, most: 900, name: 330, score: 440, tiles: 890, tile: 240, joke: 1280, foot: 1530 },
 };
 
-/** The end screen: the score the way the game says it, over the pair coming
- *  apart and the blaster that did it, and the dare where Play again is. */
-export function scoreSvg(s, name, shape = 'square') {
+/** The game's name, the score, the pair coming apart around the shot that did
+ *  it, and the joke. No more than that (Ellen 2026-12-31: "simplify the share
+ *  card"): whose it is, whether it's a hi-score and the dare are already in the
+ *  message and the title it arrives with. */
+export function scoreSvg(s, shape = 'square') {
   const L = SHAPES[shape];
   const mid = L.w / 2;
   const fit = (text, px) => Math.min(px, L.most / cols(text));
-  const out = [];
-  const say = (text, y, px, color) => { out.push(letters(text, mid, y, fit(text, px), color)); };
+  const out = [letters('Joker Blaster', mid, L.name, 7, C.ink)];
+  const score = grouped(s.points);
+  // A long score is smaller, and stays in the middle of its room.
+  const big = fit(score, 28);
+  out.push(letters(score, mid, L.score + (28 - big) * 3.5, big, C.gold));
 
-  const facts = [s.from > 1 ? `Levels ${s.from}-${s.level}` : `Level ${s.level}`, ...(s.mahjongs ? [`${s.mahjongs} ${s.mahjongs === 1 ? 'Mahjong' : 'Mahjongs'}`] : [])].join('   ');
-  const words = [
-    [signOf(s)[0], 6, C.ink],
-    // The answer, close under its question.
-    ...signOf(s).slice(1).map((answer) => [answer, 6, C.gold, 20]),
-    // Whose it is, where the game says Game over, when the letters can say it.
-    [nameInLetters(name) ?? 'Game over', 8, C.ink],
-    [grouped(s.points), L.score, C.gold],
-    ...(s.best ? [['New hi-score', 9, C.best]] : []),
-    [facts, 6, C.ink],
-  ];
-  const close = words.reduce((sum, w) => sum + (w[3] ?? 0), 0);
-  const gaps = words.filter((w) => w[3] === undefined).length - 1;
-  const tall = words.reduce((sum, [text, px]) => sum + 7 * fit(text, px), 0) + close;
-  const gap = Math.min(70, (L.words - L.top - tall) / gaps);
-  let y = L.top + (L.words - L.top - tall - gap * gaps) / 2;
-  words.forEach(([text, px, color, after], n) => {
-    if (n > 0) y += after ?? gap;
-    say(text, y, px, color);
-    y += 7 * fit(text, px);
-  });
-
-  // The pair comes apart around the shot.
-  const apart = L.tile * 1.62;
-  out.push(drawing('bam', mid - apart, L.scene, L.tile, -13), drawing('joker', mid + apart, L.scene, L.tile, 13));
+  const apart = L.tile * 0.78;
+  out.push(drawing('bam', mid - apart, L.tiles, L.tile, 11), drawing('joker', mid + apart, L.tiles, L.tile, -11));
   const shot = SHOT[s.blaster];
-  const shotY = L.scene - L.blaster * 0.5;
-  out.push(shot ? drawing(shot, mid, shotY, L.blaster * 0.34) : `<rect x="${mid - 6}" y="${shotY - 30}" width="12" height="60" fill="${C.ink}"/>`);
-  out.push(drawing(s.blaster, mid, L.scene + L.blaster * 0.16, s.blaster === 'rat' ? L.blaster * 0.72 : L.blaster));
+  out.push(drawing(shot, mid, L.tiles + L.tile * 0.42, L.tile * 0.4));
 
-  if (L.button) {
-    out.push(`<rect x="${mid - L.most / 2}" y="${L.button}" width="${L.most}" height="104" fill="${C.you}"/>`);
-    say('Can you beat it?', L.button + 28, 7, C.onYou);
-  }
-  say('Joker Blaster by Mahjong Alley', L.foot, 5, C.quiet);
+  const joke = signOf(s);
+  const px = Math.min(...joke.map((line) => fit(line, 10)));
+  const top = L.joke - (px * (11 * joke.length - 4)) / 2;
+  joke.forEach((line, n) => out.push(letters(line, mid, top + n * px * 11, px, C.ink)));
+  // Posted, it has no title under it to say where the game is.
+  if (L.foot) out.push(letters('Mahjong Alley', mid, L.foot, 5, C.quiet));
 
   // The glass: fine dark lines across, the way those screens were drawn.
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${L.w}" height="${L.h}" viewBox="0 0 ${L.w} ${L.h}"><defs><pattern id="lines" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="2" fill="#000" fill-opacity="0.13"/></pattern></defs><rect width="100%" height="100%" fill="${C.ground}"/>${out.join('')}<rect width="100%" height="100%" fill="url(#lines)"/></svg>`;
