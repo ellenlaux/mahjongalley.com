@@ -141,10 +141,10 @@ export async function fetchPeek(kind, code) {
 }
 
 /**
- * A group, by its link's address (app migration 0173 peek_group), with who
+ * A group, by its link's address (app migration 0174 peek_group), with who
  * sent it when `by` is a member's code and the group is public. `group` is
  * null when the link opens nothing: never a group, retired, deleted, Groups
- * not open to every player yet, or 0173 not applied yet. `down` means we
+ * not open to every player yet, or 0174 not applied yet. `down` means we
  * couldn't ask, so the page must not say the link is dead.
  */
 export async function fetchGroup(address, by) {

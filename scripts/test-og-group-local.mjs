@@ -14,7 +14,7 @@ const args = process.argv.slice(2);
 const out = args.find((a) => !a.startsWith('--')) ?? '/tmp';
 const SITE = 'https://mahjongalley.com';
 
-// peek_group as migration 0173 answers it.
+// peek_group as migration 0174 answers it.
 const pub = (name, badge, member_count) => ({ name, badge, visibility: 'public', member_count });
 const priv = (badge) => ({ name: null, badge, visibility: 'private', member_count: null });
 const GROUPS = {

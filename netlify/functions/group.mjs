@@ -5,7 +5,7 @@
  * A group's link is /g/<address>, with ?by=<invite code> when a member of a
  * PUBLIC group sent it. The two are all that is read, and neither is ever
  * printed: everything shown comes from the database's `peek_group` (app
- * migration 0173), which decides what the world may know:
+ * migration 0174), which decides what the world may know:
  *   public   name, badge, how many members, and who sent it if they're in it
  *   private  its badge. Not its name, no count, no members, whatever the link
  *            says: anyone can try words here (Ellen, 2026-12-31).
