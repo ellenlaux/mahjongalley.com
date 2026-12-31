@@ -15,7 +15,7 @@
  * public group; the banner is the other pages' apple-itunes-app tag.
  *
  * The group's name is text a player wrote: everything filled in is escaped.
- * The page isn't indexed: a private group's name isn't for search engines.
+ * The page isn't indexed: a group's link is for the people it was sent to.
  */
 
 import { badgeFile, groupLines, parseGroupLink } from './group.mjs';
@@ -89,16 +89,16 @@ ${getApp}`,
   });
 
 function groupPage(group, url, address, by) {
-  const { kind, from } = groupLines(group);
+  const { title, kind, from } = groupLines(group);
   // The card is asked for by sender only when the sender may be named.
   const image = `${url.origin}/og/g/${address}.png${from && by ? `?by=${by}` : ''}`;
   return page({
-    title: esc(`${group.name} · Mahjong Alley`),
-    description: esc(from ? `${kind}. ${from}.` : `${kind}.`),
+    title: esc(`${title} · Mahjong Alley`),
+    description: esc(kind ? (from ? `${kind}. ${from}.` : `${kind}.`) : 'A private group on Mahjong Alley.'),
     image: esc(image),
     body: `    <img class="badge" src="/assets/tiles/${badgeFile(group.badge)}.svg" width="105" height="135" alt="" />
-    <h1 dir="auto">${esc(group.name)}</h1>
-    <p class="kind">${esc(kind)}${from ? `<br />${esc(from)}` : ''}</p>
+    <h1 dir="auto">${esc(title)}</h1>${kind ? `
+    <p class="kind">${esc(kind)}${from ? `<br />${esc(from)}` : ''}</p>` : ''}
     <p class="about">A group on Mahjong Alley plays the daily mahjong games and sees who’s ahead.</p>
 ${getApp}
     <p class="hint">Once you have the app, sign in and choose a handle. Then send it to whoever shared this link, so they can invite you.</p>`,

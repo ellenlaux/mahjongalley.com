@@ -150,14 +150,16 @@ export async function fetchPeek(kind, code) {
 export async function fetchGroup(address, by) {
   const { data, down } = await call('peek_group', { p_address: address, p_by: by });
   const row = Array.isArray(data) ? data[0] : null;
-  if (!row?.name) return { group: null, down };
+  const isPublic = row?.visibility === 'public';
+  if (!row || (isPublic && !row.name)) return { group: null, down };
   return {
     group: {
-      name: row.name,
+      // A private group's name never reaches the site, and wouldn't be shown.
+      name: isPublic ? row.name : null,
       badge: row.badge ?? null,
-      visibility: row.visibility === 'public' ? 'public' : 'private',
-      memberCount: row.member_count ?? null,
-      fromHandle: row.from_handle ?? null,
+      visibility: isPublic ? 'public' : 'private',
+      memberCount: isPublic ? row.member_count ?? null : null,
+      fromHandle: isPublic ? row.from_handle ?? null : null,
     },
     down: false,
   };

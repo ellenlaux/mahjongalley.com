@@ -1,9 +1,10 @@
 /**
  * og-group — the preview card for a group's link (/og/g/<address>.png, a
- * _redirects rewrite). The group's badge tile large, its name, and what
- * group.mjs says may be said. Data comes only from the peek, never from the
- * link's text, so nobody can mint a card with words of their own. A link
- * that opens nothing, or any failure → the brand card.
+ * _redirects rewrite). The group's badge tile large, and what group.mjs
+ * says may be said: a public group's name and lines, or "Private group".
+ * Data comes only from the peek, never from the link's text, so nobody can
+ * mint a card with words of their own. A link that opens nothing, or any
+ * failure → the brand card.
  */
 
 import satori from 'satori';
@@ -43,8 +44,8 @@ const nameSize = (name) => (name.length > 22 ? 56 : name.length > 12 ? 66 : 80);
 
 /** Render a group's card to PNG bytes. Throws on failure. */
 export async function renderGroupCardPng(group) {
-  const { kind, from } = groupLines(group);
-  const name = drawable(group.name) || 'A mahjong group';
+  const { title, kind, from } = groupLines(group);
+  const name = drawable(title) || 'A mahjong group';
   const quiet = (text, marginTop) => el('div', { fontSize: 36, fontWeight: 400, lineHeight: 1.25, marginTop, display: 'flex' }, text);
   const tree = el(
     'div',
@@ -73,7 +74,7 @@ export async function renderGroupCardPng(group) {
           },
           name,
         ),
-        quiet(kind, 24),
+        ...(kind ? [quiet(kind, 24)] : []),
         ...(from ? [quiet(from, 4)] : []),
         el('div', { fontSize: 36, fontWeight: 600, lineHeight: 1.25, marginTop: 40, display: 'flex' }, 'Mahjong Alley'),
       ]),

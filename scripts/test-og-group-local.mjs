@@ -16,15 +16,17 @@ const SITE = 'https://mahjongalley.com';
 
 // peek_group as migration 0173 answers it.
 const pub = (name, badge, member_count) => ({ name, badge, visibility: 'public', member_count });
-const priv = (name, badge) => ({ name, badge, visibility: 'private', member_count: null });
+const priv = (badge) => ({ name: null, badge, visibility: 'private', member_count: null });
 const GROUPS = {
   'tuesday-mahj': pub('Tuesday Mahj', 'dots_5_1', 12),
   'just-me': pub('Bam Bam', 'bams_2_1', 1),
-  family: priv('The Riveras', 'flower_2'),
+  family: priv('flower_2'),
+  // Were the database ever to say more about a private group than it should.
+  leaky: { ...priv('dots_1_1'), name: 'The Riveras', member_count: 5, from_handle: 'ruth' },
   long: pub('The Thursday Night Mahjong Club', 'wind_W_1', 50),
-  'long-word': priv('Wwwwwwwwwwwwwwwwwwwwwwwwwwwwww', 'blank_1'),
-  emoji: priv('Crak Addicts 🀄️🔥', 'craks_9_1'),
-  'all-emoji': priv('🔥🔥🔥', 'joker_1'),
+  'long-word': pub('Wwwwwwwwwwwwwwwwwwwwwwwwwwwwww', 'blank_1', 2),
+  emoji: pub('Crak Addicts 🀄️🔥', 'craks_9_1', 9),
+  'all-emoji': pub('🔥🔥🔥', 'joker_1', 6),
   marks: pub(`<b>"A" & $& 'B'</b>`, 'dragon_R_1', 3),
   'new-badge': pub('A Badge Of Tomorrow', 'moon_9', 4),
 };
@@ -38,7 +40,7 @@ globalThis.fetch = async (url, init) => {
   if (mode !== 'ok') return new Response('{}', { status: mode });
   const g = Object.hasOwn(GROUPS, p_address) ? GROUPS[p_address] : null;
   const from_handle = g?.visibility === 'public' && p_by === 'RUTH2345' ? 'ruth' : null;
-  return Response.json(g ? [{ ...g, address: p_address, from_handle }] : []);
+  return Response.json(g ? [{ ...g, address: p_address, ...(p_address === 'leaky' ? {} : { from_handle }) }] : []);
 };
 const get = async (handler, path) => {
   const res = await handler(new Request(SITE + path));
@@ -69,10 +71,13 @@ r = await html('/g/tuesday-mahj?by=XXXX2345');
 assert.ok(!r.text.includes('From @') && !r.text.includes('XXXX2345'), 'an outsider’s code shows nobody and is not printed');
 assert.ok((await html('/g/just-me')).text.includes('Public group · 1 member<'));
 
-// Private: a name and a badge, whatever the link says.
-r = await html('/g/family?by=RUTH2345');
-assert.ok(r.text.includes('<p class="kind">Private group</p>') && r.text.includes('The Riveras'));
-assert.ok(!/member|@ruth|RUTH2345/.test(r.text), 'a private page says who or how many');
+// Private: a badge, whatever the link says and whatever the database adds.
+for (const address of ['family', 'leaky']) {
+  r = await html(`/g/${address}?by=RUTH2345`);
+  assert.equal(r.status, 200);
+  assert.ok(r.text.includes('<h1 dir="auto">Private group</h1>') && r.text.includes('<title>Private group · Mahjong Alley</title>'));
+  assert.ok(!/Riveras|member|@ruth|RUTH2345|null/.test(r.text), 'a private page says its name, who or how many');
+}
 
 // No way into the app yet, on any answer.
 for (const path of ['/g/tuesday-mahj', '/g/family', '/g/nobody']) assert.ok(!/mahjong:\/\/|apple-itunes-app/.test((await html(path)).text), path);

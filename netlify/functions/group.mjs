@@ -7,7 +7,8 @@
  * printed: everything shown comes from the database's `peek_group` (app
  * migration 0173), which decides what the world may know:
  *   public   name, badge, how many members, and who sent it if they're in it
- *   private  name and badge. No count, no names, whatever the link says.
+ *   private  its badge. Not its name, no count, no members, whatever the link
+ *            says: anyone can try words here (Ellen, 2026-12-31).
  * It answers nothing for any link until Groups is open to every player.
  */
 
@@ -47,12 +48,14 @@ export function parseGroupLink(url) {
   };
 }
 
-/** The lines under the name: "Public group · 12 members" and "From @ruth";
- *  "Private group" and nothing else. */
+/** What a group is called here, and the lines under it: "Public group · 12
+ *  members" and "From @ruth". A private group is "Private group" and
+ *  nothing else. */
 export function groupLines(group) {
-  if (group.visibility !== 'public') return { kind: 'Private group', from: null };
+  if (group.visibility !== 'public') return { title: 'Private group', kind: null, from: null };
   const n = group.memberCount;
   return {
+    title: group.name,
     kind: n ? `Public group · ${n} ${n === 1 ? 'member' : 'members'}` : 'Public group',
     from: group.fromHandle ? `From @${group.fromHandle}` : null,
   };
