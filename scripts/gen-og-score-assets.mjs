@@ -12,22 +12,11 @@ const png = (svg, width) => {
   const r = new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render();
   return { b64: r.asPng().toString('base64'), w: r.width, h: r.height };
 };
-const uri = (f) => `data:image/svg+xml;base64,${read(f).toString('base64')}`;
-/** The blaster with what it's about to fire, one drawing over the other, as
- *  the app's BlasterShape lays them. */
-const stacked = (...files) => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 56 60" width="56" height="60">${files.map((f) => `<image width="56" height="60" xlink:href="${uri(f)}"/>`).join('')}</svg>`;
 const B = 'arcade/blasters/';
 
 const art = {
   bam: png(read('tiles/classicLarge/bam_5.svg'), 420),
   joker: png(read('tiles/classicLarge/joker_1.svg'), 420),
-  purse: png(stacked(`${B}purseReady.svg`, `${B}purse.svg`), 480),
-  pointed: png(stacked(`${B}pointed.svg`, `${B}pointedReady.svg`), 480),
-  match: png(stacked(`${B}match.svg`, `${B}matchReady.svg`), 480),
-  rat: png(read('arcade/walls/umbrella.svg'), 330),
-  dynamite: png(stacked(`${B}dynamite.svg`, `${B}dynamiteReady.svg`), 480),
-  hand: png(stacked(`${B}hand.svg`, `${B}handReady.svg`), 480),
-  fa: png(stacked(`${B}faReady.svg`, `${B}fa.svg`), 480),
   coin: png(read(`${B}shots/coin.svg`), 120),
   spark: png(read(`${B}shots/spark.svg`), 120),
   flame: png(read(`${B}shots/flame.svg`), 120),

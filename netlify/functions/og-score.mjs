@@ -1,12 +1,11 @@
 /**
  * og-score — the picture of a shared arcade score (/og/score/<game>.png?…, a
  * _redirects rewrite; the query is the link's own). Square for a link's
- * preview; `shape=tall` is 9:16 for Instagram and TikTok; `shape=page` is the
- * one on the page itself. A link it can't read → the static brand card.
+ * preview and its page; `shape=tall` is 9:16 for Instagram and TikTok. A link
+ * it can't read → the static brand card.
  */
 
 import { Resvg } from '@resvg/resvg-js';
-import { fetchPeek } from './peeks.mjs';
 import { parseScore, scoreSvg, SHAPES } from './score.mjs';
 
 export default async (req) => {
@@ -17,8 +16,7 @@ export default async (req) => {
   const asked = url.searchParams.get('shape') ?? '';
   const shape = Object.hasOwn(SHAPES, asked) ? asked : 'square';
   try {
-    const peek = s.code ? await fetchPeek('invite', s.code).catch(() => null) : null;
-    const png = new Resvg(scoreSvg(s, peek?.displayName ?? null, shape)).render().asPng();
+    const png = new Resvg(scoreSvg(s, shape)).render().asPng();
     return new Response(png, {
       status: 200,
       headers: {
