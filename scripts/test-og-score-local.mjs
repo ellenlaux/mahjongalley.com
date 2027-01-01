@@ -27,7 +27,7 @@ for (const bad of ['/score/joker-blaster', '/score/other?p=5&lv=1', '/score/joke
 console.log('ok');
 // Every sign, on the fullest picture.
 for (let k = 0; k < SIGNS.length; k++) {
-  const s = { points: 7060, level: 14, from: 1, mahjongs: 6, best: true, blaster: ['purse', 'match', 'rat', 'hand', 'dynamite', 'fa'][k], code: null };
+  const s = { points: 7060, level: 14, from: 1, mahjongs: 6, best: true, blaster: ['purse', 'match', 'rat', 'hand', 'dynamite', 'fa', 'pointed'][k], code: null };
   while (signOf(s) !== SIGNS[k]) s.points += 10;
   for (const shape of Object.keys(SHAPES)) writeFileSync(`${out}/og-score-sign${k}-${shape}.png`, new Resvg(scoreSvg(s, shape)).render().asPng());
 }
