@@ -96,9 +96,10 @@ export const SIGNS = [
   ['No singles.', 'No pairs.', 'No mercy.'],
   ['Three’s a party.', 'Two’s a funeral.'],
   ['Parties of three', 'or more only.'],
-  ['No singles.', 'No pairs.', 'No runs. Ever.'],
+  ['No singles.', 'No pairs.', 'Ever.'],
   ['This joker was', 'in a pair. Was.'],
-  ['What do you call', 'a joker in a pair?', 'Dead.'],
+  ['What do you call', 'a joker in a pair?', 'A dead hand.'],
+  ['No pungs were', 'harmed in the making', 'of this game.'],
 ];
 export const signOf = (s) => SIGNS[(s.points / 10 + s.level * 7 + s.mahjongs * 3 | 0) % SIGNS.length];
 
