@@ -17,7 +17,9 @@ import { topTenBoard } from './receipt.mjs';
 const SUPABASE_URL = 'https://bhtuztrwgpyzhxipcjda.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_86_PUFmbyZ5tKDuik07Y8A_8xNqUTE3';
 
-async function rpc(fn, args) {
+/** One call: `data`, or null. `down` says it couldn't be asked (a timeout, no
+ *  network, any refusal), as opposed to a function that isn't there (404). */
+async function call(fn, args) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 3000);
   try {
@@ -31,14 +33,16 @@ async function rpc(fn, args) {
       body: JSON.stringify(args),
       signal: controller.signal,
     });
-    if (!res.ok) return null;
-    return await res.json();
+    if (!res.ok) return { data: null, down: res.status !== 404 };
+    return { data: await res.json(), down: false };
   } catch {
-    return null;
+    return { data: null, down: true };
   } finally {
     clearTimeout(timer);
   }
 }
+
+const rpc = async (fn, args) => (await call(fn, args)).data;
 
 /**
  * kind + code from the ORIGINAL request URL. Netlify DISCARDS query
@@ -133,6 +137,31 @@ export async function fetchPeek(kind, code) {
   return {
     displayName: row.display_name ?? 'A friend',
     handle: row.handle ?? null,
+  };
+}
+
+/**
+ * A group, by its link's address (app migration 0174 peek_group), with who
+ * sent it when `by` is a member's code and the group is public. `group` is
+ * null when the link opens nothing: never a group, retired, deleted, Groups
+ * not open to every player yet, or 0174 not applied yet. `down` means we
+ * couldn't ask, so the page must not say the link is dead.
+ */
+export async function fetchGroup(address, by) {
+  const { data, down } = await call('peek_group', { p_address: address, p_by: by });
+  const row = Array.isArray(data) ? data[0] : null;
+  const isPublic = row?.visibility === 'public';
+  if (!row || (isPublic && !row.name)) return { group: null, down };
+  return {
+    group: {
+      // A private group's name never reaches the site, and wouldn't be shown.
+      name: isPublic ? row.name : null,
+      badge: row.badge ?? null,
+      visibility: isPublic ? 'public' : 'private',
+      memberCount: isPublic ? row.member_count ?? null : null,
+      fromHandle: isPublic ? row.from_handle ?? null : null,
+    },
+    down: false,
   };
 }
 

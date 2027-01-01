@@ -5,6 +5,7 @@
 #   og-receipt      — renders the receipt's 1200x1200 card PNG
 #   og-receipt-video — the same card as a short mp4, the moment's clip composed live (ffmpeg-static)
 #   og-receipt-print — the receipt printing out of the app's printer, a 9:16 mp4 to post (ffmpeg-static)
+#   group-preview / og-group — a group's link (/g/*) and its preview card
 #   score-preview / og-score — a shared arcade score (/score/*) and its picture
 # Routing to the functions lives in _redirects (rewrites take precedence
 # over function URLs, so the pretty paths map there explicitly).
@@ -19,6 +20,9 @@
 [functions.og-image]
   # Native napi module — keep out of the esbuild bundle; Netlify packages
   # it (and its platform binary) from node_modules instead.
+  external_node_modules = ["@resvg/resvg-js"]
+
+[functions.og-group]
   external_node_modules = ["@resvg/resvg-js"]
 
 [functions.og-receipt]

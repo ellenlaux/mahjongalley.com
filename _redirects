@@ -52,6 +52,16 @@
 /score/*             /.netlify/functions/score-preview     200
 /og/score/*          /.netlify/functions/og-score          200
 #
+# /g/<address> is a GROUP's link (?by=CODE when a member of a public group
+# sent it). group-preview answers the page: the group's badge and name, a
+# public group's member count and sender, and Get the app; 404 for an address
+# that opens nothing. /og/g/<address>.png?by=CODE draws its card. Until
+# Groups opens to every player the database answers nothing, so every /g/
+# link is that 404. /g/* is NOT in the app-links file yet, on purpose: see
+# group-preview.mjs.
+/g/*           /.netlify/functions/group-preview    200
+/og/g/*        /.netlify/functions/og-group         200
+#
 # /code/CODE was a PROMO CODE link. Promo codes came out of the app for
 # App Store Guideline 3.1.1 (app #622), so since 2026-11-10 every /code/
 # link shows the home page: Mahjong Alley and Get the app, no code and
