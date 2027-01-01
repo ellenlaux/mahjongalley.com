@@ -116,12 +116,24 @@ export const TRINKETS = {
   holiday26_tree_shades_violet: 'Tree shades',
 };
 
-const SEATS = { south: 'SOUTH', west: 'WEST', north: 'NORTH' };
+// Who won on the player's discard (`w`). The app names a bot (its
+// AI_NAME_POOL) and sends nothing for a real person. Links from before
+// 2026-12-29 carry the seat instead. On a Daily Deal (`dd`) each seat is
+// always the same bot; anywhere else it may have been a person at a Social
+// Play table, so it prints nothing. A wind is a seat, never a name.
+const WINNERS = { carmen: 'CARMEN', billie: 'BILLIE', ruth: 'RUTH' };
+const SEAT_WINNERS = { south: 'CARMEN', west: 'BILLIE', north: 'RUTH' };
+const own = (map, key) => (Object.hasOwn(map, key) ? map[key] : null);
 
-// One card-pattern token: a number group (2026, 1111, 33333), the 1D of
-// the Winds & Dragons lines, flowers, dragons, winds, or NEWS. Six tokens
-// at most — a hand is four groups, the longest lines five.
-const TOKEN = /^(?:[0-9]{1,5}|1D|F{2,6}|D{1,4}|N{1,4}|E{2,4}|W{2,4}|S{2,4}|NEWS)$/;
+// One card-pattern token: a number group (2026, 1111, 33333) or run
+// (135579, the longest: six tiles), the 1D of the Winds & Dragons lines,
+// flowers, dragons, winds, or NEWS. A pattern prints one character a tile,
+// so 14 at most, in nine tokens at most (2 4 66 88 2 4 66 88 88). The app
+// checks its whole card against these three limits
+// (__tests__/lib/receiptPatternRule.test.ts there): change both together.
+const PATTERN_TOKENS = 9;
+const PATTERN_TILES = 14;
+const TOKEN = /^(?:[0-9]{1,6}|1D|F{2,6}|D{1,4}|N{1,4}|E{2,4}|W{2,4}|S{2,4}|NEWS)$/;
 
 /**
  * Parse + validate a receipt request. Moment from the preserved pathname
@@ -146,7 +158,10 @@ export function parseReceipt(url) {
   const points = /^\d{1,3}$/.test(ptsRaw) && Number(ptsRaw) > 0 ? Number(ptsRaw) : null;
 
   const tokens = (q.get('pat') ?? '').toUpperCase().trim().split(/\s+/).filter(Boolean);
-  const pattern = tokens.length > 0 && tokens.length <= 6 && tokens.every((t) => TOKEN.test(t)) ? tokens.join(' ') : null;
+  const pattern =
+    tokens.length > 0 && tokens.length <= PATTERN_TOKENS && tokens.join('').length <= PATTERN_TILES && tokens.every((t) => TOKEN.test(t))
+      ? tokens.join(' ')
+      : null;
 
   const chips = [];
   if (outcome === 'win') {
@@ -172,7 +187,8 @@ export function parseReceipt(url) {
   const awayRaw = q.get('away') ?? '';
   const away = outcome !== 'win' && /^\d{1,2}$/.test(awayRaw) && Number(awayRaw) <= 14 ? Number(awayRaw) : null;
 
-  const winnerSeat = moment === 'match-lit' ? SEATS[(q.get('w') ?? '').toLowerCase()] ?? null : null;
+  const w = (q.get('w') ?? '').toLowerCase();
+  const winner = moment === 'match-lit' ? own(WINNERS, w) ?? (q.has('dd') ? own(SEAT_WINNERS, w) : null) : null;
 
   // A ranked Daily Deal (the app's kind 'table'): the day and the score's
   // parts — TABLE (what the hand paid, signed), the closeness bonus (the
@@ -342,7 +358,7 @@ export function parseReceipt(url) {
 
   // `top`: the day's top ten under a daily's own slip, filled from the
   // day's board by peeks.withTopTen (never from the link); null until then.
-  return { moment, outcome, handLine, points, pattern, chips, trinket, jokerless, selfPick, away, winnerSeat, table, session, shuffle, read, board, code, date, top: null };
+  return { moment, outcome, handLine, points, pattern, chips, trinket, jokerless, selfPick, away, winner, table, session, shuffle, read, board, code, date, top: null };
 }
 
 /** Which day's board a daily's OWN receipt prints the top ten of (Ellen
@@ -475,9 +491,10 @@ export function ordinalCaps(n) {
 export function ordinalWord(n) {
   return ordinalCaps(n).toLowerCase().replace(/^(\d+)/, '$1');
 }
-/** `+160`, `−40`, `0`. */
+/** `160`, `−40`, `0`: no plus on a positive, as the app's screens say it
+ *  (Ellen 2026-12-24). Mirrors the app's signedPoints. */
 export function signedPoints(n) {
-  if (n > 0) return `+${n}`;
+  if (n > 0) return String(n);
   if (n < 0) return `−${Math.abs(n)}`;
   return '0';
 }
@@ -584,7 +601,7 @@ export function receiptLines(r, name) {
   } else {
     if (r.moment === 'match-lit') {
       lines.push({ q: 1, l: 'WINNING TILE', r: 'THROWN' });
-      if (r.winnerSeat) lines.push({ l: 'WINNER', r: r.winnerSeat });
+      if (r.winner) lines.push({ l: 'WINNER', r: r.winner });
     }
     if (r.moment === 'dead-hand') {
       lines.push({ q: 1, l: 'DEAD HAND', r: '' });
@@ -608,8 +625,10 @@ export function receiptLines(r, name) {
       const away = t.tilesAway !== null ? t.tilesAway : r.away;
       lines.push({ l: away === null ? 'NO READABLE HAND' : away <= 0 ? 'READY FOR MAHJONG' : `${away} AWAY`, r: signedPoints(t.closeness) });
     }
-    lines.push({ l: `FED ${t.fedCount}`, r: signedPoints(tableFedPoints(t.fedCount)) });
-    lines.push({ l: 'WALL LEFT', r: `${tableWallLeft(t.pace)} TILES`, dim: true });
+    // CALLED, the game's word (Ellen 2026-12-24); it printed FED.
+    lines.push({ l: `CALLED ${t.fedCount}`, r: signedPoints(tableFedPoints(t.fedCount)) });
+    const wallLeft = tableWallLeft(t.pace);
+    lines.push({ l: 'WALL LEFT', r: `${wallLeft} ${wallLeft === 1 ? 'TILE' : 'TILES'}`, dim: true });
     lines.push(...rankStampLines(t.rank));
     lines.push('---');
     lines.push({ l: 'TOTAL', r: `${signedPoints(tableScore(t))} PTS`, bold: true });

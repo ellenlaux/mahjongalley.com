@@ -13,7 +13,7 @@ Mahjong Alley is made by Elevate Games LLC and has been on the Apple App Store s
 - Card: the 2026 card
 - Daily games: The Daily is three free games, new every day at midnight Pacific time and the same for every player: the Daily Shuffle, the Daily Read and the Daily Deal. They are designed to make you a better player. See https://mahjongalley.com/daily/
 - Account: optional. Guests can play solo, take the lessons, play The Daily and join a friend's table. Make an account (Sign in with Apple or Google) to add friends and show up on leaderboards.
-- Trinkets: small keepsakes won by playing. Every win, solo or online, gives one, wrapped as a gift to open. Up to 3 show on your rack, and players at an online table see them. They come in seasonal sets (Holiday 2026 now); once a set ends you keep what you won. Trinkets can't be bought, and they can be turned off in Settings. See https://mahjongalley.com/trinkets/
+- Trinkets: small keepsakes won by playing. While a trinket set is in season, every win, solo or online, gives one, wrapped as a gift to open. Up to 3 show on your rack, and players at an online table see them. They come in seasonal sets (Holiday 2026 gives them through January 1, 2027, and a new set is on its way); once a set ends you keep what you won. Trinkets can't be bought, and they can be turned off in Settings. See https://mahjongalley.com/trinkets/
 - Holiday jokers: seven joker tile designs for MA Classic tiles, three for Hanukkah (Gelt, Menorah, Dreidel), three for Christmas (Holly, Tree stamp, Snow globe) and one for Kwanzaa (Kinara). From December 4, 2026 through January 1, 2027, every puzzle finished in The Daily on its day, win or lose, gives a gift: the player picks a holiday and unwraps its next joker. Up to three a day; free; kept after the season. See https://mahjongalley.com/holiday-jokers/
 - Developer: Elevate Games LLC, an independent studio in Phoenix, Arizona. About and press: https://mahjongalley.com/about/
 - Latest version: 1.7.5, December 10, 2026. Every version and what it added: https://mahjongalley.com/release-notes/
@@ -24,7 +24,7 @@ Mahjong Alley is made by Elevate Games LLC and has been on the Apple App Store s
 - Learn: fifteen interactive lessons, taught by three dragon coaches, with a story, narration you can listen to or read, quizzes and drills. Sections: Quick start, The basics, How to play, How to win, Beyond the app.
 - Practice solo: three computer opponents at four levels (Easy, Medium, Hard, Expert), all open from the first game. The levels are built to mirror real players: Easy opponents make the mistakes a new player would, and Expert opponents don't make mistakes. Opponents only use what a person at the table could see. The app suggests moving up a level after a run of wins.
 - Play with friends (marked beta in the app): host a table and invite friends by friends list, @handle, link, code or QR code. Tables run Now (live, with turn and call timers), Async (each turn can wait 12, 24 or 48 hours, with a notification when it's your turn or your call), or Scheduled (once or weekly, with reminders). Hand after hand with a running score; empty seats are filled by computer opponents.
-- Two rule sets: Standard (152 tiles, 8 jokers) or House Rules, which add 6 blanks and 2 more jokers (160 tiles). A blank can be traded, on your turn, for any tile in the discard pile except a joker.
+- Two rule sets: Standard (152 tiles, 8 jokers) or House Rules, which add 6 blanks and 2 more jokers (160 tiles). A blank can be swapped, on your turn, for any tile in the discard pile except a joker.
 - The game: the full Charleston (three required passes, blind passes, an optional second Charleston decided by vote, and a courtesy pass), calling discards, permanent exposures, concealed hands, joker exchanges, wall games and scoring in points. The Mahjong button only works on a hand that really matches, so there are no false Mahjongs.
 - The Daily: three free games, new every day and the same for every player. The Daily Shuffle: three hands from this year's card are mixed across three racks of 14 tiles; sort them, call Mahjong on each rack, and rank on Friends and Everyone leaderboards. Four lives; hints cost time. The Daily Read: an opponent's exposures are showing, and you have three minutes to find every hand on the card they could belong to. The Daily Deal: a full game against three Expert computer opponents on the same deal as everyone else; the first try of the day counts and ranks by win, then score. Each has a leaderboard and an archive.
 - Help while playing: a Hands list showing how many tiles away each hand is, up to two pinned hands, Guided play (which points out joker exchanges), and a narration bar.
@@ -49,14 +49,14 @@ Mahjong Alley is made by Elevate Games LLC and has been on the Apple App Store s
 - [How to play American Mahjong](https://mahjongalley.com/learn/how-to-play/): the tiles, the card, a turn, calling, jokers, concealed and dead hands, and how a win is paid
 - [The Charleston, pass by pass](https://mahjongalley.com/learn/charleston/): required passes, blind passes, the second Charleston and the courtesy pass
 - [Joker rules](https://mahjongalley.com/learn/jokers/): where jokers can and can't go, and the joker exchange
-- [Playing with blanks](https://mahjongalley.com/learn/blanks/): House Rules, and how a blank is traded for a discard
+- [Playing with blanks](https://mahjongalley.com/learn/blanks/): can you discard a blank (in Mahjong Alley, no: it's swapped for a tile in the discard pile), and House Rules
 - [Play American Mahjong online with friends](https://mahjongalley.com/play-with-friends/): live, async and scheduled tables
 - [Learn American Mahjong](https://mahjongalley.com/learn/): all the guides
 - [The Daily](https://mahjongalley.com/daily/): the three free daily games (Daily Shuffle, Daily Read, Daily Deal), what each one teaches, and when new ones come out
 - [The Daily Shuffle](https://mahjongalley.com/daily/shuffle/): the daily sorting puzzle that teaches the hands on the card; how to play, hints, lives and ranking
 - [The Daily Read](https://mahjongalley.com/daily/read/): the three-minute daily puzzle about reading an opponent's exposures; scoring, hints and ranking
 - [The Daily Deal](https://mahjongalley.com/daily/deal/): one full game a day against three Expert opponents on the same deal as everyone; what counts and how it ranks
-- [Trinkets](https://mahjongalley.com/trinkets/): what trinkets are at a mahjong table, why players keep them, and how you win them in Mahjong Alley
+- [Mahjong trinkets](https://mahjongalley.com/trinkets/): what mahjong trinkets are used for (small prizes some groups play for instead of money), and how you win them in Mahjong Alley
 - [Holiday jokers](https://mahjongalley.com/holiday-jokers/): the seven holiday jokers for Hanukkah, Christmas and Kwanzaa, how to unwrap one by finishing a puzzle in The Daily, and when the season ends
 
 ## About the app

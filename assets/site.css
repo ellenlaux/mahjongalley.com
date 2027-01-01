@@ -135,32 +135,24 @@ body.content {
   .site-header .site-nav { margin-left: auto; }
 }
 /* Narrower: Get the app sits on the wordmark's line, at the right, and the
-   menu takes the line below. */
+   menu takes the whole line below. When the wordmark and the button don't
+   both fit (a phone's text zoomed to about 125% or more), the button gets
+   a line of its own above the menu. */
 @media (max-width: 719px) {
   .header-get { order: 2; }
-  .site-header .site-nav { order: 3; }
-}
-/* Between a phone and 720 the menu isn't the sideways-scrolling strip
-   (below), so it is told to take the whole line. */
-@media (min-width: 641px) and (max-width: 719px) {
-  .site-header .site-nav { flex-basis: 100%; }
+  .site-header .site-nav { order: 3; flex-basis: 100%; }
 }
 
-/* On a phone the nav wrapped onto two lines and pushed the page's title
-   down. It is one line that scrolls sideways instead. */
+/* On a phone the menu is one line whenever its three links fit, which is
+   every phone at its own text size. When they don't (text zoomed to about
+   130% or more), it wraps onto a second line, so every link stays in view.
+   It used to be a strip that scrolled sideways, from when the menu had five
+   links; with three, that strip only ever cut off The Daily at the edge of
+   the screen, with nothing to say there was more. The home page's own menu
+   wraps the same way. */
 @media (max-width: 640px) {
   .site-header { padding: 12px 0 0; }
   .site-header .wrap { gap: 0 20px; }
-  .site-nav {
-    flex-wrap: nowrap;
-    width: calc(100% + 32px);
-    margin: 0 -16px;
-    padding: 0 16px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .site-nav::-webkit-scrollbar { display: none; }
   /* body.content so this beats the base rule that follows it. */
   body.content main.article { padding-top: 20px; }
 }
@@ -290,9 +282,12 @@ td.us, th.us { background: #ECD1C4; }
 .faq details > *:not(summary) { margin-top: 0; padding-bottom: 16px; }
 
 /* ---- Cards (home page + hub) ---- */
+/* A card is at least 260 wide, or the whole column when the column is
+   narrower (a phone's text zoomed to about 150% or more), so it never runs
+   off the screen. */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 12px;
   margin-top: 16px;
 }
