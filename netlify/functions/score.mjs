@@ -3,7 +3,7 @@
  * and its picture, in the game's own arcade look (Ellen 2026-12-31: "for share,
  * let's not print a receipt"). Pure: the picture is an SVG string.
  *
- *   /score/joker-blaster?p=7060&lv=14&m=6&b=purse&best=1&i=ABCD2345&d=2026-12-31
+ *   /score/joker-blast?p=7060&lv=14&m=6&b=purse&best=1&i=ABCD2345&d=2026-12-31
  *
  * Every value is a number, a date, or a word from a list here. The name comes
  * from the invite peek, never the link.
@@ -14,10 +14,15 @@ import { ART } from './og-score-assets.mjs';
 /** The blasters, as the app names them, and what each one fires. */
 const SHOT = { purse: 'coin', pointed: 'sparkle', match: 'flame', rat: 'circle', dynamite: 'spark', hand: 'ball', fa: 'fire' };
 
+/** The game's name in its links, and the one it had until 2027-01-01: links
+ *  already sent, and phones on an older version of the app, still use that. */
+export const GAME = 'joker-blast';
+export const OLD_GAME = 'joker-blaster';
+
 /** The link, read; null for a game that isn't here or a link with no score. */
 export function parseScore(url) {
   const game = /\/score\/([a-z-]+?)(?:\.png)?\/?$/.exec(url.pathname)?.[1];
-  if (game !== 'joker-blaster') return null;
+  if (game !== GAME && game !== OLD_GAME) return null;
   const q = url.searchParams;
   const number = (token, digits) => (new RegExp(`^\\d{1,${digits}}$`).test(q.get(token) ?? '') ? Number(q.get(token)) : 0);
   const points = number('p', 7);
@@ -42,8 +47,8 @@ export function scoreCopy(s, name) {
   const facts = [s.from > 1 ? `Levels ${s.from} to ${s.level}` : `Level ${s.level}`, ...(s.mahjongs ? [`${s.mahjongs} ${s.mahjongs === 1 ? 'Mahjong' : 'Mahjongs'}`] : [])].join(' · ');
   return {
     title: name
-      ? s.best ? `${name}’s new Joker Blaster hi-score: ${pts}` : `${name} scored ${pts} on Joker Blaster`
-      : `Joker Blaster · ${s.best ? 'new hi-score · ' : ''}${pts}`,
+      ? s.best ? `${name}’s new Joker Blast hi-score: ${pts}` : `${name} scored ${pts} on Joker Blast`
+      : `Joker Blast · ${s.best ? 'new hi-score · ' : ''}${pts}`,
     description: `${facts}. Can you beat it? Come play on Mahjong Alley.`,
   };
 }
@@ -119,7 +124,7 @@ export function scoreSvg(s, shape = 'square') {
   const L = SHAPES[shape];
   const mid = L.w / 2;
   const fit = (text, px) => Math.min(px, L.most / cols(text));
-  const out = [letters('Joker Blaster', mid, L.name, 7, C.ink)];
+  const out = [letters('Joker Blast', mid, L.name, 7, C.ink)];
   const score = grouped(s.points);
   // A long score is smaller, and stays in the middle of its room.
   const big = fit(score, 28);
