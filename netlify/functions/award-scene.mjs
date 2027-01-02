@@ -732,7 +732,7 @@ function awardStanding(a) {
   if (a.total === 1) return [rare.length ? "Your first is a rare one:" : "Your first trinket:", `${held[0].label}.`];
   if (rare.length === 1) return ["You have a rare one:", `${rare[0].label}.`];
   if (rare.length > 1) return [`${rare.length} of them are rare.`];
-  return ["You won a game", "for every one of them."];
+  return ["Every one of them", "is yours to keep."];
 }
 var awardOpening = (count) => ["You collected", trinketsWord(count)];
 var awardHang = (total) => ["Let\u2019s hang", total === 1 ? "it up" : "them up"];
