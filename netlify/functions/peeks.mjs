@@ -17,7 +17,9 @@ import { topTenBoard } from './receipt.mjs';
 const SUPABASE_URL = 'https://bhtuztrwgpyzhxipcjda.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_86_PUFmbyZ5tKDuik07Y8A_8xNqUTE3';
 
-async function rpc(fn, args) {
+/** `strict`: no answer throws, for a caller that must tell "nobody has this
+ *  code" from "the database didn't say". */
+async function rpc(fn, args, { strict = false } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 3000);
   try {
@@ -31,9 +33,10 @@ async function rpc(fn, args) {
       body: JSON.stringify(args),
       signal: controller.signal,
     });
-    if (!res.ok) return null;
+    if (!res.ok) throw new Error(`${fn} ${res.status}`);
     return await res.json();
-  } catch {
+  } catch (e) {
+    if (strict) throw e;
     return null;
   } finally {
     clearTimeout(timer);
@@ -111,8 +114,8 @@ export function tableLabel(peek) {
 }
 
 /** kind 'join' → table peek; kind 'invite' → friend-invite peek.
- *  Null on miss/error. */
-export async function fetchPeek(kind, code) {
+ *  Null on miss/error (`strict`: an error throws instead). */
+export async function fetchPeek(kind, code, opts) {
   if (kind === 'join') {
     const rows = await rpc('peek_lobby_preview', { p_code: code.toUpperCase() });
     const row = Array.isArray(rows) ? rows[0] : null;
@@ -127,7 +130,7 @@ export async function fetchPeek(kind, code) {
       scheduledTz: row.scheduled_tz ?? null,
     };
   }
-  const rows = await rpc('peek_app_invite', { p_code: code.toUpperCase() });
+  const rows = await rpc('peek_app_invite', { p_code: code.toUpperCase() }, opts);
   const row = Array.isArray(rows) ? rows[0] : null;
   if (!row) return null;
   return {

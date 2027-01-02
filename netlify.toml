@@ -6,6 +6,8 @@
 #   og-receipt-video — the same card as a short mp4, the moment's clip composed live (ffmpeg-static)
 #   og-receipt-print — the receipt printing out of the app's printer, a 9:16 mp4 to post (ffmpeg-static)
 #   score-preview / og-score — a shared arcade score (/score/*) and its picture
+#   award-preview / og-award / og-award-video — a shared Deck the Halls Award (/award/*), its picture
+#                     and its video, which award-video-background draws (@napi-rs/canvas, ffmpeg-static)
 # Routing to the functions lives in _redirects (rewrites take precedence
 # over function URLs, so the pretty paths map there explicitly).
 
@@ -36,3 +38,10 @@
   # As og-receipt-video: resvg (napi) and the ffmpeg binary stay out of
   # the esbuild bundle.
   external_node_modules = ["@resvg/resvg-js", "ffmpeg-static"]
+
+[functions.og-award]
+  # Native napi module, as resvg above.
+  external_node_modules = ["@napi-rs/canvas"]
+
+[functions.award-video-background]
+  external_node_modules = ["@napi-rs/canvas", "ffmpeg-static"]

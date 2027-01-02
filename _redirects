@@ -53,6 +53,14 @@
 /score/*             /.netlify/functions/score-preview     200
 /og/score/*          /.netlify/functions/og-score          200
 #
+# /award/deck-the-halls?… is a shared Deck the Halls Award (the app's holiday
+# trinkets, Ellen 2027-01-01). /og/award/deck-the-halls.png?… draws it, 9:16 to
+# text or post, &shape=square for the link's preview; and
+# /og/award-video/deck-the-halls.mp4?… is the whole thing, as it plays in the app
+# (og-award-video has its own path, for its rate limit).
+/award/*             /.netlify/functions/award-preview     200
+/og/award/*          /.netlify/functions/og-award          200
+#
 # /code/CODE was a PROMO CODE link. Promo codes came out of the app for
 # App Store Guideline 3.1.1 (app #622), so since 2026-11-10 every /code/
 # link shows the home page: Mahjong Alley and Get the app, no code and
