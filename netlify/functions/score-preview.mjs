@@ -6,7 +6,7 @@
  */
 
 import { fetchPeek } from './peeks.mjs';
-import { parseScore, scoreCopy, signOf } from './score.mjs';
+import { GAME, OLD_GAME, parseScore, scoreCopy, signOf } from './score.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
@@ -74,12 +74,14 @@ export default async (req) => {
   const url = new URL(req.url);
   const s = parseScore(url);
   if (!s) return Response.redirect(new URL('/', url.origin), 302);
+  // A link from before the game's new name goes to the same score under it.
+  if (url.pathname.includes(`/${OLD_GAME}`)) return Response.redirect(`${url.origin}/score/${GAME}${url.search}`, 301);
   const peek = s.code ? await fetchPeek('invite', s.code).catch(() => null) : null;
   const name = peek?.displayName ?? null;
   const { title, description } = scoreCopy(s, name);
   const q = new URLSearchParams(url.search);
   q.delete('shape');
-  const image = `${url.origin}/og/score/joker-blaster.png?${q}`;
+  const image = `${url.origin}/og/score/${GAME}.png?${q}`;
   const fill = {
     TITLE: title,
     DESCRIPTION: description,
