@@ -49,6 +49,14 @@
       justify-content: center;
       padding: 40px 24px;
     }
+    /* The email address is wider than the column from about 200% text,
+       so it breaks where its line ends; at a phone's own size it fits. */
+    a[href="mailto:hey@mahjongalley.com"] { overflow-wrap: break-word; }
+    /* Text at its largest (300%, or 250% on a smaller phone): a long word
+       may break anywhere rather than run off the screen. */
+    @media (max-width: 164px) {
+      body { overflow-wrap: anywhere; }
+    }
     .card {
       width: 100%;
       max-width: 680px;
@@ -57,6 +65,7 @@
     .top { text-align: center; }
     .tile-img {
       width: 120px;
+      max-width: 100%;
       height: auto;
       margin-bottom: 16px;
     }

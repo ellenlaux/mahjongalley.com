@@ -254,6 +254,12 @@
       padding: 16px 16px 32px;
       -webkit-text-size-adjust: 100%;
     }
+    /* Text at its largest (300%, or 250% on a smaller phone): the column
+       is about 130px or less, so a long word may break anywhere, even inside a
+       button or a question's row. A larger column never needs it. */
+    @media (max-width: 164px) {
+      body { overflow-wrap: anywhere; }
+    }
     .page { width: 100%; max-width: 480px; margin: 0 auto; }
     /* The masthead lockup, as Ellen drew it (Figma "Frame 192"): THE DAILY
        around its dragon, then BY, then the Mahjong Alley wordmark, on one
@@ -292,6 +298,10 @@
     .lockup.hero .mast img { width: 100%; height: auto; }
     .lockup.hero .by { font-size: 12px; margin: 0 10px 0 0; }
     .lockup.hero .wordmark { height: 30px; }
+    /* Text zoomed to about 250% or more: the wordmark shrinks beside BY
+       rather than running off both sides of the screen (100vw less BY and
+       8px each side). Wider than that it is its full 30px height. */
+    .lockup.hero .wordmark { max-width: calc(100vw - 44px); object-fit: contain; }
     @media (min-width: 720px) {
       .lockup.hero {
         --h: 130px;
@@ -493,7 +503,7 @@
        body's 16px sides and its 32px foot. */
     .site-footer { margin: 48px -16px -32px; }
   </style>
-  <link rel="stylesheet" href="/assets/footer.css?v=1" />
+  <link rel="stylesheet" href="/assets/footer.css?v=2" />
 </head>
 <body>
   <main class="page">
