@@ -46,9 +46,10 @@
 # out of the app's printer — as a 9:16 video to post (Reels, TikTok, Stories).
 /og/receipt-print/*  /.netlify/functions/og-receipt-print  200
 #
-# /score/joker-blaster?… is a shared arcade score. Not a receipt (Ellen
+# /score/joker-blast?… is a shared arcade score. Not a receipt (Ellen
 # 2026-12-31): its card is a stylized view of the game's end screen.
-# /og/score/joker-blaster.png?… draws it, &shape=tall as a 9:16 to post.
+# /og/score/joker-blast.png?… draws it, &shape=tall as a 9:16 to post. Both still
+# answer to joker-blaster, the game's name until 2027-01-01.
 /score/*             /.netlify/functions/score-preview     200
 /og/score/*          /.netlify/functions/og-score          200
 #
