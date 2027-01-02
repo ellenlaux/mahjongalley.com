@@ -6,7 +6,7 @@
  *
  * In the background because it takes Netlify 20 to 30 s, and a function that
  * answers a phone is stopped at 30. Asked for only by og-award-video, with the
- * link as the body; a link it can't read draws nothing.
+ * link as the body; anyone else who calls it gets nothing drawn (`mayDraw`).
  *
  * Each picture goes straight to ffmpeg as it is drawn.
  */
@@ -18,7 +18,8 @@ import { join } from 'node:path';
 import ffmpegPath from 'ffmpeg-static';
 import { drawAward, newPage, prepareAward } from './award-draw.mjs';
 import { readAward } from './award-copy.mjs';
-import { clearOld, MAX_BYTES, putVideo, videoFailed } from './award-video-store.mjs';
+import { parseAwardLink } from './award-scene.mjs';
+import { MAX_BYTES, mayDraw, putVideo, videoFailed } from './award-video-store.mjs';
 
 const FPS = 24;
 /** The finished award stays up this long, to be read. */
@@ -92,9 +93,10 @@ export async function awardMp4({ shared, name }, { threads = 0, crf = CRFS[0] } 
 export default async (req) => {
   let url = null;
   try {
-    url = new URL(await req.text());
+    const link = new URL(await req.text());
+    if (!parseAwardLink(link.pathname, (k) => link.searchParams.get(k)) || !(await mayDraw(link))) return;
+    url = link;
     const a = await readAward(url);
-    if (!a) return;
     let mp4 = null;
     for (const crf of CRFS) {
       mp4 = await awardMp4(a, { crf });
@@ -107,5 +109,4 @@ export default async (req) => {
     // The next one to ask starts it again.
     if (url) await videoFailed(url).catch(() => {});
   }
-  await clearOld().catch(() => {});
 };

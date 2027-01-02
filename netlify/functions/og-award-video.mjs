@@ -22,12 +22,17 @@ const again = () => new Response('try again', { status: 503, headers: { 'cache-c
 
 async function start(url) {
   if (!(await claimVideo(url))) return;
-  const res = await fetch(new URL('/.netlify/functions/award-video-background', url.origin), { method: 'POST', body: url.href });
-  if (!res.ok) {
+  try {
+    const res = await fetch(new URL('/.netlify/functions/award-video-background', url.origin), { method: 'POST', body: url.href });
+    if (!res.ok) throw new Error(`background ${res.status}`);
+  } catch (e) {
     await videoFailed(url);
-    throw new Error(`background ${res.status}`);
+    throw e;
   }
 }
+
+/** A player asks a handful of times; someone making up links is stopped. */
+export const config = { rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ['ip', 'domain'] } };
 
 export default async (req) => {
   const url = new URL(req.url);
