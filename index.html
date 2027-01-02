@@ -28,8 +28,8 @@
   <link rel="icon" type="image/png" sizes="180x180" href="/assets/favicon-180.png" />
   <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
   <link rel="preload" href="/assets/fonts/TAYBarro.otf" as="font" type="font/otf" crossorigin />
-  <link rel="stylesheet" href="/assets/site.css?v=6" />
-  <link rel="stylesheet" href="/assets/footer.css?v=1" />
+  <link rel="stylesheet" href="/assets/site.css?v=7" />
+  <link rel="stylesheet" href="/assets/footer.css?v=2" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -178,6 +178,12 @@
       letter-spacing: -0.3px;
       margin-top: 8px;
     }
+    /* Text zoomed to about 200% or more: the headline shrinks just enough
+       that "Mahjong," (4.75 times the font size) fits the column whole,
+       down to 20px. Wider than 240px it is always 36px. */
+    @media (max-width: 239px) {
+      .home-facts .home-title { font-size: clamp(20px, calc((100vw - 32px) / 4.85), 36px); }
+    }
     .home-facts .lede { font-size: 18px; line-height: 1.55; color: var(--dim); margin-top: 12px; }
     /* Sections stand apart: more air over a heading than under it. */
     .home-facts h2 { margin-top: 56px; }
@@ -232,6 +238,11 @@
       font-weight: 600;
     }
     .home-facts .guides a::after { content: '→'; color: var(--cobalt); flex: none; }
+    /* Text at its largest (300%): a long word may break anywhere rather
+       than run off the screen. */
+    @media (max-width: 164px) {
+      body { overflow-wrap: anywhere; }
+    }
     .home-facts .guides a:hover { text-decoration: none; color: var(--cobalt); }
     .home-facts .cta { margin-top: 56px; }
     @media (min-width: 640px) {
@@ -248,6 +259,7 @@
        object instead of a tile over a logo; the app icon handoff stays. */
     .tile-img {
       width: 200px;
+      max-width: 100%;
       height: auto;
       margin-bottom: 4px;
     }

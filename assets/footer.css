@@ -30,7 +30,16 @@
   align-items: center;
   min-height: 44px;
 }
-.site-footer .footer-home img { display: block; height: 28px; width: auto; }
+.site-footer .footer-home img {
+  display: block;
+  height: 28px;
+  width: auto;
+  /* Text zoomed to about 250% or more: it shrinks to the column instead
+     of running off the screen. */
+  max-width: calc(100vw - 32px);
+  object-fit: contain;
+  object-position: left center;
+}
 
 /* Two groups to a row on a phone, all four in one row once they fit. */
 .site-footer .footer-groups {
@@ -41,6 +50,11 @@
 }
 @media (min-width: 720px) {
   .site-footer .footer-groups { grid-template-columns: repeat(4, 1fr); }
+}
+/* Text zoomed to about 200% or more: one group to a row, so a group's
+   longest link has the whole line. */
+@media (max-width: 239px) {
+  .site-footer .footer-groups { grid-template-columns: minmax(0, 1fr); }
 }
 .site-footer .footer-head {
   margin: 0 0 4px;
@@ -126,4 +140,10 @@
 .site-footer .footer-get:focus-visible { border-radius: 999px; }
 @media (hover: hover) {
   .site-footer .footer-get:hover { background: #1A1A2E; color: #EADDC6; }
+}
+/* Text zoomed to about 200% or more: Download the app wraps inside itself
+   when even a line of its own is too short for it (only at 300%). After
+   the rule above, which it overrides. */
+@media (max-width: 239px) {
+  .site-footer .footer-get { white-space: normal; }
 }

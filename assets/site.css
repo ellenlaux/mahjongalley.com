@@ -55,6 +55,10 @@ body.content {
   line-height: 1.6;
   -webkit-text-size-adjust: 100%;
 }
+/* The email address is wider than the column from about 200% text, so it
+   breaks where its line ends. At a phone's own text size it always fits,
+   so it never breaks there. (Any other long word breaks only at 300%.) */
+a[href="mailto:hey@mahjongalley.com"] { overflow-wrap: break-word; }
 
 .wrap {
   max-width: 720px;
@@ -83,7 +87,17 @@ body.content {
 /* The header's mark is the script wordmark alone (Ellen 2026-12-11: no
    tile beside it). */
 .brand img { display: block; }
-.brand img.wordmark { width: auto; height: 32px; }
+/* max-width: text zoomed to about 250% or more, the wordmark shrinks to
+   the column instead of running off the screen (100vw less the column's
+   padding, so it never depends on its own width). Wider than that, it is
+   its full 32px height. */
+.brand img.wordmark {
+  width: auto;
+  height: 32px;
+  max-width: calc(100vw - 32px);
+  object-fit: contain;
+  object-position: left center;
+}
 .site-nav {
   display: flex;
   flex-wrap: wrap;
@@ -155,6 +169,19 @@ body.content {
   .site-header .wrap { gap: 0 20px; }
   /* body.content so this beats the base rule that follows it. */
   body.content main.article { padding-top: 20px; }
+}
+
+/* Text zoomed to about 200% or more: a menu link or Get the app that is
+   wider than the whole line wraps inside itself (only at 300% is one
+   that wide). Wider than 240px they always fit, so they stay one piece. */
+@media (max-width: 239px) {
+  .site-nav a, .header-get { white-space: normal; }
+}
+/* Text at its largest (300%, or 250% on a smaller phone): the column is
+   under 130px, so a long word may break anywhere, even inside a row or a
+   grid, rather than run off the screen. A larger column never needs it. */
+@media (max-width: 164px) {
+  body.content { overflow-wrap: anywhere; }
 }
 
 /* ---- Article ---- */
@@ -337,6 +364,13 @@ td.us, th.us { background: #ECD1C4; }
 @media (max-width: 480px) {
   h1 { font-size: 30px; }
 }
+/* Text zoomed to about 200% or more: a guide's title shrinks just enough
+   that the longest word in any of them ("Charleston,", 6.1 times the font
+   size) still fits the column whole, down to 20px, below which it breaks.
+   Wider than 240px it is always 30px. */
+@media (max-width: 239px) {
+  main.article h1 { font-size: clamp(20px, calc((100vw - 32px) / 6.2), 30px); }
+}
 
 /* ---- Press, hover and focus (design pass, 2026-12-11) ----
    Everything pressable answers the press; keyboard focus is visible; the
@@ -401,6 +435,11 @@ a:focus-visible, summary:focus-visible {
 .next-guide .title { display: block; font-size: 18px; font-weight: 700; }
 .next-guide::after { content: '→'; font-size: 20px; flex: none; }
 .next-guide + .cta { margin-top: 16px; }
+/* Text zoomed to about 250% or more: a little less padding, so a long
+   word in the next guide's name and the arrow both fit the card. */
+@media (max-width: 179px) {
+  .next-guide { padding-left: 14px; padding-right: 14px; gap: 10px; }
+}
 .next-guide { transition: transform 120ms ease-out, opacity 120ms ease-out; }
 .next-guide:active { transform: scale(0.98); opacity: 0.9; }
 @media (prefers-reduced-motion: reduce) { .next-guide { transition: none; } .next-guide:active { transform: none; } }
@@ -439,6 +478,11 @@ a:focus-visible, summary:focus-visible {
 .rollor { display: grid; grid-template-columns: 1fr; gap: 20px 28px; }
 .rollor-title { font-size: 14px; font-weight: 700; color: var(--dim); margin-top: 0 !important; }
 .charleston-fig .passes { list-style: none; padding-left: 0 !important; margin-top: 6px !important; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 420px; }
+/* Text at its largest: one pass to a row, so each table and its name
+   keep a readable size. */
+@media (max-width: 164px) {
+  .charleston-fig .passes { grid-template-columns: minmax(0, 1fr); }
+}
 .charleston-fig .pass { text-align: center; margin-top: 0; }
 .charleston-fig .pass-letter {
   display: block;
@@ -499,6 +543,11 @@ a:focus-visible, summary:focus-visible {
     background: none !important;
   }
   tbody td::before { content: attr(data-label); font-weight: 600; color: var(--dim); }
+  /* Text zoomed to about 150% or more: the column's name goes above its
+     value, which would otherwise have room for a word or two a line. */
+  @media (max-width: 299px) {
+    tbody td { grid-template-columns: minmax(0, 1fr); }
+  }
   /* Ours is marked by a rule down its side, since the row tint is gone. */
   tbody tr:has(th.us) { box-shadow: inset 4px 0 0 var(--pink); }
   th.us { background: none !important; }
@@ -556,12 +605,17 @@ a:focus-visible, summary:focus-visible {
 .facts dd { margin: 0; }
 .facts a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 480px) {
-  .facts > div { grid-template-columns: 1fr; padding: 10px 0; }
+  .facts > div { grid-template-columns: minmax(0, 1fr); padding: 10px 0; }
+}
+/* Text zoomed to about 200% or more: less side padding, so @mahjongalley
+   fits its line whole. */
+@media (max-width: 239px) {
+  .facts { padding-left: 14px; padding-right: 14px; }
 }
 
 /* Logos and images: a card per file, the art on the page's own cream so
    it reads as the file you'll get. The whole card is the download. */
-.press-assets { list-style: none; padding-left: 0 !important; margin-top: 16px !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.press-assets { list-style: none; padding-left: 0 !important; margin-top: 16px !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; }
 .press-assets li { margin: 0; }
 .article .asset { display: flex; flex-direction: column; height: 100%; background: var(--card); border-radius: 16px; padding: 12px 12px 14px; color: var(--navy); text-decoration: none; }
 .asset-art { display: flex; align-items: center; justify-content: center; height: 112px; border-radius: 10px; background: var(--cream); padding: 12px; }
@@ -628,6 +682,12 @@ details.release:last-of-type { border-bottom: 1px solid var(--line); }
 .joker-set { flex: 1 1 auto; background: var(--card); border-radius: 16px; padding: 14px 16px 12px; }
 .article .joker-set h3 { margin-top: 0; font-size: 16px; color: var(--dim); }
 .joker-set ul { list-style: none; padding-left: 0 !important; margin-top: 10px !important; display: flex; gap: 14px; }
+/* A set's jokers wrap onto a second row only when the card is too narrow
+   for the three even with their names squeezed (the row is 252px at its
+   tightest, so below a 316px screen: text zoomed to 125% or more). */
+@media (max-width: 315px) {
+  .joker-set ul { flex-wrap: wrap; }
+}
 .joker-set li { margin: 0; }
 .joker-set figure { margin: 0; text-align: center; }
 .joker-set img { display: block; height: 96px; width: auto; margin: 0 auto; }
@@ -650,7 +710,9 @@ details.release:last-of-type { border-bottom: 1px solid var(--line); }
 
 /* The gift screen's three boxes, labelled. */
 .gift-fig { margin: 20px 0 8px; }
-.gift-row { list-style: none; padding: 18px 16px 14px !important; margin: 0 !important; display: flex; justify-content: center; gap: 24px; background: var(--card); border-radius: 16px; }
+/* The boxes wrap onto a second row only when the three don't fit (text
+   zoomed to about 200% on a phone). */
+.gift-row { list-style: none; padding: 18px 16px 14px !important; margin: 0 !important; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; background: var(--card); border-radius: 16px; }
 .gift-row li { margin: 0; text-align: center; }
 .gift-row img { display: block; height: 72px; width: auto; margin: 0 auto; }
 .gift-row span { display: block; font-size: 14px; font-weight: 600; margin-top: 6px; }
