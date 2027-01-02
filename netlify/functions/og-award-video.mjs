@@ -1,6 +1,6 @@
 /**
  * og-award-video — a shared Deck the Halls Award's video
- * (/og/award-video/deck-the-halls.mp4?…, a _redirects rewrite; the query is
+ * (/og/award-video/deck-the-halls.mp4?…, its own `path` below; the query is
  * the link's own). award-video-background draws it; this starts that, waits
  * for it, and sends it. Cached a week like og-receipt-print.
  *
@@ -31,8 +31,10 @@ async function start(url) {
   }
 }
 
-/** A player asks a handful of times; someone making up links is stopped. */
-export const config = { rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ['ip', 'domain'] } };
+/** A player asks a handful of times; someone making up links is stopped.
+ *  Netlify only counts for a function with its own `path`, so this one isn't in
+ *  _redirects. */
+export const config = { path: '/og/award-video/*', rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ['ip', 'domain'] } };
 
 export default async (req) => {
   const url = new URL(req.url);

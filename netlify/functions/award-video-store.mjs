@@ -62,5 +62,9 @@ export async function videoFailed(url) {
 export async function clearOld() {
   const keep = [day(0), day(1)];
   const { blobs } = await store().list();
-  await Promise.all(blobs.filter((b) => !keep.includes(b.key.slice(0, 10))).map((b) => store().delete(b.key)));
+  const old = blobs.filter((b) => !keep.includes(b.key.slice(0, 10)));
+  // A few at a time; one that won't go is tried again tomorrow.
+  for (let i = 0; i < old.length; i += 50) {
+    await Promise.allSettled(old.slice(i, i + 50).map((b) => store().delete(b.key)));
+  }
 }

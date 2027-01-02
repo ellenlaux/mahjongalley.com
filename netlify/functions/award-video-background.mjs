@@ -94,8 +94,9 @@ export default async (req) => {
   let url = null;
   try {
     const link = new URL(await req.text());
-    if (!parseAwardLink(link.pathname, (k) => link.searchParams.get(k)) || !(await mayDraw(link))) return;
+    if (!parseAwardLink(link.pathname, (k) => link.searchParams.get(k))) return;
     url = link;
+    if (!(await mayDraw(link))) return;
     const a = await readAward(url);
     let mp4 = null;
     for (const crf of CRFS) {
