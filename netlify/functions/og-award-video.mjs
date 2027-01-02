@@ -22,9 +22,9 @@ import { AWARD_VARY, readAward } from './award-copy.mjs';
 const FPS = 24;
 /** The finished award stays up this long, to be read. */
 const HOLD_S = 3;
-/** Netlify sends at most 6 MB, counted after base64: a full set is 3.6 MB at
- *  `-crf 24`, and would be 5.3 at 20. */
-const CRF = '24';
+/** Netlify sends at most 6 MB, counted after base64 (4.5 of ours), and stops a
+ *  function at 30 s. `superfast` takes two thirds of `veryfast`'s time. */
+const PRESET = 'superfast', CRF = '27';
 /** A stuck encode is stopped here (og-receipt-print's limit). */
 const STOP_MS = 50_000;
 
@@ -41,8 +41,8 @@ export async function awardMp4({ shared, name }, { threads = 0 } = {}) {
       // Silent stereo: a video-only file is refused by some upload paths.
       '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo',
       '-map', '0:v', '-map', '1:a', '-shortest',
-      '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
-      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', CRF, '-pix_fmt', 'yuv420p',
+      '-vf', `scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,tpad=stop_mode=clone:stop_duration=${HOLD_S}`,
+      '-c:v', 'libx264', '-preset', PRESET, '-crf', CRF, '-pix_fmt', 'yuv420p',
       '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
       ...(threads ? ['-threads', String(threads)] : []),
       '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', out,
@@ -64,14 +64,24 @@ export async function awardMp4({ shared, name }, { threads = 0 } = {}) {
     over.catch(() => {});
     // ffmpeg gone early: the write fails, and `over` says why.
     ff.stdin.on('error', () => {});
-    const moving = Math.ceil((p.scene.frames * FPS) / 12), all = moving + HOLD_S * FPS;
-    for (let i = 0; i < all && ff.exitCode === null && ff.signalCode === null; i++) {
-      drawAward(g, p, (i * 12) / FPS);
-      // A copy: the canvas is drawn on again while ffmpeg is still reading.
-      if (!ff.stdin.write(Buffer.from(page.data()))) await Promise.race([new Promise((r) => ff.stdin.once('drain', r)), over.catch(() => {})]);
+    // Before the garland, two pictures in a row are the same one (everything
+    // is on its own drawing, twelve a second); the last is held by ffmpeg.
+    const moving = Math.ceil((p.scene.frames * FPS) / 12);
+    let shot = null;
+    const t0 = Date.now();
+    for (let i = 0; i < moving && ff.exitCode === null && ff.signalCode === null; i++) {
+      const F = (i * 12) / FPS;
+      if (!shot || F >= p.scene.treeFrom || Number.isInteger(F)) {
+        drawAward(g, p, F);
+        // A copy: the canvas is drawn on again while ffmpeg is still reading.
+        shot = Buffer.from(page.data());
+      }
+      if (!ff.stdin.write(shot)) await Promise.race([new Promise((r) => ff.stdin.once('drain', r)), over.catch(() => {})]);
     }
     ff.stdin.end();
+    const drawn = Date.now();
     await over;
+    console.log(`award video: ${moving} pictures, drawn and sent ${drawn - t0} ms, then ${Date.now() - drawn} ms`);
     return await readFile(out);
   } finally {
     await rm(dir, { recursive: true, force: true }).catch(() => {});
