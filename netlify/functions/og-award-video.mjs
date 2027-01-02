@@ -4,10 +4,10 @@
  * the link's own). award-video-background draws it; this starts that, waits
  * for it, and sends it. Cached a week like og-receipt-print.
  *
- * HEAD starts it and doesn't wait: the app asks as the award begins to play,
- * so it's ready by the time they share. A GET that has waited as long as it
- * may says 503 with Retry-After, kept nowhere, and the app asks again. A link
- * it can't read → 404.
+ * The app asks (with a HEAD, which Netlify hands over as a GET) as the award
+ * begins to play, so it's made by the time they share. Once it has waited as
+ * long as it may it says 503, kept nowhere, and the app asks again. A link it
+ * can't read → 404.
  */
 
 import { AWARD_VARY } from './award-copy.mjs';
@@ -36,7 +36,6 @@ export default async (req) => {
     const until = Date.now() + WAIT_MS;
     let mp4 = await getVideo(url);
     if (!mp4) await start(url);
-    if (req.method === 'HEAD') return new Response(null, { status: mp4 ? 200 : 202, headers: { 'content-type': 'video/mp4', 'cache-control': 'no-store' } });
     while (!mp4 && Date.now() < until) {
       await new Promise((r) => setTimeout(r, LOOK_MS));
       mp4 = await getVideo(url);
